@@ -1,0 +1,62 @@
+/* ============================================================
+   Testoriumz · "RICH & VISUAL" — light
+   ------------------------------------------------------------
+   Light ground so the gradient cards and charts carry the colour.
+   Gradients are built from the Linkfields palette plus the two
+   verdict hues the product needs (green for passing, red for
+   failing) — a testing tool cannot express results in brand
+   colours alone.
+   ============================================================ */
+
+:root {
+  /* Linkfields brand constants */
+  --brand-yellow: #FFD600;
+  --brand-orange: #FF7800;
+  --brand-blue:   #2D58C0;
+  --brand-ink:    #12213f;
+
+  /* ground */
+  --app-bg: #f6f8fc;
+  --rail:   #ffffff;
+  --bar:    #ffffff;
+  --card:   #ffffff;
+  --sunk:   #fafbfe;
+  --hover:  #f4f6fb;
+  --field:  #f6f8fc;
+  --track:  #e9edf4;
+
+  --line:     #e9ecf3;
+  --line-mid: #d4dae5;
+
+  --fg:       #0f1626;
+  --fg-dim:   #69738a;
+  --fg-faint: #99a2b5;
+
+  /* accent */
+  --accent:      #FF7800;
+  --accent-ink:  #c05900;
+  --accent-soft: rgba(255,120,0,.12);
+  --accent-wash: rgba(255,120,0,.06);
+  --accent-glow: rgba(255,120,0,.30);
+
+  /* verdicts */
+  --good: #0f9d58;
+  --warn: #c98200;
+  --bad:  #e0342b;
+
+  /* gradients — the visual signature of this direction */
+  --grad-blue:   linear-gradient(135deg, #2D58C0 0%, #5C8BEF 100%);
+  --grad-green:  linear-gradient(135deg, #0b8f4d 0%, #35c586 100%);
+  --grad-red:    linear-gradient(135deg, #c9261c 0%, #f4695f 100%);
+  --grad-orange: linear-gradient(135deg, #FF7800 0%, #FFC01F 100%);
+
+  --sh-blue:   rgba(45,88,192,.26);
+  --sh-green:  rgba(11,143,77,.24);
+  --sh-red:    rgba(201,38,28,.24);
+  --sh-orange: rgba(255,120,0,.26);
+
+  --lift: 0 1px 2px rgba(15,22,38,.04), 0 6px 20px rgba(15,22,38,.05);
+
+  --font-sans: "Inter", "Segoe UI", -apple-system, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+}

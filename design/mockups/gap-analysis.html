@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Testoriumz — Gap Analysis</title>
+<link rel="stylesheet" href="kit.css" />
+<link rel="stylesheet" href="theme.css" />
+<link rel="stylesheet" href="workspace.css" />
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></symbol>
+  <symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h4l3 8 4-16 3 8h4"/></symbol>
+  <symbol id="i-scroll" viewBox="0 0 24 24"><path d="M6 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6"/><path d="M6 3a2 2 0 0 0-2 2v3h3M9 8h7M9 12h7M9 16h5"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3v7L4.5 18a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L15 10V3"/><path d="M8 3h8M7.5 14h9"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></symbol>
+  <symbol id="i-bug" viewBox="0 0 24 24"><rect x="8" y="6" width="8" height="14" rx="4"/><path d="M8 12H4M20 12h-4M8.5 7.5 6 5M15.5 7.5 18 5M8.5 17.5 6 20M15.5 17.5 18 20"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+  <symbol id="i-filesearch" viewBox="0 0 24 24"><path d="M13 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5"/><path d="M13 3v5h5"/><circle cx="16.5" cy="16.5" r="3"/><path d="m21 21-1.9-1.9"/></symbol>
+  <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 16V4M8 8l4-4 4 4"/><path d="M5 16v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-cleft" viewBox="0 0 24 24"><path d="m11 17-5-5 5-5M18 17l-5-5 5-5"/></symbol>
+  <symbol id="i-cright" viewBox="0 0 24 24"><path d="m13 17 5-5-5-5M6 17l5-5-5-5"/></symbol>
+</svg>
+
+<div class="app" id="app">
+
+  <aside class="rail">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 37 46" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M0 42.8568H6.51259C12.5077 42.8568 17.3691 37.83 17.3691 31.6301V3H10.8565C4.85921 3 0 8.02682 0 14.2267V42.8568Z" fill="#FFD600"/>
+        <path d="M36.7655 3.11426V10.471C36.7655 16.722 32.1919 21.7906 26.549 21.7906H19.3965V3.11426H36.7655Z" fill="#FF7800"/>
+        <path d="M36.7655 24.3516V31.7083C36.7655 37.9593 32.1919 43.0279 26.549 43.0279H19.3965V24.3516H36.7655Z" fill="#2D58C0"/>
+      </svg>
+      <span class="word">Testoriumz</span>
+      <button class="collapse" id="toggle" title="Collapse / expand menu" aria-label="Collapse or expand the menu">
+        <svg class="icon in"><use href="#i-cleft"/></svg>
+        <svg class="icon out"><use href="#i-cright"/></svg>
+      </button>
+    </div>
+
+    <a class="backlink" href="projects.html"><svg class="icon"><use href="#i-back"/></svg><span class="lbl">All projects</span></a>
+
+    <div class="projcard">
+      <div class="r3">
+        <span class="pav" style="background:var(--grad-red)">AC</span>
+        <span class="ptxt" style="min-width:0"><span class="pn">Aurora Commerce</span><span class="pu">shop.aurora.io</span></span>
+      </div>
+      <div class="st3"><span class="chip warn"><span class="dot"></span>9 gaps found</span></div>
+    </div>
+
+    <div class="navsec">Plan</div>
+    <a class="nav" href="dashboard.html"><svg class="icon"><use href="#i-activity"/></svg><span class="lbl">Dashboard</span></a>
+    <a class="nav" href="requirements.html"><svg class="icon"><use href="#i-scroll"/></svg><span class="lbl">Requirements</span><span class="count">6</span></a>
+    <a class="nav" href="test-plan.html"><svg class="icon"><use href="#i-flask"/></svg><span class="lbl">Test Plan</span><span class="count">52</span></a>
+
+    <div class="navsec">Execute</div>
+    <a class="nav" href="test-lab.html"><svg class="icon"><use href="#i-play"/></svg><span class="lbl">Test Lab</span></a>
+    <a class="nav" href="defects.html"><svg class="icon"><use href="#i-bug"/></svg><span class="lbl">Defects</span><span class="count">4</span></a>
+
+    <div class="navsec">Analyse</div>
+    <a class="nav" href="reports.html"><svg class="icon"><use href="#i-chart"/></svg><span class="lbl">Reports</span></a>
+    <a class="nav on" href="gap-analysis.html"><svg class="icon"><use href="#i-filesearch"/></svg><span class="lbl">Gap Analysis</span></a>
+
+    <div class="railfoot">
+      <div class="who">
+        <span class="ini">PM</span>
+        <span class="meta"><span class="nm">Priya Menon</span><br><span class="rl">Business analyst</span></span>
+      </div>
+    </div>
+  </aside>
+
+  <div class="body">
+    <div class="sheet">
+      <div class="inner">
+
+        <div class="phead">
+          <div>
+            <h1>Gap Analysis</h1>
+            <p class="sub">What the business asked for, what the code actually does, and what was never tested.</p>
+          </div>
+          <div class="acts">
+            <button class="btn ghost sm"><svg class="icon"><use href="#i-export"/></svg> Export findings</button>
+            <button class="btn"><svg class="icon"><use href="#i-filesearch"/></svg> Re-analyse</button>
+          </div>
+        </div>
+
+        <div class="tiles">
+          <div class="tile orange">
+            <div class="top"><span class="glyph"><svg class="icon"><use href="#i-scroll"/></svg></span><span class="lab">Requirements never executed</span></div>
+            <p class="num">3</p><p class="of">of 47 acceptance criteria</p></div>
+          <div class="tile red">
+            <div class="top"><span class="glyph"><svg class="icon"><use href="#i-bug"/></svg></span><span class="lab">Defects with no criterion</span></div>
+            <p class="num">1</p><p class="of">behaviour nobody specified</p></div>
+          <div class="tile blue">
+            <div class="top"><span class="glyph"><svg class="icon"><use href="#i-filesearch"/></svg></span><span class="lab">Discovered routes untested</span></div>
+            <p class="num">5</p><p class="of">of 61 routes found in the app</p></div>
+          <div class="tile green">
+            <div class="top"><span class="glyph"><svg class="icon"><use href="#i-activity"/></svg></span><span class="lab">Traced end to end</span></div>
+            <p class="num">74%</p><p class="of">BRD → criterion → case → result</p></div>
+        </div>
+
+        <div class="cols2">
+          <div class="stack">
+
+            <section class="panel">
+              <div class="phd">
+                <div><h2>Findings</h2><p class="cap">Three comparisons, each answering a different question.</p></div>
+                <div class="seg">
+                  <button class="on" data-view="v1">Execution vs BRD</button>
+                  <button data-view="v2">Defects vs code</button>
+                  <button data-view="v3">Execution vs code</button>
+                </div>
+              </div>
+
+              <div id="v1">
+                <div class="tblwrap" style="margin-top:14px">
+                  <table class="tbl slim">
+                    <thead><tr><th>Criterion</th><th>Requirement</th><th>Test case</th><th>Last result</th><th>Gap</th></tr></thead>
+                    <tbody>
+                      <tr><td><span class="ref ac">BR4-UC1-AC3</span></td><td>Pay with a saved card</td><td>Written, approved</td>
+                        <td class="stagecell">Never run</td><td><span class="chip warn"><span class="dot"></span>No test data</span></td></tr>
+                      <tr><td><span class="ref ac">BR4-UC2-AC1</span></td><td>Refund to the original card</td><td class="stagecell">None</td>
+                        <td class="stagecell">—</td><td><span class="chip bad"><span class="dot"></span>No case generated</span></td></tr>
+                      <tr><td><span class="ref ac">BR6-UC1-AC2</span></td><td>Export orders to CSV</td><td class="stagecell">None</td>
+                        <td class="stagecell">—</td><td><span class="chip bad"><span class="dot"></span>Criterion not approved</span></td></tr>
+                      <tr><td><span class="ref ac">BR2-UC1-AC2</span></td><td>Reject an expired discount code</td><td>AC 2.2</td>
+                        <td class="stagecell">Failed</td><td><span class="chip bad"><span class="dot"></span>DEF-118 open</span></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="tfoot"><span style="font-size:12.5px;color:var(--fg-dim)">Every criterion the BRD carries, matched against what actually ran</span>
+                  <a class="act" href="test-plan.html">Open test plan <svg class="icon"><use href="#i-arrow"/></svg></a></div>
+              </div>
+
+              <div id="v2" style="display:none">
+                <div class="tblwrap" style="margin-top:14px">
+                  <table class="tbl slim">
+                    <thead><tr><th>Defect</th><th>Behaviour observed</th><th>Matching criterion</th><th>Verdict</th></tr></thead>
+                    <tbody>
+                      <tr><td><b>DEF-118</b></td><td>Expired code still discounts the basket</td>
+                        <td><span class="ref ac">BR2-UC1-AC2</span></td><td><span class="chip good"><span class="dot"></span>Code is wrong</span></td></tr>
+                      <tr><td><b>DEF-117</b></td><td>No lockout after six failed sign-ins</td>
+                        <td><span class="ref ac">BR1-UC1-AC3</span></td><td><span class="chip good"><span class="dot"></span>Code is wrong</span></td></tr>
+                      <tr><td><b>DEF-112</b></td><td>Promo banner overlaps the basket total on tablet</td>
+                        <td class="stagecell">None found</td><td><span class="chip warn"><span class="dot"></span>Requirement missing</span></td></tr>
+                      <tr><td><b>DEF-116</b></td><td>Saved address loses the postcode</td>
+                        <td><span class="ref ac">BR3-UC2-AC2</span></td><td><span class="chip good"><span class="dot"></span>Code is wrong</span></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div style="padding:0 24px 22px">
+                  <div class="note todo"><h4>New in this change request</h4>
+                    <p>Comparing a defect against the code it touches tells you whether to fix the build or write the missing requirement. DEF-112 has no criterion at all — the behaviour was never specified, so it is a BRD gap, not a bug.</p></div>
+                </div>
+              </div>
+
+              <div id="v3" style="display:none">
+                <div class="routes">
+                  <div class="r"><code>/account/payment-methods</code><span class="s">NEVER TESTED</span></div>
+                  <div class="r"><code>/orders/:id/refund</code><span class="s">NEVER TESTED</span></div>
+                  <div class="r"><code>/account/notifications</code><span class="s">NEVER TESTED</span></div>
+                  <div class="r"><code>/admin/promotions/bulk</code><span class="s">NEVER TESTED</span></div>
+                  <div class="r"><code>/orders/export</code><span class="s">NEVER TESTED</span></div>
+                  <div class="r mute"><code>/checkout/confirm</code><span class="s">COVERED · 4 CASES</span></div>
+                  <div class="r mute"><code>/basket</code><span class="s">COVERED · 9 CASES</span></div>
+                </div>
+                <div style="padding:0 24px 22px">
+                  <div class="note info"><p>Routes come from crawling the running application and reading its JavaScript bundles, so this list includes screens the BRD never mentions.</p></div>
+                </div>
+              </div>
+            </section>
+          </div>
+
+          <div class="side">
+            <section class="panel">
+              <div class="phd"><div><h2>Coverage chain</h2><p class="cap">Where the trail breaks.</p></div></div>
+              <div class="prog">
+                <div class="p"><div class="lab"><span>Requirements with criteria</span><b>47 / 47</b></div>
+                  <div class="meter"><i class="ok" style="width:100%"></i></div></div>
+                <div class="p"><div class="lab"><span>Criteria with a test case</span><b>45 / 47</b></div>
+                  <div class="meter"><i class="ok" style="width:96%"></i></div></div>
+                <div class="p"><div class="lab"><span>Cases with test data</span><b>43 / 45</b></div>
+                  <div class="meter"><i class="ok" style="width:95%"></i></div></div>
+                <div class="p"><div class="lab"><span>Cases actually executed</span><b>35 / 47</b></div>
+                  <div class="meter"><i class="part" style="width:74%"></i></div></div>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="phd"><div><h2>Next actions</h2></div></div>
+              <div class="kv">
+                <div class="r"><span class="k">Approve BR6 criteria</span><span class="v warn">6 waiting</span></div>
+                <div class="r"><span class="k">Supply payment test data</span><span class="v warn">3 cases</span></div>
+                <div class="r"><span class="k">Specify the tablet layout</span><span class="v bad">DEF-112</span></div>
+                <div class="r"><span class="k">Generate refund cases</span><span class="v">BR4-UC2</span></div>
+              </div>
+              <div style="padding:0 24px 22px">
+                <a class="btn" href="requirements.html" style="width:100%;justify-content:center">
+                  Go to requirements <svg class="icon"><use href="#i-arrow"/></svg></a>
+              </div>
+            </section>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.getElementById('toggle').addEventListener('click', function () {
+    document.getElementById('app').classList.toggle('tight');
+  });
+  document.querySelectorAll('.seg button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      b.parentNode.querySelectorAll('button').forEach(function (x) { x.classList.remove('on'); });
+      b.classList.add('on');
+      var want = b.getAttribute('data-view');
+      if (!want) return;
+      ['v1', 'v2', 'v3'].forEach(function (id) {
+        document.getElementById(id).style.display = (id === want) ? '' : 'none';
+      });
+    });
+  });
+</script>
+</body>
+</html>

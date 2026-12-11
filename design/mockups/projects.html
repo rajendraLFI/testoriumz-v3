@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Testoriumz — Projects</title>
+<link rel="stylesheet" href="kit.css" />
+<link rel="stylesheet" href="theme.css" />
+<link rel="stylesheet" href="workspace.css" />
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/></symbol>
+  <symbol id="i-rows" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="4" rx="1.5"/><rect x="3" y="15" width="18" height="4" rx="1.5"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4.5V3.5h6v1"/><path d="m9.5 13 2 2 3.5-4"/></symbol>
+  <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3v6M15 3v6"/><path d="M6 9h12v3a6 6 0 0 1-12 0z"/><path d="M12 18v3"/></symbol>
+  <symbol id="i-server" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 17.5h.01"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16.5 5.5a3.2 3.2 0 0 1 0 6M18 20a5.6 5.6 0 0 0-2.4-4.6"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10.5 20a2 2 0 0 0 3 0"/></symbol>
+  <symbol id="i-cleft" viewBox="0 0 24 24"><path d="m11 17-5-5 5-5M18 17l-5-5 5-5"/></symbol>
+  <symbol id="i-cright" viewBox="0 0 24 24"><path d="m13 17 5-5-5-5M6 17l5-5-5-5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></symbol>
+  <symbol id="i-columns" viewBox="0 0 24 24"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="9.5" y="4" width="5" height="16" rx="1.5"/><rect x="16" y="4" width="5" height="16" rx="1.5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M8 8l4-4 4 4"/><path d="M4 18v1a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1"/></symbol>
+  <symbol id="i-scroll" viewBox="0 0 24 24"><path d="M6 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6"/><path d="M6 3a2 2 0 0 0-2 2v3h3M9 8h7M9 12h7M9 16h5"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3v7L4.5 18a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L15 10V3"/><path d="M8 3h8M7.5 14h9"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></symbol>
+  <symbol id="i-filesearch" viewBox="0 0 24 24"><path d="M13 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5"/><path d="M13 3v5h5"/><circle cx="16.5" cy="16.5" r="3"/><path d="m21 21-1.9-1.9"/></symbol>
+</svg>
+
+<div class="app" id="app">
+
+  <aside class="rail">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 37 46" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M0 42.8568H6.51259C12.5077 42.8568 17.3691 37.83 17.3691 31.6301V3H10.8565C4.85921 3 0 8.02682 0 14.2267V42.8568Z" fill="#FFD600"/>
+        <path d="M36.7655 3.11426V10.471C36.7655 16.722 32.1919 21.7906 26.549 21.7906H19.3965V3.11426H36.7655Z" fill="#FF7800"/>
+        <path d="M36.7655 24.3516V31.7083C36.7655 37.9593 32.1919 43.0279 26.549 43.0279H19.3965V24.3516H36.7655Z" fill="#2D58C0"/>
+      </svg>
+      <span class="word">Testoriumz</span>
+      <button class="collapse" id="toggle" title="Collapse / expand menu" aria-label="Collapse or expand the menu">
+        <svg class="icon in"><use href="#i-cleft"/></svg>
+        <svg class="icon out"><use href="#i-cright"/></svg>
+      </button>
+    </div>
+
+    <button class="railsearch">
+      <svg class="icon"><use href="#i-search"/></svg>
+      <span class="lbl">Search</span>
+      <span class="kbd">Ctrl K</span>
+    </button>
+
+    <div class="navsec">Workspace</div>
+    <a class="nav on" href="projects.html"><svg class="icon"><use href="#i-grid"/></svg><span class="lbl">Projects</span><span class="count">6</span></a>
+    <a class="nav" href="#"><svg class="icon"><use href="#i-clip"/></svg><span class="lbl">Review queue</span><span class="count">7</span></a>
+    <a class="nav" href="#"><svg class="icon"><use href="#i-chart"/></svg><span class="lbl">Reports</span></a>
+
+    <div class="navsec">Settings</div>
+    <a class="nav" href="#"><svg class="icon"><use href="#i-plug"/></svg><span class="lbl">Integrations</span></a>
+    <a class="nav" href="#"><svg class="icon"><use href="#i-server"/></svg><span class="lbl">System health</span></a>
+    <a class="nav" href="#"><svg class="icon"><use href="#i-users"/></svg><span class="lbl">People &amp; access</span></a>
+
+    <div class="railfoot">
+      <div class="who">
+        <span class="ini">SK</span>
+        <span class="meta"><span class="nm">Shashi Kumar</span><br><span class="rl">Test lead</span></span>
+        <button class="bell" title="3 notifications" aria-label="3 notifications"><svg class="icon"><use href="#i-bell"/></svg><span class="pip2"></span></button>
+      </div>
+    </div>
+  </aside>
+
+  <div class="body">
+    <div class="sheet">
+      <div class="inner">
+
+        <div class="phead">
+          <div>
+            <h1>Projects</h1>
+            <p class="sub">Six projects, each sitting in the module that needs attention next.</p>
+          </div>
+          <div class="acts">
+            <a class="btn" href="new-project.html"><svg class="icon"><use href="#i-plus"/></svg> New project</a>
+          </div>
+        </div>
+
+        <div class="hstrip">
+          <button class="hcell on"><div class="n">6</div><div class="l">All projects</div></button>
+          <button class="hcell"><div class="n bad">2</div><div class="l">Waiting on your approval</div></button>
+          <button class="hcell"><div class="n acc">1</div><div class="l">Running right now</div></button>
+          <button class="hcell"><div class="n good">3</div><div class="l">Healthy, nothing to do</div></button>
+        </div>
+
+        <div class="tools">
+          <div class="srch"><svg class="icon"><use href="#i-search"/></svg><input placeholder="Filter by name or address" /></div>
+          <span class="grow"></span>
+          <div class="vtog">
+            <button class="on" id="vboard" title="Board by module"><svg class="icon"><use href="#i-columns"/></svg></button>
+            <button id="vlist" title="List"><svg class="icon"><use href="#i-rows"/></svg></button>
+          </div>
+        </div>
+
+        <!-- ============ BOARD ============ -->
+        <div class="boardwrap view" id="board">
+          <div class="board">
+
+            <div class="col">
+              <div class="colh">
+                <span class="sd" style="background:var(--brand-yellow)"></span>
+                <span class="txt"><span class="nm2">Requirements</span><span class="st">BRD → criteria</span></span>
+                <span class="cnt">2</span>
+              </div>
+
+              <a class="pcard2 hold" href="requirements.html">
+                <div class="r1">
+                  <span class="av2" style="background:var(--grad-orange)">VP</span>
+                  <span style="min-width:0"><span class="t2">Vault Portal</span><span class="u2">no address yet</span></span>
+                </div>
+                <p class="m2"><b>7</b> of 26 criteria approved</p>
+                <div class="meter"><i class="ok" style="width:27%"></i><i class="part" style="width:73%"></i></div>
+                <div class="foot2"><span class="chip warn"><span class="dot"></span>Spec only</span><span class="ago2">Yesterday</span></div>
+              </a>
+
+              <a class="pcard2" href="requirements.html">
+                <div class="r1">
+                  <span class="av2" style="background:var(--grad-blue)">NB</span>
+                  <span style="min-width:0"><span class="t2">Northwind Bank</span><span class="u2">retail.northwind.test</span></span>
+                </div>
+                <p class="m2"><b>BRD uploaded</b> · 12 requirements found</p>
+                <div class="meter"><i class="run" style="width:34%"></i></div>
+                <div class="foot2"><span class="chip live"><span class="dot"></span>Generating use cases</span><span class="ago2">8 min</span></div>
+              </a>
+
+              <a class="coladd" href="new-project.html"><svg class="icon"><use href="#i-plus"/></svg> New project</a>
+            </div>
+
+            <div class="col">
+              <div class="colh">
+                <span class="sd" style="background:var(--brand-orange)"></span>
+                <span class="txt"><span class="nm2">Test Plan</span><span class="st">Cases &amp; data</span></span>
+                <span class="cnt">1</span>
+              </div>
+
+              <a class="pcard2 alert" href="test-plan.html">
+                <div class="r1">
+                  <span class="av2" style="background:var(--grad-orange)">GS</span>
+                  <span style="min-width:0"><span class="t2">Gitea Self-Host</span><span class="u2">git.internal:3203</span></span>
+                </div>
+                <p class="m2"><b>61</b> of 87 cases approved</p>
+                <div class="meter"><i class="ok" style="width:70%"></i><i class="part" style="width:30%"></i></div>
+                <div class="foot2"><span class="chip warn"><span class="dot"></span>Needs sign-off</span><span class="ago2">5 hours</span></div>
+              </a>
+            </div>
+
+            <div class="col">
+              <div class="colh">
+                <span class="sd" style="background:var(--brand-blue)"></span>
+                <span class="txt"><span class="nm2">Test Lab</span><span class="st">Executing</span></span>
+                <span class="cnt">2</span>
+              </div>
+
+              <a class="pcard2 busy" href="dashboard.html">
+                <div class="r1">
+                  <span class="av2" style="background:var(--grad-red)">AC</span>
+                  <span style="min-width:0"><span class="t2">Aurora Commerce</span><span class="u2">shop.aurora.io</span></span>
+                </div>
+                <p class="m2"><b>Run #148</b> · 94 of 152 cases</p>
+                <div class="meter"><i class="ok" style="width:53%"></i><i class="no" style="width:4%"></i><i class="part" style="width:5%"></i></div>
+                <div class="foot2"><span class="chip live"><span class="dot"></span>Running</span><span class="ago2">7 min left</span></div>
+              </a>
+
+              <a class="pcard2 alert" href="test-lab.html">
+                <div class="r1">
+                  <span class="av2" style="background:var(--grad-red)">OH</span>
+                  <span style="min-width:0"><span class="t2">OrangeHRM Staging</span><span class="u2">hr.staging.internal</span></span>
+                </div>
+                <p class="m2"><b>18</b> of 42 cases could run</p>
+                <div class="meter"><i class="ok" style="width:43%"></i><i class="no" style="width:57%"></i></div>
+                <div class="foot2"><span class="chip bad"><span class="dot"></span>Sign-in blocked</span><span class="ago2">1 day</span></div>
+              </a>
+            </div>
+
+            <div class="col">
+              <div class="colh">
+                <span class="sd" style="background:var(--good)"></span>
+                <span class="txt"><span class="nm2">Analyse</span><span class="st">Reports &amp; gaps</span></span>
+                <span class="cnt">1</span>
+              </div>
+
+              <a class="pcard2" href="reports.html">
+                <div class="r1">
+                  <span class="av2" style="background:var(--grad-green)">LA</span>
+                  <span style="min-width:0"><span class="t2">Lumen Analytics</span><span class="u2">lumen.internal</span></span>
+                </div>
+                <p class="m2"><b>100%</b> pass · 36 of 36 cases</p>
+                <div class="meter"><i class="ok" style="width:100%"></i></div>
+                <div class="foot2"><span class="chip good"><span class="dot"></span>Signed off</span><span class="ago2">2 days</span></div>
+              </a>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- ============ LIST ============ -->
+        <div class="view" id="list" hidden>
+          <section class="panel">
+            <div class="phd"><div><h2>All projects</h2><p class="cap">The same six, as a table.</p></div>
+              <span class="chip good"><span class="dot"></span>6 projects</span></div>
+            <div class="tblwrap" style="margin-top:14px">
+              <table class="tbl slim">
+                <thead><tr><th>Project</th><th>Address</th><th>Module</th><th>Progress</th><th>Status</th><th>Last activity</th></tr></thead>
+                <tbody>
+                  <tr><td><b>Aurora Commerce</b></td><td class="stagecell">shop.aurora.io</td><td>Test Lab</td>
+                    <td style="min-width:140px"><div class="meter"><i class="ok" style="width:62%"></i></div><span class="mnum">Run #148 · 62%</span></td>
+                    <td><span class="chip live"><span class="dot"></span>Running</span></td><td class="stagecell">2 min ago</td></tr>
+                  <tr><td><b>Gitea Self-Host</b></td><td class="stagecell">git.internal:3203</td><td>Test Plan</td>
+                    <td><div class="meter"><i class="part" style="width:70%"></i></div><span class="mnum">61 of 87 approved</span></td>
+                    <td><span class="chip warn"><span class="dot"></span>Needs sign-off</span></td><td class="stagecell">5 hours ago</td></tr>
+                  <tr><td><b>OrangeHRM Staging</b></td><td class="stagecell">hr.staging.internal</td><td>Test Lab</td>
+                    <td><div class="meter"><i class="ok" style="width:43%"></i><i class="no" style="width:57%"></i></div><span class="mnum">18 of 42 ran</span></td>
+                    <td><span class="chip bad"><span class="dot"></span>Sign-in blocked</span></td><td class="stagecell">1 day ago</td></tr>
+                  <tr><td><b>Northwind Bank</b></td><td class="stagecell">retail.northwind.test</td><td>Requirements</td>
+                    <td><div class="meter"><i class="run" style="width:34%"></i></div><span class="mnum">Generating use cases</span></td>
+                    <td><span class="chip live"><span class="dot"></span>Working</span></td><td class="stagecell">8 min ago</td></tr>
+                  <tr><td><b>Vault Portal</b></td><td class="stagecell">—</td><td>Requirements</td>
+                    <td><div class="meter"><i class="ok" style="width:27%"></i><i class="part" style="width:73%"></i></div><span class="mnum">7 of 26 approved</span></td>
+                    <td><span class="chip warn"><span class="dot"></span>Spec only</span></td><td class="stagecell">Yesterday</td></tr>
+                  <tr><td><b>Lumen Analytics</b></td><td class="stagecell">lumen.internal</td><td>Analyse</td>
+                    <td><div class="meter"><i class="ok" style="width:100%"></i></div><span class="mnum">36 of 36 passed</span></td>
+                    <td><span class="chip good"><span class="dot"></span>Signed off</span></td><td class="stagecell">2 days ago</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="tfoot"><span style="font-size:12.5px;color:var(--fg-dim)">Opening a project swaps the sidebar for its seven modules</span>
+              <a class="act" href="dashboard.html">Open Aurora Commerce <svg class="icon"><use href="#i-arrow"/></svg></a></div>
+          </section>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.getElementById('toggle').addEventListener('click', function () {
+    document.getElementById('app').classList.toggle('tight');
+  });
+  document.querySelectorAll('.hstrip .hcell').forEach(function (c) {
+    c.addEventListener('click', function () {
+      document.querySelectorAll('.hstrip .hcell').forEach(function (x) { x.classList.remove('on'); });
+      c.classList.add('on');
+    });
+  });
+  var vb = document.getElementById('vboard'), vl = document.getElementById('vlist');
+  function show(which) {
+    document.getElementById('board').hidden = (which !== 'board');
+    document.getElementById('list').hidden = (which !== 'list');
+    vb.classList.toggle('on', which === 'board');
+    vl.classList.toggle('on', which === 'list');
+  }
+  vb.addEventListener('click', function () { show('board'); });
+  vl.addEventListener('click', function () { show('list'); });
+</script>
+</body>
+</html>

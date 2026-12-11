@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Testoriumz — Reports</title>
+<link rel="stylesheet" href="kit.css" />
+<link rel="stylesheet" href="theme.css" />
+<link rel="stylesheet" href="workspace.css" />
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></symbol>
+  <symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h4l3 8 4-16 3 8h4"/></symbol>
+  <symbol id="i-scroll" viewBox="0 0 24 24"><path d="M6 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6"/><path d="M6 3a2 2 0 0 0-2 2v3h3M9 8h7M9 12h7M9 16h5"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3v7L4.5 18a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L15 10V3"/><path d="M8 3h8M7.5 14h9"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></symbol>
+  <symbol id="i-bug" viewBox="0 0 24 24"><rect x="8" y="6" width="8" height="14" rx="4"/><path d="M8 12H4M20 12h-4M8.5 7.5 6 5M15.5 7.5 18 5M8.5 17.5 6 20M15.5 17.5 18 20"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+  <symbol id="i-filesearch" viewBox="0 0 24 24"><path d="M13 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5"/><path d="M13 3v5h5"/><circle cx="16.5" cy="16.5" r="3"/><path d="m21 21-1.9-1.9"/></symbol>
+  <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 16V4M8 8l4-4 4 4"/><path d="M5 16v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-cleft" viewBox="0 0 24 24"><path d="m11 17-5-5 5-5M18 17l-5-5 5-5"/></symbol>
+  <symbol id="i-cright" viewBox="0 0 24 24"><path d="m13 17 5-5-5-5M6 17l5-5-5-5"/></symbol>
+</svg>
+
+<div class="app" id="app">
+
+  <aside class="rail">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 37 46" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M0 42.8568H6.51259C12.5077 42.8568 17.3691 37.83 17.3691 31.6301V3H10.8565C4.85921 3 0 8.02682 0 14.2267V42.8568Z" fill="#FFD600"/>
+        <path d="M36.7655 3.11426V10.471C36.7655 16.722 32.1919 21.7906 26.549 21.7906H19.3965V3.11426H36.7655Z" fill="#FF7800"/>
+        <path d="M36.7655 24.3516V31.7083C36.7655 37.9593 32.1919 43.0279 26.549 43.0279H19.3965V24.3516H36.7655Z" fill="#2D58C0"/>
+      </svg>
+      <span class="word">Testoriumz</span>
+      <button class="collapse" id="toggle" title="Collapse / expand menu" aria-label="Collapse or expand the menu">
+        <svg class="icon in"><use href="#i-cleft"/></svg>
+        <svg class="icon out"><use href="#i-cright"/></svg>
+      </button>
+    </div>
+
+    <a class="backlink" href="projects.html"><svg class="icon"><use href="#i-back"/></svg><span class="lbl">All projects</span></a>
+
+    <div class="projcard">
+      <div class="r3">
+        <span class="pav" style="background:var(--grad-red)">AC</span>
+        <span class="ptxt" style="min-width:0"><span class="pn">Aurora Commerce</span><span class="pu">shop.aurora.io</span></span>
+      </div>
+      <div class="st3"><span class="chip good"><span class="dot"></span>Last report 2 hours ago</span></div>
+    </div>
+
+    <div class="navsec">Plan</div>
+    <a class="nav" href="dashboard.html"><svg class="icon"><use href="#i-activity"/></svg><span class="lbl">Dashboard</span></a>
+    <a class="nav" href="requirements.html"><svg class="icon"><use href="#i-scroll"/></svg><span class="lbl">Requirements</span><span class="count">6</span></a>
+    <a class="nav" href="test-plan.html"><svg class="icon"><use href="#i-flask"/></svg><span class="lbl">Test Plan</span><span class="count">52</span></a>
+
+    <div class="navsec">Execute</div>
+    <a class="nav" href="test-lab.html"><svg class="icon"><use href="#i-play"/></svg><span class="lbl">Test Lab</span></a>
+    <a class="nav" href="defects.html"><svg class="icon"><use href="#i-bug"/></svg><span class="lbl">Defects</span><span class="count">4</span></a>
+
+    <div class="navsec">Analyse</div>
+    <a class="nav on" href="reports.html"><svg class="icon"><use href="#i-chart"/></svg><span class="lbl">Reports</span></a>
+    <a class="nav" href="gap-analysis.html"><svg class="icon"><use href="#i-filesearch"/></svg><span class="lbl">Gap Analysis</span></a>
+
+    <div class="railfoot">
+      <div class="who">
+        <span class="ini">PM</span>
+        <span class="meta"><span class="nm">Priya Menon</span><br><span class="rl">Business analyst</span></span>
+      </div>
+    </div>
+  </aside>
+
+  <div class="body">
+    <div class="sheet">
+      <div class="inner">
+
+        <div class="phead">
+          <div>
+            <h1>Reports</h1>
+            <p class="sub">Execution and defect reporting, always traced back to a business requirement.</p>
+          </div>
+          <div class="acts">
+            <button class="btn ghost sm"><svg class="icon"><use href="#i-clock"/></svg> Schedule</button>
+            <button class="btn"><svg class="icon"><use href="#i-export"/></svg> Export</button>
+          </div>
+        </div>
+
+        <div class="cols2">
+          <div class="stack">
+
+            <section class="panel">
+              <div class="phd">
+                <div><h2>Pass rate by run</h2><p class="cap">Last six regression runs on staging.</p></div>
+                <div class="seg"><button class="on">6 runs</button><button>30 days</button><button>Quarter</button></div>
+              </div>
+              <div class="bars">
+                <div class="c"><span class="n">79%</span><span class="b warn" style="height:98px"></span><span class="x">#143</span></div>
+                <div class="c"><span class="n">82%</span><span class="b warn" style="height:104px"></span><span class="x">#144</span></div>
+                <div class="c"><span class="n">88%</span><span class="b" style="height:114px"></span><span class="x">#145</span></div>
+                <div class="c"><span class="n">85%</span><span class="b" style="height:109px"></span><span class="x">#146</span></div>
+                <div class="c"><span class="n">91%</span><span class="b" style="height:120px"></span><span class="x">#147</span></div>
+                <div class="c"><span class="n">87%</span><span class="b" style="height:112px"></span><span class="x">#148</span></div>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="phd">
+                <div><h2>Execution report</h2><p class="cap">One row per requirement, so coverage is readable by the business.</p></div>
+              </div>
+              <div class="tblwrap" style="margin-top:14px">
+                <table class="tbl slim">
+                  <thead><tr><th>Requirement</th><th>Cases</th><th>Passed</th><th>Failed</th><th>Not run</th><th>Pass rate</th></tr></thead>
+                  <tbody>
+                    <tr><td><span class="ref">BR1</span> <b>Sign in and account security</b></td><td>16</td>
+                      <td class="stagecell">15</td><td class="stagecell">1</td><td class="stagecell">0</td>
+                      <td style="min-width:150px"><div class="meter"><i class="ok" style="width:94%"></i></div><span class="mnum">94%</span></td></tr>
+                    <tr><td><span class="ref">BR2</span> <b>Discounts and promotions</b></td><td>14</td>
+                      <td class="stagecell">11</td><td class="stagecell">3</td><td class="stagecell">0</td>
+                      <td><div class="meter"><i class="part" style="width:79%"></i></div><span class="mnum">79%</span></td></tr>
+                    <tr><td><span class="ref">BR3</span> <b>Delivery addresses</b></td><td>9</td>
+                      <td class="stagecell">8</td><td class="stagecell">1</td><td class="stagecell">0</td>
+                      <td><div class="meter"><i class="ok" style="width:89%"></i></div><span class="mnum">89%</span></td></tr>
+                    <tr><td><span class="ref">BR4</span> <b>Payment</b></td><td>9</td>
+                      <td class="stagecell">6</td><td class="stagecell">0</td><td class="stagecell">3</td>
+                      <td><div class="meter"><i class="part" style="width:67%"></i></div><span class="mnum">67%</span></td></tr>
+                    <tr><td><span class="ref">BR5</span> <b>Order history</b></td><td>4</td>
+                      <td class="stagecell">4</td><td class="stagecell">0</td><td class="stagecell">0</td>
+                      <td><div class="meter"><i class="ok" style="width:100%"></i></div><span class="mnum">100%</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="tfoot"><span style="font-size:12.5px;color:var(--fg-dim)">Run #148 · 7 December 2026 · staging</span>
+                <a class="act" href="gap-analysis.html">Where is the coverage missing? <svg class="icon"><use href="#i-arrow"/></svg></a></div>
+            </section>
+
+            <section class="panel">
+              <div class="phd">
+                <div><h2>Defect report</h2><p class="cap">Open defects grouped by the requirement they break.</p></div>
+              </div>
+              <div class="tblwrap" style="margin-top:14px">
+                <table class="tbl slim">
+                  <thead><tr><th>Requirement</th><th>Critical</th><th>High</th><th>Medium</th><th>Low</th><th>Oldest open</th></tr></thead>
+                  <tbody>
+                    <tr><td><span class="ref">BR2</span> <b>Discounts and promotions</b></td>
+                      <td><span class="chip bad"><span class="dot"></span>1</span></td><td class="stagecell">0</td>
+                      <td class="stagecell">0</td><td class="stagecell">1</td><td class="stagecell">6 days</td></tr>
+                    <tr><td><span class="ref">BR1</span> <b>Sign in and account security</b></td>
+                      <td class="stagecell">0</td><td><span class="chip warn"><span class="dot"></span>1</span></td>
+                      <td class="stagecell">0</td><td class="stagecell">0</td><td class="stagecell">2 days</td></tr>
+                    <tr><td><span class="ref">BR3</span> <b>Delivery addresses</b></td>
+                      <td class="stagecell">0</td><td class="stagecell">0</td>
+                      <td><span class="chip warn"><span class="dot"></span>1</span></td><td class="stagecell">0</td><td class="stagecell">3 days</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          </div>
+
+          <div class="side">
+            <section class="panel">
+              <div class="phd"><div><h2>Run #148 at a glance</h2></div></div>
+              <div class="kv">
+                <div class="r"><span class="k">Cases executed</span><span class="v">152</span></div>
+                <div class="r"><span class="k">Pass rate</span><span class="v good">87%</span></div>
+                <div class="r"><span class="k">Failed</span><span class="v bad">6</span></div>
+                <div class="r"><span class="k">Defects raised</span><span class="v warn">3</span></div>
+                <div class="r"><span class="k">Duration</span><span class="v">41m 12s</span></div>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="phd"><div><h2>Export</h2><p class="cap">The same figures, in the format each audience reads.</p></div></div>
+              <div class="srcs">
+                <label class="on"><input type="radio" name="fmt" checked><span><span class="t">Executive summary · PDF</span>
+                  <span class="d">Pass rate, open defects, coverage by requirement</span></span></label>
+                <label><input type="radio" name="fmt"><span><span class="t">Full results · Excel</span>
+                  <span class="d">Every case, step and verdict</span></span></label>
+                <label><input type="radio" name="fmt"><span><span class="t">Defect list · Jira CSV</span>
+                  <span class="d">Ready to import, evidence linked</span></span></label>
+              </div>
+              <div style="padding:0 24px 22px"><button class="btn" style="width:100%;justify-content:center">
+                <svg class="icon"><use href="#i-export"/></svg> Generate report</button></div>
+            </section>
+
+            <section class="panel">
+              <div class="phd"><div><h2>Scheduled</h2><p class="cap">Sent automatically.</p></div></div>
+              <div class="kv">
+                <div class="r"><span class="k">Nightly run summary</span><span class="v">07:00</span></div>
+                <div class="r"><span class="k">Weekly coverage</span><span class="v">Mon 09:00</span></div>
+                <div class="r"><span class="k">Release readiness</span><span class="v warn">Off</span></div>
+              </div>
+            </section>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.getElementById('toggle').addEventListener('click', function () {
+    document.getElementById('app').classList.toggle('tight');
+  });
+  document.querySelectorAll('.seg button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      b.parentNode.querySelectorAll('button').forEach(function (x) { x.classList.remove('on'); });
+      b.classList.add('on');
+    });
+  });
+  document.querySelectorAll('.srcs label').forEach(function (l) {
+    l.addEventListener('click', function () {
+      l.parentNode.querySelectorAll('label').forEach(function (x) { x.classList.remove('on'); });
+      l.classList.add('on');
+    });
+  });
+</script>
+</body>
+</html>

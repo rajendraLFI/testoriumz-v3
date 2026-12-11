@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Testoriumz — Dashboard</title>
+<link rel="stylesheet" href="kit.css" />
+<link rel="stylesheet" href="theme.css" />
+<link rel="stylesheet" href="workspace.css" />
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></symbol>
+  <symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h4l3 8 4-16 3 8h4"/></symbol>
+  <symbol id="i-scroll" viewBox="0 0 24 24"><path d="M6 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6"/><path d="M6 3a2 2 0 0 0-2 2v3h3M9 8h7M9 12h7M9 16h5"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3v7L4.5 18a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L15 10V3"/><path d="M8 3h8M7.5 14h9"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></symbol>
+  <symbol id="i-bug" viewBox="0 0 24 24"><rect x="8" y="6" width="8" height="14" rx="4"/><path d="M8 12H4M20 12h-4M8.5 7.5 6 5M15.5 7.5 18 5M8.5 17.5 6 20M15.5 17.5 18 20"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+  <symbol id="i-filesearch" viewBox="0 0 24 24"><path d="M13 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5"/><path d="M13 3v5h5"/><circle cx="16.5" cy="16.5" r="3"/><path d="m21 21-1.9-1.9"/></symbol>
+  <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 16V4M8 8l4-4 4 4"/><path d="M5 16v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-cleft" viewBox="0 0 24 24"><path d="m11 17-5-5 5-5M18 17l-5-5 5-5"/></symbol>
+  <symbol id="i-cright" viewBox="0 0 24 24"><path d="m13 17 5-5-5-5M6 17l5-5-5-5"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20z"/><path d="M12 9.5v5M12 17.5h.01"/></symbol>
+</svg>
+
+<div class="app" id="app">
+
+  <aside class="rail">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 37 46" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M0 42.8568H6.51259C12.5077 42.8568 17.3691 37.83 17.3691 31.6301V3H10.8565C4.85921 3 0 8.02682 0 14.2267V42.8568Z" fill="#FFD600"/>
+        <path d="M36.7655 3.11426V10.471C36.7655 16.722 32.1919 21.7906 26.549 21.7906H19.3965V3.11426H36.7655Z" fill="#FF7800"/>
+        <path d="M36.7655 24.3516V31.7083C36.7655 37.9593 32.1919 43.0279 26.549 43.0279H19.3965V24.3516H36.7655Z" fill="#2D58C0"/>
+      </svg>
+      <span class="word">Testoriumz</span>
+      <button class="collapse" id="toggle" title="Collapse / expand menu" aria-label="Collapse or expand the menu">
+        <svg class="icon in"><use href="#i-cleft"/></svg>
+        <svg class="icon out"><use href="#i-cright"/></svg>
+      </button>
+    </div>
+
+    <a class="backlink" href="projects.html"><svg class="icon"><use href="#i-back"/></svg><span class="lbl">All projects</span></a>
+
+    <div class="projcard">
+      <div class="r3">
+        <span class="pav" style="background:var(--grad-red)">AC</span>
+        <span class="ptxt" style="min-width:0"><span class="pn">Aurora Commerce</span><span class="pu">shop.aurora.io</span></span>
+      </div>
+      <div class="st3"><span class="chip live"><span class="dot"></span>Run #148 in progress</span></div>
+    </div>
+
+    <div class="navsec">Plan</div>
+    <a class="nav on" href="dashboard.html"><svg class="icon"><use href="#i-activity"/></svg><span class="lbl">Dashboard</span></a>
+    <a class="nav" href="requirements.html"><svg class="icon"><use href="#i-scroll"/></svg><span class="lbl">Requirements</span><span class="count">6</span></a>
+    <a class="nav" href="test-plan.html"><svg class="icon"><use href="#i-flask"/></svg><span class="lbl">Test Plan</span><span class="count">52</span></a>
+
+    <div class="navsec">Execute</div>
+    <a class="nav" href="test-lab.html"><svg class="icon"><use href="#i-play"/></svg><span class="lbl">Test Lab</span></a>
+    <a class="nav" href="defects.html"><svg class="icon"><use href="#i-bug"/></svg><span class="lbl">Defects</span><span class="count">4</span></a>
+
+    <div class="navsec">Analyse</div>
+    <a class="nav" href="reports.html"><svg class="icon"><use href="#i-chart"/></svg><span class="lbl">Reports</span></a>
+    <a class="nav" href="gap-analysis.html"><svg class="icon"><use href="#i-filesearch"/></svg><span class="lbl">Gap Analysis</span></a>
+
+    <div class="railfoot">
+      <div class="who">
+        <span class="ini">SK</span>
+        <span class="meta"><span class="nm">Shashi Kumar</span><br><span class="rl">Test lead</span></span>
+      </div>
+    </div>
+  </aside>
+
+  <div class="body">
+    <div class="sheet">
+      <div class="inner">
+
+        <div class="phead">
+          <div>
+            <h1>Dashboard</h1>
+            <p class="sub">Live execution and execution history for Aurora Commerce.</p>
+          </div>
+          <div class="acts">
+            <button class="btn ghost sm"><svg class="icon"><use href="#i-export"/></svg> Export</button>
+            <a class="btn" href="test-lab.html"><svg class="icon"><use href="#i-play"/></svg> Open Test Lab</a>
+          </div>
+        </div>
+
+        <!-- stat tiles -->
+        <div class="tiles">
+          <div class="tile green">
+            <div class="top"><span class="glyph"><svg class="icon"><use href="#i-check"/></svg></span><span class="lab">Pass rate</span></div>
+            <p class="num">87%</p>
+            <p class="of">248 of 284 planned cases executed</p>
+            <span class="delta"><svg class="icon"><use href="#i-up"/></svg> 4 points since run #146</span>
+          </div>
+          <div class="tile blue">
+            <div class="top"><span class="glyph"><svg class="icon"><use href="#i-scroll"/></svg></span><span class="lab">BRD coverage</span></div>
+            <p class="num">74%</p>
+            <p class="of">7 of 9 requirements proved by a run</p>
+            <span class="delta"><svg class="icon"><use href="#i-alert"/></svg> 2 never executed</span>
+          </div>
+          <div class="tile red">
+            <div class="top"><span class="glyph"><svg class="icon"><use href="#i-bug"/></svg></span><span class="lab">Open defects</span></div>
+            <p class="num">4</p>
+            <p class="of">3 raised automatically from run #148</p>
+            <span class="delta"><svg class="icon"><use href="#i-alert"/></svg> 2 awaiting triage</span>
+          </div>
+          <div class="tile orange">
+            <div class="top"><span class="glyph"><svg class="icon"><use href="#i-flask"/></svg></span><span class="lab">Ready to run</span></div>
+            <p class="num">152</p>
+            <p class="of">of 167 approved test cases</p>
+            <span class="delta"><svg class="icon"><use href="#i-alert"/></svg> 15 blocked on data or approval</span>
+          </div>
+        </div>
+
+        <div class="cols2">
+          <div class="stack">
+
+            <!-- live -->
+            <section class="panel">
+              <div class="phd">
+                <div>
+                  <h2>Live execution</h2>
+                  <p class="cap">Run #148 · Regression suite · started 14:36 · staging</p>
+                </div>
+                <span class="chip live"><span class="dot"></span>Running</span>
+              </div>
+              <div class="live">
+                <div class="bar"><i style="width:62%"></i></div>
+                <div class="meta"><span>94 of 152 cases · 62%</span><span>about 7 minutes remaining</span></div>
+              </div>
+              <div style="display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;padding:0 24px 24px">
+                <div>
+                  <p style="margin:0 0 4px;font-size:13px;font-weight:650">BR2-UC1-AC3 · Apply discount code at checkout</p>
+                  <p style="margin:0 0 11px;font-size:12.5px;color:var(--fg-dim)">Step 4 of 9 — enter promo code</p>
+                  <div class="term">
+                    <div><span class="ok">✓</span> navigate /cart</div>
+                    <div><span class="ok">✓</span> assert_visible .cart-summary</div>
+                    <div><span class="ok">✓</span> click [data-test=promo-toggle]</div>
+                    <div><span class="run">▸</span> fill #promo "SAVE20"</div>
+                  </div>
+                </div>
+                <div class="kv" style="padding:0">
+                  <div class="r"><span class="k">Passed</span><span class="v good">81</span></div>
+                  <div class="r"><span class="k">Failed</span><span class="v bad">6</span></div>
+                  <div class="r"><span class="k">Healed and re-verified</span><span class="v warn">4</span></div>
+                  <div class="r"><span class="k">Blocked</span><span class="v">3</span></div>
+                  <p style="margin:6px 0 0;font-size:12px;color:var(--fg-dim);line-height:1.55">A healed case counts as passed only after a re-run proves every step.</p>
+                </div>
+              </div>
+            </section>
+
+            <!-- history -->
+            <section class="panel">
+              <div class="phd">
+                <div>
+                  <h2>Execution history</h2>
+                  <p class="cap">Every run against this project, newest first.</p>
+                </div>
+                <a class="act" href="reports.html">Reports <svg class="icon"><use href="#i-arrow"/></svg></a>
+              </div>
+              <div class="tblwrap" style="margin-top:14px">
+                <table class="tbl slim">
+                  <thead><tr><th>Run</th><th>Suite</th><th>Started</th><th>Result</th><th>Defects</th><th>Outcome</th></tr></thead>
+                  <tbody>
+                    <tr><td><b>#147</b></td><td class="stagecell">Smoke</td><td class="stagecell">Today 11:02</td>
+                      <td class="barcell"><div class="n">58 passed <span>/ 60</span></div><div class="meter"><i class="ok" style="width:97%"></i><i class="no" style="width:3%"></i></div></td>
+                      <td>2</td><td><span class="chip good"><span class="dot"></span>Completed</span></td></tr>
+                    <tr><td><b>#146</b></td><td class="stagecell">Regression</td><td class="stagecell">Yesterday 19:40</td>
+                      <td class="barcell"><div class="n">141 passed <span>/ 152</span></div><div class="meter"><i class="ok" style="width:93%"></i><i class="no" style="width:7%"></i></div></td>
+                      <td>5</td><td><span class="chip bad"><span class="dot"></span>Failed</span></td></tr>
+                    <tr><td><b>#145</b></td><td class="stagecell">Checkout UC pack</td><td class="stagecell">Yesterday 09:15</td>
+                      <td class="barcell"><div class="n">36 passed <span>/ 36</span></div><div class="meter"><i class="ok" style="width:100%"></i></div></td>
+                      <td>0</td><td><span class="chip good"><span class="dot"></span>Completed</span></td></tr>
+                    <tr><td><b>#144</b></td><td class="stagecell">Regression</td><td class="stagecell">5 Dec 18:20</td>
+                      <td class="barcell"><div class="n">128 passed <span>/ 140</span></div><div class="meter"><i class="ok" style="width:91%"></i><i class="no" style="width:7%"></i><i class="part" style="width:2%"></i></div></td>
+                      <td>4</td><td><span class="chip warn"><span class="dot"></span>Cancelled</span></td></tr>
+                    <tr><td><b>#143</b></td><td class="stagecell">Data-driven · CSV</td><td class="stagecell">5 Dec 10:05</td>
+                      <td class="barcell"><div class="n">72 passed <span>/ 75</span></div><div class="meter"><i class="ok" style="width:96%"></i><i class="no" style="width:4%"></i></div></td>
+                      <td>1</td><td><span class="chip good"><span class="dot"></span>Completed</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="tfoot"><span style="font-size:12.5px;color:var(--fg-dim)">Showing 5 of 71 runs</span>
+                <a class="act" href="reports.html">Full history <svg class="icon"><use href="#i-arrow"/></svg></a></div>
+            </section>
+          </div>
+
+          <!-- side -->
+          <div class="side">
+            <section class="panel">
+              <div class="phd"><div><h2>Where this project stands</h2><p class="cap">Requirements through to execution.</p></div></div>
+              <div class="prog">
+                <div class="p"><div class="lab"><span>Requirements approved</span><b>9 / 9</b></div>
+                  <div class="meter"><i class="ok" style="width:100%"></i></div></div>
+                <div class="p"><div class="lab"><span>Use cases approved</span><b>16 / 16</b></div>
+                  <div class="meter"><i class="ok" style="width:100%"></i></div></div>
+                <div class="p"><div class="lab"><span>Criteria approved</span><b>41 / 47</b></div>
+                  <div class="meter"><i class="run" style="width:87%"></i></div></div>
+                <div class="p"><div class="lab"><span>Test cases approved</span><b>167 / 182</b></div>
+                  <div class="meter"><i class="run" style="width:92%"></i></div></div>
+                <div class="p"><div class="lab"><span>Criteria executed</span><b>38 / 47</b></div>
+                  <div class="meter"><i class="ok" style="width:81%"></i></div></div>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="phd"><div><h2>Needs attention</h2><p class="cap">Blocking the next release.</p></div></div>
+              <div class="kv">
+                <div class="r"><span class="k">Criteria unreviewed</span><span class="v warn">6</span></div>
+                <div class="r"><span class="k">Cases without data</span><span class="v warn">9</span></div>
+                <div class="r"><span class="k">Requirements never executed</span><span class="v warn">2</span></div>
+                <div class="r"><span class="k">Defects awaiting triage</span><span class="v bad">2</span></div>
+              </div>
+              <div style="padding:0 24px 22px">
+                <a class="btn ghost sm" href="requirements.html" style="width:100%;justify-content:center">Review outstanding items</a>
+              </div>
+            </section>
+
+            <div class="note info">
+              <h4>Traceability</h4>
+              <p>Requirement → use case → acceptance criterion → test case → test data → run result. Every number on this page resolves back to a line in the BRD.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.getElementById('toggle').addEventListener('click', function () {
+    document.getElementById('app').classList.toggle('tight');
+  });
+</script>
+</body>
+</html>

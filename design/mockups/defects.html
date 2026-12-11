@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Testoriumz — Defects</title>
+<link rel="stylesheet" href="kit.css" />
+<link rel="stylesheet" href="theme.css" />
+<link rel="stylesheet" href="workspace.css" />
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></symbol>
+  <symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h4l3 8 4-16 3 8h4"/></symbol>
+  <symbol id="i-scroll" viewBox="0 0 24 24"><path d="M6 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6"/><path d="M6 3a2 2 0 0 0-2 2v3h3M9 8h7M9 12h7M9 16h5"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3v7L4.5 18a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L15 10V3"/><path d="M8 3h8M7.5 14h9"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></symbol>
+  <symbol id="i-bug" viewBox="0 0 24 24"><rect x="8" y="6" width="8" height="14" rx="4"/><path d="M8 12H4M20 12h-4M8.5 7.5 6 5M15.5 7.5 18 5M8.5 17.5 6 20M15.5 17.5 18 20"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+  <symbol id="i-filesearch" viewBox="0 0 24 24"><path d="M13 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5"/><path d="M13 3v5h5"/><circle cx="16.5" cy="16.5" r="3"/><path d="m21 21-1.9-1.9"/></symbol>
+  <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 16V4M8 8l4-4 4 4"/><path d="M5 16v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-cleft" viewBox="0 0 24 24"><path d="m11 17-5-5 5-5M18 17l-5-5 5-5"/></symbol>
+  <symbol id="i-cright" viewBox="0 0 24 24"><path d="m13 17 5-5-5-5M6 17l5-5-5-5"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+</svg>
+
+<div class="app" id="app">
+
+  <aside class="rail">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 37 46" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M0 42.8568H6.51259C12.5077 42.8568 17.3691 37.83 17.3691 31.6301V3H10.8565C4.85921 3 0 8.02682 0 14.2267V42.8568Z" fill="#FFD600"/>
+        <path d="M36.7655 3.11426V10.471C36.7655 16.722 32.1919 21.7906 26.549 21.7906H19.3965V3.11426H36.7655Z" fill="#FF7800"/>
+        <path d="M36.7655 24.3516V31.7083C36.7655 37.9593 32.1919 43.0279 26.549 43.0279H19.3965V24.3516H36.7655Z" fill="#2D58C0"/>
+      </svg>
+      <span class="word">Testoriumz</span>
+      <button class="collapse" id="toggle" title="Collapse / expand menu" aria-label="Collapse or expand the menu">
+        <svg class="icon in"><use href="#i-cleft"/></svg>
+        <svg class="icon out"><use href="#i-cright"/></svg>
+      </button>
+    </div>
+
+    <a class="backlink" href="projects.html"><svg class="icon"><use href="#i-back"/></svg><span class="lbl">All projects</span></a>
+
+    <div class="projcard">
+      <div class="r3">
+        <span class="pav" style="background:var(--grad-red)">AC</span>
+        <span class="ptxt" style="min-width:0"><span class="pn">Aurora Commerce</span><span class="pu">shop.aurora.io</span></span>
+      </div>
+      <div class="st3"><span class="chip bad"><span class="dot"></span>4 defects open</span></div>
+    </div>
+
+    <div class="navsec">Plan</div>
+    <a class="nav" href="dashboard.html"><svg class="icon"><use href="#i-activity"/></svg><span class="lbl">Dashboard</span></a>
+    <a class="nav" href="requirements.html"><svg class="icon"><use href="#i-scroll"/></svg><span class="lbl">Requirements</span><span class="count">6</span></a>
+    <a class="nav" href="test-plan.html"><svg class="icon"><use href="#i-flask"/></svg><span class="lbl">Test Plan</span><span class="count">52</span></a>
+
+    <div class="navsec">Execute</div>
+    <a class="nav" href="test-lab.html"><svg class="icon"><use href="#i-play"/></svg><span class="lbl">Test Lab</span></a>
+    <a class="nav on" href="defects.html"><svg class="icon"><use href="#i-bug"/></svg><span class="lbl">Defects</span><span class="count">4</span></a>
+
+    <div class="navsec">Analyse</div>
+    <a class="nav" href="reports.html"><svg class="icon"><use href="#i-chart"/></svg><span class="lbl">Reports</span></a>
+    <a class="nav" href="gap-analysis.html"><svg class="icon"><use href="#i-filesearch"/></svg><span class="lbl">Gap Analysis</span></a>
+
+    <div class="railfoot">
+      <div class="who">
+        <span class="ini">SK</span>
+        <span class="meta"><span class="nm">Shashi Kumar</span><br><span class="rl">Test lead</span></span>
+      </div>
+    </div>
+  </aside>
+
+  <div class="body">
+    <div class="sheet">
+      <div class="inner">
+
+        <div class="phead">
+          <div>
+            <h1>Defects</h1>
+            <p class="sub">Raised automatically when a test case fails, with the evidence already attached.</p>
+          </div>
+          <div class="acts">
+            <button class="btn ghost sm"><svg class="icon"><use href="#i-export"/></svg> Export to Jira</button>
+            <button class="btn"><svg class="icon"><use href="#i-bug"/></svg> Raise manually</button>
+          </div>
+        </div>
+
+        <div class="tiles">
+          <div class="tile red">
+            <div class="top"><span class="glyph"><svg class="icon"><use href="#i-bug"/></svg></span><span class="lab">Open</span></div>
+            <p class="num">4</p><p class="of">across 3 requirements</p></div>
+          <div class="tile orange">
+            <div class="top"><span class="glyph"><svg class="icon"><use href="#i-zap"/></svg></span><span class="lab">Raised automatically</span></div>
+            <p class="num">3</p><p class="of">of 4 open defects</p></div>
+          <div class="tile blue">
+            <div class="top"><span class="glyph"><svg class="icon"><use href="#i-arrow"/></svg></span><span class="lab">Awaiting triage</span></div>
+            <p class="num">2</p><p class="of">from run #148</p></div>
+          <div class="tile green">
+            <div class="top"><span class="glyph"><svg class="icon"><use href="#i-chart"/></svg></span><span class="lab">Closed this week</span></div>
+            <p class="num">7</p><p class="of">mean time to fix 1.8 days</p></div>
+        </div>
+
+        <div class="cols2">
+          <div class="stack">
+
+            <section class="panel">
+              <div class="phd">
+                <div><h2>Open defects</h2><p class="cap">Each one names the criterion it breaks.</p></div>
+              </div>
+              <div class="tblwrap" style="margin-top:14px">
+                <table class="tbl slim">
+                  <thead><tr><th>ID</th><th>Summary</th><th>Criterion</th><th>Severity</th><th>Origin</th><th>Status</th></tr></thead>
+                  <tbody>
+                    <tr><td><b>DEF-118</b></td><td>Expired discount code is accepted at checkout</td><td><span class="ref ac">BR2-UC1-AC2</span></td>
+                      <td><span class="chip bad"><span class="dot"></span>Critical</span></td><td class="stagecell">Automatic</td>
+                      <td><span class="chip warn"><span class="dot"></span>Triage</span></td></tr>
+                    <tr><td><b>DEF-117</b></td><td>Account is not locked after the sixth failed sign-in</td><td><span class="ref ac">BR1-UC1-AC3</span></td>
+                      <td><span class="chip warn"><span class="dot"></span>High</span></td><td class="stagecell">Automatic</td>
+                      <td><span class="chip warn"><span class="dot"></span>Triage</span></td></tr>
+                    <tr><td><b>DEF-116</b></td><td>Saved delivery address loses the postcode field</td><td><span class="ref ac">BR3-UC2-AC2</span></td>
+                      <td><span class="chip warn"><span class="dot"></span>Medium</span></td><td class="stagecell">Automatic</td>
+                      <td><span class="chip live"><span class="dot"></span>In progress</span></td></tr>
+                    <tr><td><b>DEF-112</b></td><td>Promo banner overlaps the basket total on tablet</td><td><span class="ref ac">BR2-UC2-AC1</span></td>
+                      <td><span class="chip good"><span class="dot"></span>Low</span></td><td class="stagecell">Manual</td>
+                      <td><span class="chip live"><span class="dot"></span>In progress</span></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="phd">
+                <div>
+                  <h2>DEF-118 · Expired discount code is accepted at checkout</h2>
+                  <p class="cap">Run #148 · case AC 2.2_Reject an expired discount code · failed at step 5 of 6</p>
+                </div>
+                <span class="chip live"><span class="dot"></span>Raised automatically</span>
+              </div>
+
+              <div class="ea" style="padding-top:18px">
+                <div>
+                  <p style="margin:0 0 9px;font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--fg-faint)">Steps to reproduce</p>
+                  <ol>
+                    <li>Add any item to the basket</li>
+                    <li>Open the promotions panel</li>
+                    <li>Enter code <code class="v">EXPIRED2025</code></li>
+                    <li>Apply the code</li>
+                  </ol>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:10px">
+                  <div class="bx exp"><b>Expected</b>The code is rejected and the basket total is unchanged.</div>
+                  <div class="bx act"><b>Actual</b>A 20% discount was applied; the total fell from £84.00 to £67.20.</div>
+                </div>
+              </div>
+
+              <div class="toks">
+                <span style="font-size:12.5px;color:var(--fg-dim);margin-right:4px">Evidence</span>
+                <span class="tok2">Screenshot</span><span class="tok2">Video</span><span class="tok2">DOM snapshot</span>
+                <span class="tok2">Network log</span><span class="tok2">Step trace</span>
+              </div>
+            </section>
+          </div>
+
+          <div class="side">
+            <section class="panel">
+              <div class="phd"><div><h2>Auto-creation rules</h2><p class="cap">Applied when a run finishes.</p></div></div>
+              <div class="srcs">
+                <label class="on" style="border-width:1px;padding:12px 13px;background:var(--card)">
+                  <input type="checkbox" checked><span><span class="t">Only verified failures</span>
+                  <span class="d">The case failed again on a re-run</span></span></label>
+                <label class="on" style="border-width:1px;padding:12px 13px;background:var(--card)">
+                  <input type="checkbox" checked><span><span class="t">Skip blocked and skipped</span>
+                  <span class="d">A case that never ran is not a defect</span></span></label>
+                <label class="on" style="border-width:1px;padding:12px 13px;background:var(--card)">
+                  <input type="checkbox" checked><span><span class="t">Reopen, do not duplicate</span>
+                  <span class="d">A repeat failure reopens the existing defect</span></span></label>
+                <label><input type="checkbox"><span><span class="t">Push to Jira immediately</span>
+                  <span class="d">Otherwise they are exported in a batch</span></span></label>
+              </div>
+              <div style="padding:0 24px 22px">
+                <div class="note info">
+                  <h4>Severity</h4>
+                  <p>Inherited from the acceptance criterion's priority, then adjustable at triage.</p>
+                </div>
+              </div>
+            </section>
+
+            <div class="note todo">
+              <h4>Not yet built</h4>
+              <p>The defects table and its API exist today, but nothing creates a defect from a failed run. The rules panel above is the new behaviour this change request asks for.</p>
+            </div>
+
+            <a class="btn" href="reports.html" style="justify-content:center">Open reports <svg class="icon"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.getElementById('toggle').addEventListener('click', function () {
+    document.getElementById('app').classList.toggle('tight');
+  });
+</script>
+</body>
+</html>

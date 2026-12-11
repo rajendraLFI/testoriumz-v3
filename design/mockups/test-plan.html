@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Testoriumz — Test Plan</title>
+<link rel="stylesheet" href="kit.css" />
+<link rel="stylesheet" href="theme.css" />
+<link rel="stylesheet" href="workspace.css" />
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></symbol>
+  <symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h4l3 8 4-16 3 8h4"/></symbol>
+  <symbol id="i-scroll" viewBox="0 0 24 24"><path d="M6 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6"/><path d="M6 3a2 2 0 0 0-2 2v3h3M9 8h7M9 12h7M9 16h5"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3v7L4.5 18a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L15 10V3"/><path d="M8 3h8M7.5 14h9"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></symbol>
+  <symbol id="i-bug" viewBox="0 0 24 24"><rect x="8" y="6" width="8" height="14" rx="4"/><path d="M8 12H4M20 12h-4M8.5 7.5 6 5M15.5 7.5 18 5M8.5 17.5 6 20M15.5 17.5 18 20"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+  <symbol id="i-filesearch" viewBox="0 0 24 24"><path d="M13 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5"/><path d="M13 3v5h5"/><circle cx="16.5" cy="16.5" r="3"/><path d="m21 21-1.9-1.9"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-cleft" viewBox="0 0 24 24"><path d="m11 17-5-5 5-5M18 17l-5-5 5-5"/></symbol>
+  <symbol id="i-cright" viewBox="0 0 24 24"><path d="m13 17 5-5-5-5M6 17l5-5-5-5"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-rows3" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4" rx="1.5"/><rect x="3" y="10" width="18" height="4" rx="1.5"/><rect x="3" y="16" width="18" height="4" rx="1.5"/></symbol>
+  <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 16V4M8 8l4-4 4 4"/><path d="M5 16v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M8 8l4-4 4 4"/><path d="M4 18v1a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1"/></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7.5" ry="3"/><path d="M4.5 6v12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6"/><path d="M4.5 12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3"/></symbol>
+</svg>
+
+<div class="app" id="app">
+
+  <aside class="rail">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 37 46" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M0 42.8568H6.51259C12.5077 42.8568 17.3691 37.83 17.3691 31.6301V3H10.8565C4.85921 3 0 8.02682 0 14.2267V42.8568Z" fill="#FFD600"/>
+        <path d="M36.7655 3.11426V10.471C36.7655 16.722 32.1919 21.7906 26.549 21.7906H19.3965V3.11426H36.7655Z" fill="#FF7800"/>
+        <path d="M36.7655 24.3516V31.7083C36.7655 37.9593 32.1919 43.0279 26.549 43.0279H19.3965V24.3516H36.7655Z" fill="#2D58C0"/>
+      </svg>
+      <span class="word">Testoriumz</span>
+      <button class="collapse" id="toggle" title="Collapse / expand menu" aria-label="Collapse or expand the menu">
+        <svg class="icon in"><use href="#i-cleft"/></svg>
+        <svg class="icon out"><use href="#i-cright"/></svg>
+      </button>
+    </div>
+
+    <a class="backlink" href="projects.html"><svg class="icon"><use href="#i-back"/></svg><span class="lbl">All projects</span></a>
+
+    <div class="projcard">
+      <div class="r3">
+        <span class="pav" style="background:var(--grad-red)">AC</span>
+        <span class="ptxt" style="min-width:0"><span class="pn">Aurora Commerce</span><span class="pu">shop.aurora.io</span></span>
+      </div>
+      <div class="st3"><span class="chip live"><span class="dot"></span>52 cases drafted</span></div>
+    </div>
+
+    <div class="navsec">Plan</div>
+    <a class="nav" href="dashboard.html"><svg class="icon"><use href="#i-activity"/></svg><span class="lbl">Dashboard</span></a>
+    <a class="nav" href="requirements.html"><svg class="icon"><use href="#i-scroll"/></svg><span class="lbl">Requirements</span><span class="count">6</span></a>
+    <a class="nav on" href="test-plan.html"><svg class="icon"><use href="#i-flask"/></svg><span class="lbl">Test Plan</span><span class="count">52</span></a>
+
+    <div class="navsec">Execute</div>
+    <a class="nav" href="test-lab.html"><svg class="icon"><use href="#i-play"/></svg><span class="lbl">Test Lab</span></a>
+    <a class="nav" href="defects.html"><svg class="icon"><use href="#i-bug"/></svg><span class="lbl">Defects</span><span class="count">4</span></a>
+
+    <div class="navsec">Analyse</div>
+    <a class="nav" href="reports.html"><svg class="icon"><use href="#i-chart"/></svg><span class="lbl">Reports</span></a>
+    <a class="nav" href="gap-analysis.html"><svg class="icon"><use href="#i-filesearch"/></svg><span class="lbl">Gap Analysis</span></a>
+
+    <div class="railfoot">
+      <div class="who">
+        <span class="ini">SK</span>
+        <span class="meta"><span class="nm">Shashi Kumar</span><br><span class="rl">Test lead</span></span>
+      </div>
+    </div>
+  </aside>
+
+  <div class="body">
+    <div class="sheet">
+      <div class="inner">
+
+        <div class="phead">
+          <div>
+            <h1>Test Plan</h1>
+            <p class="sub">Generate test cases from approved acceptance criteria, then the test data they need.</p>
+          </div>
+          <div class="acts">
+            <button class="btn ghost sm"><svg class="icon"><use href="#i-rows3"/></svg> Test data</button>
+            <button class="btn"><svg class="icon"><use href="#i-zap"/></svg> Generate test cases</button>
+          </div>
+        </div>
+
+        <div class="flow" id="stages">
+          <button class="st done" data-stage="t1"><span class="bub"><svg class="icon"><use href="#i-check"/></svg></span><span class="tx">Approved criteria</span></button>
+          <span class="sep done"></span>
+          <button class="st done" data-stage="t2"><span class="bub"><svg class="icon"><use href="#i-check"/></svg></span><span class="tx">Generate test cases</span></button>
+          <span class="sep done"></span>
+          <button class="st now sel" data-stage="t3"><span class="bub">3</span><span class="tx">Approve test cases</span></button>
+          <span class="sep"></span>
+          <button class="st" data-stage="t4"><span class="bub">4</span><span class="tx">Generate test data</span></button>
+          <span class="sep"></span>
+          <button class="st" data-stage="t5"><span class="bub">5</span><span class="tx">Select data source</span></button>
+          <span class="sep"></span>
+          <button class="st" data-stage="t6"><span class="bub">6</span><span class="tx">Approve test data</span></button>
+        </div>
+        <p class="flowhint">Every stage stays open — click one to see what it produced. Stage 3 is where the work is now.</p>
+
+        <div class="cols2">
+          <div class="stack">
+
+            <!-- ---------- STAGE 1 · APPROVED CRITERIA ---------- -->
+            <div class="view" id="t1" hidden>
+              <section class="panel">
+                <div class="phd">
+                  <div><h2>Criteria eligible for a test case</h2>
+                    <p class="cap">Only criteria approved in Requirements reach this module. Six are still unreviewed and are held back.</p></div>
+                  <span class="chip good"><span class="dot"></span>41 eligible</span>
+                </div>
+                <div class="kv" style="padding-bottom:6px">
+                  <div class="r"><span class="k">Approved criteria</span><span class="v good">41</span></div>
+                  <div class="r"><span class="k">Awaiting review in Requirements</span><span class="v warn">6</span></div>
+                  <div class="r"><span class="k">Already have a test case</span><span class="v">38</span></div>
+                  <div class="r"><span class="k">Approved but not yet covered</span><span class="v bad">3</span></div>
+                </div>
+                <div class="tblwrap" style="margin-top:8px">
+                  <table class="tbl slim">
+                    <thead><tr><th>Criterion</th><th>Use case</th><th>Given / When / Then</th><th>Has a case</th></tr></thead>
+                    <tbody>
+                      <tr><td><span class="ref ac">BR1-UC1-AC1</span></td><td>Log in to application</td>
+                        <td>Valid credentials reach the account dashboard</td><td><span class="chip good"><span class="dot"></span>Yes</span></td></tr>
+                      <tr><td><span class="ref ac">BR1-UC1-AC2</span></td><td>Log in to application</td>
+                        <td>Wrong password shows an inline error, no session</td><td><span class="chip good"><span class="dot"></span>Yes</span></td></tr>
+                      <tr><td><span class="ref ac">BR2-UC1-AC1</span></td><td>Apply a discount code</td>
+                        <td>A valid code reduces the basket total</td><td><span class="chip good"><span class="dot"></span>Yes</span></td></tr>
+                      <tr><td><span class="ref ac">BR4-UC2-AC1</span></td><td>Refund to the original card</td>
+                        <td>A refund returns to the card that paid</td><td><span class="chip bad"><span class="dot"></span>No case</span></td></tr>
+                      <tr><td><span class="ref ac">BR5-UC1-AC2</span></td><td>View order history</td>
+                        <td>Orders list newest first, 20 per page</td><td><span class="chip bad"><span class="dot"></span>No case</span></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="tfoot"><span style="font-size:12.5px;color:var(--fg-dim)">Showing 5 of 41 approved criteria</span>
+                  <button class="act" data-goto="t2">See what was generated <svg class="icon"><use href="#i-arrow"/></svg></button></div>
+              </section>
+            </div>
+
+            <!-- ---------- STAGE 2 · GENERATE TEST CASES ---------- -->
+            <div class="view" id="t2" hidden>
+              <section class="panel">
+                <div class="phd">
+                  <div><h2>Test cases generated</h2>
+                    <p class="cap">One case per criterion, plus negative variants where the criterion implies one.</p></div>
+                  <button class="btn ghost sm"><svg class="icon"><use href="#i-zap"/></svg> Regenerate</button>
+                </div>
+                <div class="kv" style="padding-bottom:6px">
+                  <div class="r"><span class="k">Criteria in</span><span class="v">41</span></div>
+                  <div class="r"><span class="k">Cases out</span><span class="v">52</span></div>
+                  <div class="r"><span class="k">Total steps written</span><span class="v">341</span></div>
+                  <div class="r"><span class="k">Finished</span><span class="v">4 December, 11:28 · 8m 17s</span></div>
+                </div>
+                <div class="tblwrap" style="margin-top:8px">
+                  <table class="tbl slim">
+                    <thead><tr><th>Criterion</th><th>Test case</th><th>Steps</th><th>Kind</th><th>Needs data</th></tr></thead>
+                    <tbody>
+                      <tr><td><span class="ref ac">BR1-UC1-AC1</span></td><td><b>AC 1.1_Login to Application</b></td><td>6</td>
+                        <td class="stagecell">Positive</td><td><span class="chip good"><span class="dot"></span>3 fields</span></td></tr>
+                      <tr><td><span class="ref ac">BR1-UC1-AC2</span></td><td><b>AC 1.2_Login with wrong password</b></td><td>5</td>
+                        <td class="stagecell">Negative</td><td><span class="chip good"><span class="dot"></span>2 fields</span></td></tr>
+                      <tr><td><span class="ref ac">BR1-UC1-AC3</span></td><td><b>AC 1.3_Lock account after five failures</b></td><td>8</td>
+                        <td class="stagecell">Negative</td><td><span class="chip good"><span class="dot"></span>2 fields</span></td></tr>
+                      <tr><td><span class="ref ac">BR2-UC1-AC1</span></td><td><b>AC 2.1_Apply valid discount code</b></td><td>7</td>
+                        <td class="stagecell">Positive</td><td><span class="chip good"><span class="dot"></span>4 fields</span></td></tr>
+                      <tr><td><span class="ref ac">BR2-UC1-AC2</span></td><td><b>AC 2.2_Reject an expired discount code</b></td><td>6</td>
+                        <td class="stagecell">Negative</td><td><span class="chip warn"><span class="dot"></span>Not supplied</span></td></tr>
+                      <tr><td><span class="ref ac">BR3-UC2-AC1</span></td><td><b>AC 3.1_Save a delivery address</b></td><td>8</td>
+                        <td class="stagecell">Positive</td><td><span class="chip good"><span class="dot"></span>6 fields</span></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="tfoot"><span style="font-size:12.5px;color:var(--fg-dim)">Showing 6 of 52 generated cases</span>
+                  <button class="act" data-goto="t3">Go to approval <svg class="icon"><use href="#i-arrow"/></svg></button></div>
+              </section>
+            </div>
+
+            <!-- ---------- STAGE 3 · APPROVE TEST CASES ---------- -->
+            <div class="view" id="t3">
+              <section class="panel">
+                <div class="phd">
+                  <div>
+                    <h2>AC 1.1_Login to Application</h2>
+                    <p class="cap">Generated from <b>BR1-UC1-AC1</b> · 6 steps · data source: AI generated</p>
+                  </div>
+                  <div class="apr">
+                    <button class="b ok">Approve test case</button>
+                    <button class="b">Edit steps</button>
+                  </div>
+                </div>
+                <div class="tblwrap" style="margin-top:14px">
+                  <table class="tbl slim">
+                    <thead><tr>
+                      <th style="width:58px">No</th>
+                      <th>Test step description</th>
+                      <th>Expected result</th>
+                      <th style="width:220px;text-align:left">Test data</th>
+                    </tr></thead>
+                    <tbody>
+                      <tr><td><b>1</b></td><td>Navigate to the store sign-in page</td>
+                        <td>The sign-in form is displayed with email and password fields</td>
+                        <td style="text-align:left;color:var(--fg-faint)">—</td></tr>
+                      <tr><td><b>2</b></td><td>Enter a registered email address</td>
+                        <td>The email is accepted with no validation error</td>
+                        <td style="text-align:left"><code class="v">shopper.valid@example.com</code></td></tr>
+                      <tr><td><b>3</b></td><td>Enter the matching password</td>
+                        <td>The password is masked and the Sign in button becomes enabled</td>
+                        <td style="text-align:left"><code class="v">Str0ng!Pass2026</code></td></tr>
+                      <tr><td><b>4</b></td><td>Click the Sign in button</td>
+                        <td>The shopper reaches the account dashboard within three seconds</td>
+                        <td style="text-align:left;color:var(--fg-faint)">—</td></tr>
+                      <tr><td><b>5</b></td><td>Read the account greeting in the header</td>
+                        <td>The header greets the shopper by their registered first name</td>
+                        <td style="text-align:left"><code class="v">Priya</code></td></tr>
+                      <tr><td><b>6</b></td><td>Open the account menu and read the email shown</td>
+                        <td>The email matches the one used to sign in</td>
+                        <td style="text-align:left"><code class="v">shopper.valid@example.com</code></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+
+              <section class="panel">
+                <div class="phd">
+                  <div>
+                    <h2>Test cases by acceptance criterion</h2>
+                    <p class="cap">Each case maps to exactly one criterion, so coverage is countable.</p>
+                  </div>
+                  <span class="chip good"><span class="dot"></span>52 generated</span>
+                </div>
+                <div class="selbar">
+                  <label><input type="checkbox" class="ckall" data-group="tc" /> Select all 52 cases</label>
+                  <span class="cnt2" data-count="tc">0 selected</span>
+                  <span class="grow"></span>
+                  <button class="btn sm"><svg class="icon"><use href="#i-check"/></svg> Approve selected</button>
+                  <button class="btn ghost sm">Reject selected</button>
+                </div>
+                <div class="tblwrap">
+                  <table class="tbl slim">
+                    <thead><tr><th class="ck"><input type="checkbox" class="ckall" data-group="tc" /></th>
+                      <th>Criterion</th><th>Test case</th><th>Steps</th><th>Data source</th><th>Status</th></tr></thead>
+                    <tbody>
+                      <tr><td class="ck"><input type="checkbox" class="ckone" data-group="tc" /></td>
+                        <td><span class="ref ac">BR1-UC1-AC1</span></td><td><b>AC 1.1_Login to Application</b></td><td>6</td>
+                        <td class="stagecell">AI generated</td><td><span class="chip live"><span class="dot"></span>In review</span></td></tr>
+                      <tr><td class="ck"><input type="checkbox" class="ckone" data-group="tc" /></td>
+                        <td><span class="ref ac">BR1-UC1-AC2</span></td><td><b>AC 1.2_Login with wrong password</b></td><td>5</td>
+                        <td class="stagecell">AI generated</td><td><span class="chip live"><span class="dot"></span>In review</span></td></tr>
+                      <tr><td class="ck"><input type="checkbox" class="ckone" data-group="tc" /></td>
+                        <td><span class="ref ac">BR1-UC1-AC3</span></td><td><b>AC 1.3_Lock account after five failures</b></td><td>8</td>
+                        <td class="stagecell">CSV file</td><td><span class="chip good"><span class="dot"></span>Approved</span></td></tr>
+                      <tr><td class="ck"><input type="checkbox" class="ckone" data-group="tc" /></td>
+                        <td><span class="ref ac">BR2-UC1-AC1</span></td><td><b>AC 2.1_Apply valid discount code</b></td><td>7</td>
+                        <td class="stagecell">Database</td><td><span class="chip good"><span class="dot"></span>Approved</span></td></tr>
+                      <tr><td class="ck"><input type="checkbox" class="ckone" data-group="tc" /></td>
+                        <td><span class="ref ac">BR2-UC1-AC2</span></td><td><b>AC 2.2_Reject an expired discount code</b></td><td>6</td>
+                        <td class="stagecell">Excel file</td><td><span class="chip warn"><span class="dot"></span>Data pending</span></td></tr>
+                      <tr><td class="ck"><input type="checkbox" class="ckone" data-group="tc" /></td>
+                        <td><span class="ref ac">BR3-UC2-AC1</span></td><td><b>AC 3.1_Save a delivery address</b></td><td>8</td>
+                        <td class="stagecell">AI generated</td><td><span class="chip good"><span class="dot"></span>Approved</span></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="tfoot"><span style="font-size:12.5px;color:var(--fg-dim)">Showing 6 of 52 cases</span>
+                  <button class="act" data-goto="t4">Continue to test data <svg class="icon"><use href="#i-arrow"/></svg></button></div>
+              </section>
+            </div>
+
+            <!-- ---------- STAGE 4 · GENERATE TEST DATA ---------- -->
+            <div class="view" id="t4" hidden>
+              <section class="panel">
+                <div class="phd">
+                  <div><h2>Test data generated</h2>
+                    <p class="cap">Suggested from the steps and expected results of each approved case.</p></div>
+                  <button class="btn ghost sm"><svg class="icon"><use href="#i-zap"/></svg> Regenerate</button>
+                </div>
+                <div class="kv" style="padding-bottom:6px">
+                  <div class="r"><span class="k">Approved cases in</span><span class="v">38</span></div>
+                  <div class="r"><span class="k">Data sets out</span><span class="v">38</span></div>
+                  <div class="r"><span class="k">Rows written</span><span class="v">114</span></div>
+                  <div class="r"><span class="k">Cases still without data</span><span class="v warn">9</span></div>
+                </div>
+                <div class="tblwrap" style="margin-top:8px">
+                  <table class="tbl slim">
+                    <thead><tr><th>Test case</th><th>Fields</th><th>Rows</th><th>Source</th><th>State</th></tr></thead>
+                    <tbody>
+                      <tr><td><b>AC 1.1_Login to Application</b></td><td>3</td><td>3</td>
+                        <td class="stagecell">AI generated</td><td><span class="chip live"><span class="dot"></span>Awaiting approval</span></td></tr>
+                      <tr><td><b>AC 1.2_Login with wrong password</b></td><td>2</td><td>4</td>
+                        <td class="stagecell">AI generated</td><td><span class="chip live"><span class="dot"></span>Awaiting approval</span></td></tr>
+                      <tr><td><b>AC 1.3_Lock account after five failures</b></td><td>2</td><td>6</td>
+                        <td class="stagecell">CSV file</td><td><span class="chip good"><span class="dot"></span>Approved</span></td></tr>
+                      <tr><td><b>AC 2.1_Apply valid discount code</b></td><td>4</td><td>5</td>
+                        <td class="stagecell">Database</td><td><span class="chip good"><span class="dot"></span>Approved</span></td></tr>
+                      <tr><td><b>AC 2.2_Reject an expired discount code</b></td><td>4</td><td>0</td>
+                        <td class="stagecell">Excel file</td><td><span class="chip warn"><span class="dot"></span>File not uploaded</span></td></tr>
+                      <tr><td><b>AC 4.3_Pay with a saved card</b></td><td>5</td><td>0</td>
+                        <td class="stagecell">Not chosen</td><td><span class="chip bad"><span class="dot"></span>Blocked</span></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="tfoot"><span style="font-size:12.5px;color:var(--fg-dim)">Showing 6 of 47 cases</span>
+                  <button class="act" data-goto="t5">Choose a data source <svg class="icon"><use href="#i-arrow"/></svg></button></div>
+              </section>
+            </div>
+
+            <!-- ---------- STAGE 5 · SELECT DATA SOURCE ---------- -->
+            <div class="view" id="t5" hidden>
+              <section class="panel">
+                <div class="phd">
+                  <div><h2>Select data source</h2>
+                    <p class="cap">Chosen per criterion. A case inherits the source of the criterion it proves unless you override it.</p></div>
+                  <span class="chip live"><span class="dot"></span>AC 1.1_Login to Application</span>
+                </div>
+                <div class="srcs">
+                  <label class="on"><input type="radio" name="src2" checked>
+                    <span><span class="t">AI / auto generated</span>
+                    <span class="d">Derived from the steps and expected results. No connection or file needed.</span></span></label>
+                  <label><input type="radio" name="src2">
+                    <span><span class="t">Database</span>
+                    <span class="d">Query a connected customer database and map columns to fields</span></span></label>
+                  <label><input type="radio" name="src2">
+                    <span><span class="t">Excel file</span>
+                    <span class="d">Upload .xlsx, pick the sheet, map the columns</span></span></label>
+                  <label><input type="radio" name="src2">
+                    <span><span class="t">CSV file</span>
+                    <span class="d">Upload .csv, set the delimiter, map the columns</span></span></label>
+                </div>
+                <div style="padding:0 24px 22px;display:flex;gap:9px;flex-wrap:wrap">
+                  <button class="btn"><svg class="icon"><use href="#i-zap"/></svg> Generate with this source</button>
+                  <button class="btn ghost sm"><svg class="icon"><use href="#i-upload"/></svg> Upload a file</button>
+                  <button class="btn ghost sm"><svg class="icon"><use href="#i-db"/></svg> Manage connections</button>
+                </div>
+              </section>
+
+              <section class="panel">
+                <div class="phd">
+                  <div><h2>Source in use, per criterion</h2><p class="cap">So it is obvious where a value came from when a test fails.</p></div>
+                </div>
+                <div class="tblwrap" style="margin-top:14px">
+                  <table class="tbl slim">
+                    <thead><tr><th>Criterion</th><th>Source</th><th>Detail</th><th>Last refreshed</th><th>State</th></tr></thead>
+                    <tbody>
+                      <tr><td><span class="ref ac">BR1-UC1-AC1</span></td><td>AI generated</td>
+                        <td class="stagecell">3 fields from the step text</td><td class="stagecell">4 Dec</td>
+                        <td><span class="chip good"><span class="dot"></span>Ready</span></td></tr>
+                      <tr><td><span class="ref ac">BR1-UC1-AC3</span></td><td>CSV file</td>
+                        <td class="stagecell">lockout_users.csv · 6 rows</td><td class="stagecell">28 Nov</td>
+                        <td><span class="chip good"><span class="dot"></span>Ready</span></td></tr>
+                      <tr><td><span class="ref ac">BR2-UC1-AC1</span></td><td>Database</td>
+                        <td class="stagecell">aurora_staging · promo_codes</td><td class="stagecell">Today, 08:40</td>
+                        <td><span class="chip good"><span class="dot"></span>Ready</span></td></tr>
+                      <tr><td><span class="ref ac">BR2-UC1-AC2</span></td><td>Excel file</td>
+                        <td class="stagecell">No workbook uploaded yet</td><td class="stagecell">—</td>
+                        <td><span class="chip warn"><span class="dot"></span>Waiting</span></td></tr>
+                      <tr><td><span class="ref ac">BR4-UC1-AC3</span></td><td>Not chosen</td>
+                        <td class="stagecell">Payment fields cannot be invented</td><td class="stagecell">—</td>
+                        <td><span class="chip bad"><span class="dot"></span>Blocked</span></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div style="padding:16px 24px 22px">
+                  <div class="note todo"><h4>Database, Excel and CSV are new</h4>
+                    <p>Generated and file-based fixtures exist today. A database connector, and column mapping for a workbook, are what this change request adds.</p></div>
+                </div>
+              </section>
+            </div>
+
+            <!-- ---------- STAGE 6 · APPROVE TEST DATA ---------- -->
+            <div class="view" id="t6" hidden>
+              <section class="panel">
+                <div class="phd">
+                  <div>
+                    <h2>Test data · AC 1.1_Login to Application</h2>
+                    <p class="cap">Review the values before any run uses them.</p>
+                  </div>
+                  <div class="apr"><button class="b ok">Approve data set</button><button class="b">Edit values</button></div>
+                </div>
+                <div class="tblwrap" style="margin-top:14px">
+                  <table class="tbl slim">
+                    <thead><tr><th style="width:58px">Row</th><th>Email</th><th>Password</th><th>First name</th><th>Expected outcome</th></tr></thead>
+                    <tbody>
+                      <tr><td><b>1</b></td><td><code class="v">shopper.valid@example.com</code></td><td><code class="v">Str0ng!Pass2026</code></td><td>Priya</td>
+                        <td><span class="chip good"><span class="dot"></span>Signed in</span></td></tr>
+                      <tr><td><b>2</b></td><td><code class="v">second.shopper@example.com</code></td><td><code class="v">An0ther!Pass99</code></td><td>Daniel</td>
+                        <td><span class="chip good"><span class="dot"></span>Signed in</span></td></tr>
+                      <tr><td><b>3</b></td><td><code class="v">locked.user@example.com</code></td><td><code class="v">Str0ng!Pass2026</code></td><td>Aisha</td>
+                        <td><span class="chip bad"><span class="dot"></span>Blocked</span></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
+
+              <section class="panel">
+                <div class="phd">
+                  <div><h2>All data sets</h2><p class="cap">Approve them one by one, or all at once.</p></div>
+                  <span class="chip warn"><span class="dot"></span>14 awaiting approval</span>
+                </div>
+                <div class="selbar">
+                  <label><input type="checkbox" class="ckall" data-group="td" /> Select all 14 awaiting approval</label>
+                  <span class="cnt2" data-count="td">0 selected</span>
+                  <span class="grow"></span>
+                  <button class="btn sm"><svg class="icon"><use href="#i-check"/></svg> Approve selected</button>
+                  <button class="btn ghost sm">Send back for edit</button>
+                </div>
+                <div class="tblwrap">
+                  <table class="tbl slim">
+                    <thead><tr><th class="ck"><input type="checkbox" class="ckall" data-group="td" /></th>
+                      <th>Test case</th><th>Rows</th><th>Source</th><th>Reviewed by</th><th>State</th></tr></thead>
+                    <tbody>
+                      <tr><td class="ck"><input type="checkbox" class="ckone" data-group="td" /></td>
+                        <td><b>AC 1.1_Login to Application</b></td><td>3</td><td class="stagecell">AI generated</td>
+                        <td class="stagecell">—</td><td><span class="chip live"><span class="dot"></span>Awaiting</span></td></tr>
+                      <tr><td class="ck"><input type="checkbox" class="ckone" data-group="td" /></td>
+                        <td><b>AC 1.2_Login with wrong password</b></td><td>4</td><td class="stagecell">AI generated</td>
+                        <td class="stagecell">—</td><td><span class="chip live"><span class="dot"></span>Awaiting</span></td></tr>
+                      <tr><td class="ck"><input type="checkbox" class="ckone" data-group="td" /></td>
+                        <td><b>AC 3.1_Save a delivery address</b></td><td>6</td><td class="stagecell">AI generated</td>
+                        <td class="stagecell">—</td><td><span class="chip live"><span class="dot"></span>Awaiting</span></td></tr>
+                      <tr><td class="ck"><input type="checkbox" class="ckone" data-group="td" /></td>
+                        <td><b>AC 1.3_Lock account after five failures</b></td><td>6</td><td class="stagecell">CSV file</td>
+                        <td class="stagecell">Shashi Kumar</td><td><span class="chip good"><span class="dot"></span>Approved</span></td></tr>
+                      <tr><td class="ck"><input type="checkbox" class="ckone" data-group="td" /></td>
+                        <td><b>AC 2.1_Apply valid discount code</b></td><td>5</td><td class="stagecell">Database</td>
+                        <td class="stagecell">Shashi Kumar</td><td><span class="chip good"><span class="dot"></span>Approved</span></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+                <div class="tfoot"><span style="font-size:12.5px;color:var(--fg-dim)">Showing 5 of 47 data sets</span>
+                  <a class="act" href="test-lab.html">Send approved to Test Lab <svg class="icon"><use href="#i-arrow"/></svg></a></div>
+              </section>
+            </div>
+
+          </div>
+
+          <!-- ---------- side rail ---------- -->
+          <div class="side">
+            <section class="panel">
+              <div class="phd"><div><h2>Plan progress</h2><p class="cap">A case runs only when both it and its data are approved.</p></div></div>
+              <div class="prog">
+                <div class="p"><div class="lab"><span>Cases generated</span><b>52 / 52</b></div>
+                  <div class="meter"><i class="ok" style="width:100%"></i></div></div>
+                <div class="p"><div class="lab"><span>Cases approved</span><b>38 / 52</b></div>
+                  <div class="meter"><i class="run" style="width:73%"></i></div></div>
+                <div class="p"><div class="lab"><span>Data sets approved</span><b>24 / 38</b></div>
+                  <div class="meter"><i class="part" style="width:63%"></i></div></div>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="phd"><div><h2>Traceability</h2><p class="cap">Requirement through to data.</p></div></div>
+              <div class="kv">
+                <div class="r"><span class="k">Requirements</span><span class="v">9</span></div>
+                <div class="r"><span class="k">Use cases</span><span class="v">16</span></div>
+                <div class="r"><span class="k">Acceptance criteria</span><span class="v">47</span></div>
+                <div class="r"><span class="k">Test cases</span><span class="v">52</span></div>
+                <div class="r"><span class="k">Data sets</span><span class="v">38</span></div>
+              </div>
+              <div style="padding:0 24px 22px">
+                <div class="note todo">
+                  <h4>9 criteria have no test case</h4>
+                  <p>They cannot be executed until one exists, and they count against BRD coverage.</p>
+                </div>
+              </div>
+            </section>
+
+            <a class="btn" href="test-lab.html" style="justify-content:center">Send to Test Lab <svg class="icon"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.getElementById('toggle').addEventListener('click', function () {
+    document.getElementById('app').classList.toggle('tight');
+  });
+
+  var STAGES = ['t1', 't2', 't3', 't4', 't5', 't6'];
+  function openStage(id) {
+    STAGES.forEach(function (s) { document.getElementById(s).hidden = (s !== id); });
+    document.querySelectorAll('#stages .st').forEach(function (x) {
+      x.classList.toggle('sel', x.getAttribute('data-stage') === id);
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  document.querySelectorAll('#stages .st').forEach(function (b) {
+    b.addEventListener('click', function () { openStage(b.getAttribute('data-stage')); });
+  });
+  document.querySelectorAll('[data-goto]').forEach(function (b) {
+    b.addEventListener('click', function () { openStage(b.getAttribute('data-goto')); });
+  });
+
+  function tally(group) {
+    var ones = document.querySelectorAll('.ckone[data-group="' + group + '"]');
+    var n = 0;
+    ones.forEach(function (c) { if (c.checked) n++; });
+    document.querySelectorAll('[data-count="' + group + '"]').forEach(function (el) {
+      el.textContent = n + ' selected';
+    });
+    document.querySelectorAll('.ckall[data-group="' + group + '"]').forEach(function (a) {
+      a.checked = (n === ones.length && n > 0);
+      a.indeterminate = (n > 0 && n < ones.length);
+    });
+  }
+  document.querySelectorAll('.ckall').forEach(function (a) {
+    a.addEventListener('change', function () {
+      var g = a.getAttribute('data-group');
+      document.querySelectorAll('.ckone[data-group="' + g + '"]').forEach(function (c) { c.checked = a.checked; });
+      tally(g);
+    });
+  });
+  document.querySelectorAll('.ckone').forEach(function (c) {
+    c.addEventListener('change', function () { tally(c.getAttribute('data-group')); });
+  });
+
+  document.querySelectorAll('.srcs label').forEach(function (l) {
+    l.addEventListener('click', function () {
+      l.parentNode.querySelectorAll('label').forEach(function (x) { x.classList.remove('on'); });
+      l.classList.add('on');
+    });
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,253 @@
+/* ============================================================
+   Testoriumz · V4 "WORKSPACE" — module realignment
+   ------------------------------------------------------------
+   Seven named modules: Dashboard, Requirements, Test Plan,
+   Test Lab, Defects, Reports, Gap Analysis.
+
+   This file adds ONLY the components the seven screens need and
+   kit.css does not already have. Everything else — .app, .rail,
+   .nav, .panel, .phd, .tbl, .tile, .chip, .btn, .meter, .seg —
+   comes from kit.css, and every colour comes from the V1 theme,
+   so the new modules inherit the chosen direction unchanged.
+   ============================================================ */
+
+/* ---- stage flow (the BRD → UC → AC → TC journey) ------------ */
+.flow { display: flex; align-items: center; flex-wrap: wrap; gap: 0; background: var(--card);
+        border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--lift);
+        padding: 18px 22px; margin-bottom: 20px; }
+.flow .st { display: flex; align-items: center; gap: 10px; padding: 2px 0; }
+.flow .bub { width: 26px; height: 26px; border-radius: 999px; flex-shrink: 0; display: flex;
+             align-items: center; justify-content: center; font-size: 11.5px; font-weight: 700;
+             background: var(--track); color: var(--fg-dim); }
+.flow .bub .icon { width: 13px; height: 13px; }
+.flow .st.done .bub { background: var(--good); color: #fff; }
+.flow .st.now  .bub { background: var(--grad-orange); color: #fff; box-shadow: 0 3px 10px var(--accent-glow); }
+.flow .tx { font-size: 12.5px; font-weight: 600; white-space: nowrap; color: var(--fg-dim); }
+.flow .st.done .tx { color: var(--fg); }
+.flow .st.now  .tx { color: var(--accent-ink); font-weight: 700; }
+.flow .sep { flex: 1 1 18px; min-width: 18px; height: 2px; border-radius: 2px;
+             background: var(--track); margin: 0 12px; }
+.flow .sep.done { background: color-mix(in srgb, var(--good) 45%, transparent); }
+
+/* ---- two-column body: main + side rail --------------------- */
+.cols2 { display: grid; grid-template-columns: minmax(0,1fr) 316px; gap: 20px; align-items: start; }
+@media (max-width: 1180px) { .cols2 { grid-template-columns: 1fr; } }
+.side { display: flex; flex-direction: column; gap: 20px; }
+.stack { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+
+/* ---- key / value rows in side panels ----------------------- */
+.kv { display: flex; flex-direction: column; gap: 11px; padding: 16px 24px 22px; }
+.kv .r { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; font-size: 13px; }
+.kv .r .k { color: var(--fg-dim); }
+.kv .r .v { font-weight: 650; font-variant-numeric: tabular-nums; }
+.kv .r .v.good { color: var(--good); } .kv .r .v.bad { color: var(--bad); }
+.kv .r .v.warn { color: var(--warn); }
+
+/* ---- progress rows ----------------------------------------- */
+.prog { padding: 16px 24px 22px; display: flex; flex-direction: column; gap: 15px; }
+.prog .p .lab { display: flex; justify-content: space-between; font-size: 12.5px; margin-bottom: 7px; }
+.prog .p .lab b { font-variant-numeric: tabular-nums; }
+
+/* ---- traceability tree: BR → UC → AC ----------------------- */
+.trace { padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 14px; }
+.br { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.br > .hd { background: var(--sunk); padding: 14px 16px; border-bottom: 1px solid var(--line); }
+.br > .bd { padding: 14px 16px; display: flex; flex-direction: column; gap: 14px; }
+.br.flat { padding: 14px 16px; }
+.ttl { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; }
+.ttl .nm { font-size: 13.5px; font-weight: 650; letter-spacing: -0.01em; }
+.src { font-size: 12px; color: var(--fg-dim); margin: 5px 0 0; }
+
+.ref { font-family: var(--font-mono, ui-monospace, Consolas, monospace); font-size: 11px;
+       font-weight: 700; letter-spacing: .02em; padding: 3px 8px; border-radius: 6px;
+       background: var(--brand-ink); color: #fff; white-space: nowrap; }
+.ref.uc { background: color-mix(in srgb, var(--brand-blue) 13%, transparent); color: var(--brand-blue); }
+.ref.ac { background: var(--field); color: var(--fg-dim); }
+
+/* acceptance-criteria rows under a use case */
+.acs { border-left: 2px solid var(--line); padding-left: 16px; display: flex;
+       flex-direction: column; gap: 14px; }
+.ac { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.ac .txt { min-width: 0; }
+.ac .txt p { margin: 5px 0 0; font-size: 13px; line-height: 1.55; }
+
+/* approve / edit / reject */
+.apr { display: flex; gap: 7px; flex-shrink: 0; }
+.apr .b { border: 1px solid var(--line); background: var(--card); color: var(--fg);
+          border-radius: 8px; padding: 6px 12px; font: inherit; font-size: 12px;
+          font-weight: 650; cursor: pointer; white-space: nowrap; }
+.apr .b:hover { background: var(--hover); border-color: var(--line-mid); }
+.apr .b.ok { background: var(--good); border-color: var(--good); color: #fff; }
+.apr .b.ok:hover { filter: brightness(1.06); background: var(--good); }
+.apr .b.no { color: var(--bad); }
+
+/* ---- data-source chooser ----------------------------------- */
+.srcs { padding: 16px 24px 22px; display: flex; flex-direction: column; gap: 10px; }
+.srcs label { display: flex; gap: 11px; align-items: flex-start; border: 1px solid var(--line);
+              border-radius: 12px; padding: 12px 13px; cursor: pointer; transition: border-color .13s, background .13s; }
+.srcs label:hover { border-color: var(--line-mid); background: var(--hover); }
+.srcs label.on { border: 2px solid var(--accent); background: var(--accent-wash); padding: 11px 12px; }
+.srcs input { margin: 2px 0 0; accent-color: var(--accent); flex-shrink: 0; }
+.srcs .t { display: block; font-size: 13px; font-weight: 650; }
+.srcs .d { display: block; font-size: 12px; color: var(--fg-dim); margin-top: 2px; line-height: 1.45; }
+.srcs label.on .d { color: var(--accent-ink); }
+
+/* ---- notes: what is built, what is not --------------------- */
+.note { border-radius: 14px; padding: 15px 17px; font-size: 12.5px; line-height: 1.6; }
+.note h4 { margin: 0 0 5px; font-size: 12.5px; font-weight: 700; }
+.note p { margin: 0; }
+.note.todo { background: color-mix(in srgb, var(--warn) 9%, var(--card));
+             border: 1px solid color-mix(in srgb, var(--warn) 32%, transparent); color: #7a5312; }
+.note.todo h4 { color: #5d3d09; }
+.note.info { background: var(--field); border: 1px solid var(--line); color: var(--fg-dim); }
+
+/* ---- expected vs actual (defect detail) -------------------- */
+.ea { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; padding: 0 24px 22px; }
+@media (max-width: 820px) { .ea { grid-template-columns: 1fr; } }
+.ea .bx { border-radius: 12px; padding: 13px 15px; font-size: 12.5px; line-height: 1.6; }
+.ea .bx b { display: block; margin-bottom: 3px; }
+.ea .bx.exp { background: color-mix(in srgb, var(--good) 8%, var(--card));
+              border: 1px solid color-mix(in srgb, var(--good) 28%, transparent); }
+.ea .bx.exp b { color: var(--good); }
+.ea .bx.act { background: color-mix(in srgb, var(--bad) 7%, var(--card));
+              border: 1px solid color-mix(in srgb, var(--bad) 26%, transparent); }
+.ea .bx.act b { color: var(--bad); }
+.ea ol { margin: 0; padding-left: 19px; font-size: 13px; line-height: 1.8; }
+
+/* ---- evidence / token chips -------------------------------- */
+.toks { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 0 24px 22px; }
+.tok2 { font-size: 11.5px; font-weight: 650; padding: 6px 12px; border-radius: 8px;
+        background: var(--field); color: var(--fg-dim); border: 1px solid var(--line); }
+code.v { font-family: var(--font-mono, ui-monospace, Consolas, monospace); font-size: 11.5px;
+         background: var(--field); border: 1px solid var(--line); padding: 2px 7px; border-radius: 6px; }
+
+/* ---- live run strip ---------------------------------------- */
+.live { padding: 18px 24px 22px; }
+.live .bar { height: 8px; border-radius: 999px; background: var(--track); overflow: hidden; margin-bottom: 8px; }
+.live .bar i { display: block; height: 100%; background: var(--grad-orange); }
+.live .meta { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--fg-dim); }
+.term { background: var(--brand-ink); border-radius: 12px; padding: 13px 15px; font-family: var(--font-mono, ui-monospace, Consolas, monospace);
+        font-size: 11.5px; line-height: 1.85; color: #9aa6ba; }
+.term .ok { color: #46d18b; } .term .run { color: #ffb028; }
+
+/* ---- simple bar chart -------------------------------------- */
+.bars { display: flex; align-items: flex-end; gap: 20px; height: 180px; padding: 18px 24px 22px; }
+.bars .c { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.bars .c .n { font-size: 12.5px; font-weight: 650; font-variant-numeric: tabular-nums; }
+.bars .c .b { width: 100%; max-width: 64px; border-radius: 7px 7px 0 0; background: var(--grad-green); }
+.bars .c .b.warn { background: var(--grad-orange); }
+.bars .c .x { font-size: 11px; color: var(--fg-dim); }
+
+/* ---- untested route list ----------------------------------- */
+.routes { padding: 16px 24px 22px; display: flex; flex-direction: column; gap: 9px; }
+.routes .r { display: flex; align-items: center; justify-content: space-between; gap: 12px;
+             padding: 9px 12px; border-radius: 10px; font-size: 12px;
+             background: color-mix(in srgb, var(--warn) 8%, var(--card));
+             border: 1px solid color-mix(in srgb, var(--warn) 28%, transparent); }
+.routes .r code { font-family: var(--font-mono, ui-monospace, Consolas, monospace); color: #7a5312; }
+.routes .r .s { font-size: 10px; font-weight: 800; letter-spacing: .08em; color: #7a5312; }
+.routes .r.mute { background: var(--sunk); border-color: var(--line); }
+.routes .r.mute code, .routes .r.mute .s { color: var(--fg-dim); }
+
+/* ---- a percentage printed under a kit .meter ---------------- */
+.mnum { display: block; margin-top: 6px; font-size: 11.5px; font-weight: 650;
+        color: var(--fg-dim); font-variant-numeric: tabular-nums; }
+
+/* ============================================================
+   Round 2 — the stage flow becomes real tabs, plus the
+   components those extra views need.
+   ============================================================ */
+
+/* ---- the stepper is now clickable -------------------------- */
+.flow .st { cursor: pointer; border-radius: 10px; padding: 5px 9px; margin: -3px 0;
+            background: none; border: 0; font: inherit; transition: background .13s; }
+.flow .st:hover { background: var(--hover); }
+.flow .st.sel { background: var(--accent-wash); }
+.flow .st.sel .tx { color: var(--accent-ink); font-weight: 700; }
+.flow .st.sel .bub { box-shadow: 0 0 0 3px var(--accent-wash); }
+.flowhint { font-size: 12px; color: var(--fg-dim); margin: -12px 0 20px 2px; }
+
+/* ---- a stage view -------------------------------------------- */
+.view[hidden] { display: none; }
+
+/* ---- uploaded document preview ------------------------------- */
+.docp { display: grid; grid-template-columns: 196px minmax(0,1fr); gap: 22px; padding: 18px 24px 24px; }
+@media (max-width: 760px) { .docp { grid-template-columns: 1fr; } }
+.page { background: #fff; border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--lift);
+        padding: 15px 14px; aspect-ratio: 1 / 1.414; overflow: hidden; position: relative; }
+.page .ph { height: 7px; border-radius: 3px; background: var(--brand-ink); width: 62%; margin-bottom: 11px; }
+.page .ln { height: 4px; border-radius: 2px; background: var(--line); margin-bottom: 6px; }
+.page .ln.s { width: 72%; } .page .ln.m { width: 88%; } .page .ln.g { background: var(--line-mid); }
+.page .gap { height: 10px; }
+.page .pn { position: absolute; left: 0; right: 0; bottom: 9px; text-align: center;
+            font-size: 9px; color: var(--fg-faint); }
+.docmeta { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.docmeta .nm2 { font-size: 15px; font-weight: 700; letter-spacing: -0.015em; }
+.docfacts { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 10px 20px; }
+.docfacts .f { font-size: 12.5px; }
+.docfacts .f span { display: block; color: var(--fg-faint); font-size: 11px; font-weight: 700;
+                    letter-spacing: .06em; text-transform: uppercase; margin-bottom: 2px; }
+.docacts { display: flex; flex-wrap: wrap; gap: 8px; }
+.vers { display: flex; flex-direction: column; gap: 0; padding: 0 24px 22px; }
+.vers .v2 { display: flex; align-items: center; gap: 12px; padding: 11px 0; font-size: 12.5px;
+            border-top: 1px solid var(--line); }
+.vers .v2 .tag { font-weight: 700; } .vers .v2 .when { color: var(--fg-dim); }
+.vers .v2 .grow { flex: 1; }
+
+/* ---- select-all bar above a table ---------------------------- */
+.selbar { display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+          padding: 12px 24px; background: var(--sunk); border-top: 1px solid var(--line);
+          border-bottom: 1px solid var(--line); font-size: 12.5px; }
+.selbar label { display: flex; align-items: center; gap: 9px; font-weight: 650; cursor: pointer; }
+.selbar input { accent-color: var(--accent); width: 15px; height: 15px; }
+.selbar .grow { flex: 1; }
+.selbar .cnt2 { color: var(--fg-dim); font-variant-numeric: tabular-nums; }
+td.ck, th.ck { width: 40px; text-align: center; }
+td.ck input, th.ck input { accent-color: var(--accent); width: 15px; height: 15px; }
+
+/* ---- expandable test-case row -------------------------------- */
+tr.caserow { cursor: pointer; }
+tr.caserow:hover > td { background: var(--hover); }
+tr.caserow .twist { display: inline-flex; width: 15px; color: var(--fg-faint); transition: transform .14s; }
+tr.caserow.open .twist { transform: rotate(90deg); color: var(--accent); }
+tr.casedet > td { background: var(--sunk); padding: 0 !important; }
+tr.casedet[hidden] { display: none; }
+.detwrap { padding: 18px 22px 20px; display: flex; flex-direction: column; gap: 16px; }
+.detwrap h5 { margin: 0 0 9px; font-size: 11px; font-weight: 800; letter-spacing: .08em;
+              text-transform: uppercase; color: var(--fg-faint); }
+.detwrap .inner2 { background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.detwrap table { margin: 0; }
+.stepok { color: var(--good); } .stepno { color: var(--bad); }
+.evid { display: flex; flex-wrap: wrap; gap: 10px; }
+.evid a { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 650;
+          border: 1px solid var(--line); background: var(--card); border-radius: 10px;
+          padding: 8px 12px; color: var(--fg); }
+.evid a:hover { border-color: var(--accent); color: var(--accent-ink); }
+.evid a .icon { width: 14px; height: 14px; }
+.shot { width: 112px; height: 70px; border-radius: 8px; background: var(--brand-ink);
+        display: flex; align-items: center; justify-content: center; color: #7d889c; font-size: 10.5px; }
+
+/* ---- run switcher -------------------------------------------- */
+.runs { display: flex; flex-direction: column; padding: 6px 12px 14px; }
+.runs .run2 { display: flex; align-items: center; gap: 11px; padding: 10px 12px; border-radius: 10px;
+              font-size: 12.5px; color: inherit; }
+.runs .run2:hover { background: var(--hover); }
+.runs .run2.on { background: var(--accent-wash); }
+.runs .run2 .id { font-weight: 700; font-variant-numeric: tabular-nums; }
+.runs .run2 .grow { flex: 1; }
+.runs .run2 .when { color: var(--fg-dim); font-size: 11.5px; }
+.runs .run2 .pc { font-weight: 700; font-variant-numeric: tabular-nums; }
+.runs .run2 .pc.good { color: var(--good); } .runs .run2 .pc.bad { color: var(--bad); }
+
+/* ---- requirement-type view ----------------------------------- */
+.types { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px;
+         padding: 18px 24px 22px; }
+.tcard { border: 1px solid var(--line); border-radius: 13px; padding: 14px 15px; }
+.tcard .h { display: flex; align-items: center; gap: 9px; margin-bottom: 7px; }
+.tcard .h .icon { width: 15px; height: 15px; color: var(--brand-blue); }
+.tcard .h b { font-size: 13px; }
+.tcard .n2 { font-size: 22px; font-weight: 750; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.tcard p { margin: 4px 0 0; font-size: 12px; color: var(--fg-dim); line-height: 1.55; }
+
+/* checkbox hooks used by the select-all behaviour */
+.ckall, .ckone { accent-color: var(--accent); width: 15px; height: 15px; }

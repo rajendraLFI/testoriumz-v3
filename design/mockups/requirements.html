@@ -1,0 +1,639 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Testoriumz — Requirements</title>
+<link rel="stylesheet" href="kit.css" />
+<link rel="stylesheet" href="theme.css" />
+<link rel="stylesheet" href="workspace.css" />
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M11 18l-6-6 6-6"/></symbol>
+  <symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 12h4l3 8 4-16 3 8h4"/></symbol>
+  <symbol id="i-scroll" viewBox="0 0 24 24"><path d="M6 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6"/><path d="M6 3a2 2 0 0 0-2 2v3h3M9 8h7M9 12h7M9 16h5"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3v7L4.5 18a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L15 10V3"/><path d="M8 3h8M7.5 14h9"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></symbol>
+  <symbol id="i-bug" viewBox="0 0 24 24"><rect x="8" y="6" width="8" height="14" rx="4"/><path d="M8 12H4M20 12h-4M8.5 7.5 6 5M15.5 7.5 18 5M8.5 17.5 6 20M15.5 17.5 18 20"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+  <symbol id="i-filesearch" viewBox="0 0 24 24"><path d="M13 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5"/><path d="M13 3v5h5"/><circle cx="16.5" cy="16.5" r="3"/><path d="m21 21-1.9-1.9"/></symbol>
+  <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 16V4M8 8l4-4 4 4"/><path d="M5 16v3a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-3"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v12M8 12l4 4 4-4"/><path d="M5 20h14"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12.5 5 5L20 6.5"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-cleft" viewBox="0 0 24 24"><path d="m11 17-5-5 5-5M18 17l-5-5 5-5"/></symbol>
+  <symbol id="i-cright" viewBox="0 0 24 24"><path d="m13 17 5-5-5-5M6 17l5-5-5-5"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M8 13h8M8 17h6"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M8 8l4-4 4 4"/><path d="M4 18v1a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7.5" ry="3"/><path d="M4.5 6v12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6"/><path d="M4.5 12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3"/></symbol>
+  <symbol id="i-gauge" viewBox="0 0 24 24"><path d="M4 18a9 9 0 1 1 16 0"/><path d="m12 14 4-4"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a4 4 0 0 0 6 .5l2-2a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 11a4 4 0 0 0-6-.5l-2 2A4 4 0 0 0 11.7 18l1-1"/></symbol>
+</svg>
+
+<div class="app" id="app">
+
+  <aside class="rail">
+    <div class="brand">
+      <svg class="mark" viewBox="0 0 37 46" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M0 42.8568H6.51259C12.5077 42.8568 17.3691 37.83 17.3691 31.6301V3H10.8565C4.85921 3 0 8.02682 0 14.2267V42.8568Z" fill="#FFD600"/>
+        <path d="M36.7655 3.11426V10.471C36.7655 16.722 32.1919 21.7906 26.549 21.7906H19.3965V3.11426H36.7655Z" fill="#FF7800"/>
+        <path d="M36.7655 24.3516V31.7083C36.7655 37.9593 32.1919 43.0279 26.549 43.0279H19.3965V24.3516H36.7655Z" fill="#2D58C0"/>
+      </svg>
+      <span class="word">Testoriumz</span>
+      <button class="collapse" id="toggle" title="Collapse / expand menu" aria-label="Collapse or expand the menu">
+        <svg class="icon in"><use href="#i-cleft"/></svg>
+        <svg class="icon out"><use href="#i-cright"/></svg>
+      </button>
+    </div>
+
+    <a class="backlink" href="projects.html"><svg class="icon"><use href="#i-back"/></svg><span class="lbl">All projects</span></a>
+
+    <div class="projcard">
+      <div class="r3">
+        <span class="pav" style="background:var(--grad-red)">AC</span>
+        <span class="ptxt" style="min-width:0"><span class="pn">Aurora Commerce</span><span class="pu">shop.aurora.io</span></span>
+      </div>
+      <div class="st3"><span class="chip warn"><span class="dot"></span>6 criteria awaiting you</span></div>
+    </div>
+
+    <div class="navsec">Plan</div>
+    <a class="nav" href="dashboard.html"><svg class="icon"><use href="#i-activity"/></svg><span class="lbl">Dashboard</span></a>
+    <a class="nav on" href="requirements.html"><svg class="icon"><use href="#i-scroll"/></svg><span class="lbl">Requirements</span><span class="count">6</span></a>
+    <a class="nav" href="test-plan.html"><svg class="icon"><use href="#i-flask"/></svg><span class="lbl">Test Plan</span><span class="count">52</span></a>
+
+    <div class="navsec">Execute</div>
+    <a class="nav" href="test-lab.html"><svg class="icon"><use href="#i-play"/></svg><span class="lbl">Test Lab</span></a>
+    <a class="nav" href="defects.html"><svg class="icon"><use href="#i-bug"/></svg><span class="lbl">Defects</span><span class="count">4</span></a>
+
+    <div class="navsec">Analyse</div>
+    <a class="nav" href="reports.html"><svg class="icon"><use href="#i-chart"/></svg><span class="lbl">Reports</span></a>
+    <a class="nav" href="gap-analysis.html"><svg class="icon"><use href="#i-filesearch"/></svg><span class="lbl">Gap Analysis</span></a>
+
+    <div class="railfoot">
+      <div class="who">
+        <span class="ini">PM</span>
+        <span class="meta"><span class="nm">Priya Menon</span><br><span class="rl">Business analyst</span></span>
+      </div>
+    </div>
+  </aside>
+
+  <div class="body">
+    <div class="sheet">
+      <div class="inner">
+
+        <div class="phead">
+          <div>
+            <h1>Requirements</h1>
+            <p class="sub">Turn the BRD into business use cases and acceptance criteria.</p>
+          </div>
+          <div class="acts">
+            <div class="seg" id="scope">
+              <button class="on" data-scope="business">Business view</button>
+              <button data-scope="alltypes">All requirement types</button>
+            </div>
+            <button class="btn ghost sm"><svg class="icon"><use href="#i-upload"/></svg> Upload BRD</button>
+          </div>
+        </div>
+
+        <!-- ================= BUSINESS VIEW ================= -->
+        <div class="view" id="business">
+
+          <div class="flow" id="stages">
+            <button class="st done" data-stage="g1"><span class="bub"><svg class="icon"><use href="#i-check"/></svg></span><span class="tx">Upload BRD / PRD</span></button>
+            <span class="sep done"></span>
+            <button class="st done" data-stage="g2"><span class="bub"><svg class="icon"><use href="#i-check"/></svg></span><span class="tx">Generate use cases</span></button>
+            <span class="sep done"></span>
+            <button class="st done" data-stage="g3"><span class="bub"><svg class="icon"><use href="#i-check"/></svg></span><span class="tx">Approve use cases</span></button>
+            <span class="sep done"></span>
+            <button class="st done" data-stage="g4"><span class="bub"><svg class="icon"><use href="#i-check"/></svg></span><span class="tx">Generate criteria</span></button>
+            <span class="sep"></span>
+            <button class="st now sel" data-stage="g5"><span class="bub">5</span><span class="tx">Approve criteria</span></button>
+            <span class="sep"></span>
+            <button class="st" data-stage="g6"><span class="bub">6</span><span class="tx">Export / publish</span></button>
+          </div>
+          <p class="flowhint">Every stage stays open — click one to see what it produced. Stage 5 is where the work is now.</p>
+
+          <div class="cols2">
+            <div class="stack">
+
+              <!-- ---------- STAGE 1 · UPLOAD ---------- -->
+              <div class="view" id="g1" hidden>
+                <section class="panel">
+                  <div class="phd">
+                    <div><h2>Source document</h2><p class="cap">Everything below is read out of this file, and traced back to it.</p></div>
+                    <span class="chip good"><span class="dot"></span>Extracted</span>
+                  </div>
+                  <div class="docp">
+                    <div class="page">
+                      <div class="ph"></div>
+                      <div class="ln m"></div><div class="ln"></div><div class="ln s"></div>
+                      <div class="gap"></div>
+                      <div class="ln g" style="width:46%"></div>
+                      <div class="ln"></div><div class="ln m"></div><div class="ln"></div><div class="ln s"></div>
+                      <div class="gap"></div>
+                      <div class="ln g" style="width:38%"></div>
+                      <div class="ln m"></div><div class="ln"></div><div class="ln"></div><div class="ln s"></div>
+                      <div class="gap"></div>
+                      <div class="ln"></div><div class="ln m"></div>
+                      <span class="pn">Page 1 of 38</span>
+                    </div>
+                    <div class="docmeta">
+                      <div>
+                        <div class="nm2">Checkout_BRD_v4.2.pdf</div>
+                        <p class="src">Uploaded 2 December 2026 by Priya Menon</p>
+                      </div>
+                      <div class="docfacts">
+                        <div class="f"><span>Type</span>Business requirements document</div>
+                        <div class="f"><span>Size</span>2.4 MB · 38 pages</div>
+                        <div class="f"><span>Version</span>4.2 (current)</div>
+                        <div class="f"><span>Extracted</span>9 requirements, 16 use cases</div>
+                      </div>
+                      <div class="docacts">
+                        <button class="btn sm"><svg class="icon"><use href="#i-download"/></svg> Download</button>
+                        <button class="btn ghost sm"><svg class="icon"><use href="#i-eye"/></svg> Open full preview</button>
+                        <button class="btn ghost sm"><svg class="icon"><use href="#i-upload"/></svg> Upload new version</button>
+                      </div>
+                      <div class="note info">
+                        <p>Replacing the document re-reads it and marks anything that changed, so approvals already given are not silently lost.</p>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="panel">
+                  <div class="phd"><div><h2>Version history</h2><p class="cap">Each upload is kept, so a criterion can always name the version it came from.</p></div></div>
+                  <div class="vers">
+                    <div class="v2"><span class="tag">v4.2</span><span class="grow">Checkout_BRD_v4.2.pdf · 38 pages</span>
+                      <span class="when">2 Dec</span><span class="chip good"><span class="dot"></span>Current</span></div>
+                    <div class="v2"><span class="tag">v4.1</span><span class="grow">Checkout_BRD_v4.1.pdf · 36 pages</span>
+                      <span class="when">18 Nov</span><button class="btn ghost sm"><svg class="icon"><use href="#i-download"/></svg> Download</button></div>
+                    <div class="v2"><span class="tag">v4.0</span><span class="grow">Checkout_BRD_v4.0.docx · 34 pages</span>
+                      <span class="when">3 Nov</span><button class="btn ghost sm"><svg class="icon"><use href="#i-download"/></svg> Download</button></div>
+                    <div class="v2"><span class="tag">PRD</span><span class="grow">Aurora_Promotions_PRD.docx · 11 pages</span>
+                      <span class="when">28 Oct</span><button class="btn ghost sm"><svg class="icon"><use href="#i-download"/></svg> Download</button></div>
+                  </div>
+                </section>
+              </div>
+
+              <!-- ---------- STAGE 2 · GENERATE USE CASES ---------- -->
+              <div class="view" id="g2" hidden>
+                <section class="panel">
+                  <div class="phd">
+                    <div><h2>Use cases generated from the document</h2>
+                      <p class="cap">9 business requirements in, 16 use cases out. Nothing is approved at this stage.</p></div>
+                    <button class="btn ghost sm"><svg class="icon"><use href="#i-zap"/></svg> Regenerate</button>
+                  </div>
+                  <div class="kv" style="padding-bottom:6px">
+                    <div class="r"><span class="k">Read from</span><span class="v">Checkout_BRD_v4.2.pdf</span></div>
+                    <div class="r"><span class="k">Finished</span><span class="v">2 December, 14:06 · 3m 41s</span></div>
+                    <div class="r"><span class="k">Requirements found</span><span class="v">9</span></div>
+                    <div class="r"><span class="k">Use cases proposed</span><span class="v">16</span></div>
+                  </div>
+                  <div class="tblwrap" style="margin-top:8px">
+                    <table class="tbl slim">
+                      <thead><tr><th>Reference</th><th>Use case</th><th>From requirement</th><th>Source in document</th><th>Criteria</th></tr></thead>
+                      <tbody>
+                        <tr><td><span class="ref uc">BR1-UC1</span></td><td><b>Log in to application</b></td><td>Registered shoppers can sign in</td><td class="stagecell">§3.1, p.7</td><td>3</td></tr>
+                        <tr><td><span class="ref uc">BR1-UC2</span></td><td><b>Reset a forgotten password</b></td><td>Registered shoppers can sign in</td><td class="stagecell">§3.2, p.8</td><td>3</td></tr>
+                        <tr><td><span class="ref uc">BR2-UC1</span></td><td><b>Apply a discount code</b></td><td>Shoppers can apply a promotion</td><td class="stagecell">§5.4, p.19</td><td>4</td></tr>
+                        <tr><td><span class="ref uc">BR2-UC2</span></td><td><b>Remove a discount code</b></td><td>Shoppers can apply a promotion</td><td class="stagecell">§5.4, p.20</td><td>3</td></tr>
+                        <tr><td><span class="ref uc">BR3-UC1</span></td><td><b>Add a delivery address</b></td><td>Shoppers manage delivery addresses</td><td class="stagecell">§6.2, p.24</td><td>2</td></tr>
+                        <tr><td><span class="ref uc">BR3-UC2</span></td><td><b>Edit a saved address</b></td><td>Shoppers manage delivery addresses</td><td class="stagecell">§6.2, p.25</td><td>3</td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <div class="tfoot"><span style="font-size:12.5px;color:var(--fg-dim)">Showing 6 of 16 generated use cases</span>
+                    <button class="act" data-goto="g3">Go to approval <svg class="icon"><use href="#i-arrow"/></svg></button></div>
+                </section>
+              </div>
+
+              <!-- ---------- STAGE 3 · APPROVE USE CASES ---------- -->
+              <div class="view" id="g3" hidden>
+                <section class="panel">
+                  <div class="phd">
+                    <div><h2>Approve use cases</h2><p class="cap">Criteria are only generated for a use case once it is approved.</p></div>
+                    <span class="chip good"><span class="dot"></span>16 of 16 approved</span>
+                  </div>
+                  <div class="selbar">
+                    <label><input type="checkbox" class="ckall" data-group="uc" /> Select all</label>
+                    <span class="cnt2" data-count="uc">0 selected</span>
+                    <span class="grow"></span>
+                    <button class="btn sm"><svg class="icon"><use href="#i-check"/></svg> Approve selected</button>
+                    <button class="btn ghost sm">Reject selected</button>
+                  </div>
+                  <div class="tblwrap">
+                    <table class="tbl slim">
+                      <thead><tr><th class="ck"><input type="checkbox" class="ckall" data-group="uc" /></th>
+                        <th>Reference</th><th>Use case</th><th>Criteria</th><th>Reviewed by</th><th>Status</th></tr></thead>
+                      <tbody>
+                        <tr><td class="ck"><input type="checkbox" class="ckone" data-group="uc" /></td><td><span class="ref uc">BR1-UC1</span></td>
+                          <td><b>Log in to application</b></td><td>3</td><td class="stagecell">Priya Menon</td>
+                          <td><span class="chip good"><span class="dot"></span>Approved</span></td></tr>
+                        <tr><td class="ck"><input type="checkbox" class="ckone" data-group="uc" /></td><td><span class="ref uc">BR1-UC2</span></td>
+                          <td><b>Reset a forgotten password</b></td><td>3</td><td class="stagecell">Priya Menon</td>
+                          <td><span class="chip good"><span class="dot"></span>Approved</span></td></tr>
+                        <tr><td class="ck"><input type="checkbox" class="ckone" data-group="uc" /></td><td><span class="ref uc">BR2-UC1</span></td>
+                          <td><b>Apply a discount code</b></td><td>4</td><td class="stagecell">Shashi Kumar</td>
+                          <td><span class="chip good"><span class="dot"></span>Approved</span></td></tr>
+                        <tr><td class="ck"><input type="checkbox" class="ckone" data-group="uc" /></td><td><span class="ref uc">BR2-UC2</span></td>
+                          <td><b>Remove a discount code</b></td><td>3</td><td class="stagecell">Shashi Kumar</td>
+                          <td><span class="chip good"><span class="dot"></span>Approved</span></td></tr>
+                        <tr><td class="ck"><input type="checkbox" class="ckone" data-group="uc" /></td><td><span class="ref uc">BR3-UC1</span></td>
+                          <td><b>Add a delivery address</b></td><td>2</td><td class="stagecell">Priya Menon</td>
+                          <td><span class="chip good"><span class="dot"></span>Approved</span></td></tr>
+                        <tr><td class="ck"><input type="checkbox" class="ckone" data-group="uc" /></td><td><span class="ref uc">BR3-UC2</span></td>
+                          <td><b>Edit a saved address</b></td><td>3</td><td class="stagecell">Priya Menon</td>
+                          <td><span class="chip good"><span class="dot"></span>Approved</span></td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <div class="tfoot"><span style="font-size:12.5px;color:var(--fg-dim)">Showing 6 of 16 · this stage is complete</span></div>
+                </section>
+              </div>
+
+              <!-- ---------- STAGE 4 · GENERATE CRITERIA ---------- -->
+              <div class="view" id="g4" hidden>
+                <section class="panel">
+                  <div class="phd">
+                    <div><h2>Acceptance criteria generated</h2>
+                      <p class="cap">Written as Given / When / Then against each approved use case.</p></div>
+                    <button class="btn ghost sm"><svg class="icon"><use href="#i-zap"/></svg> Regenerate for selected</button>
+                  </div>
+                  <div class="kv" style="padding-bottom:6px">
+                    <div class="r"><span class="k">Approved use cases in</span><span class="v">16</span></div>
+                    <div class="r"><span class="k">Criteria out</span><span class="v">47</span></div>
+                    <div class="r"><span class="k">Average per use case</span><span class="v">2.9</span></div>
+                    <div class="r"><span class="k">Finished</span><span class="v">3 December, 09:12 · 6m 05s</span></div>
+                  </div>
+                  <div class="tblwrap" style="margin-top:8px">
+                    <table class="tbl slim">
+                      <thead><tr><th>Use case</th><th>Criteria</th><th>References</th><th>Review state</th></tr></thead>
+                      <tbody>
+                        <tr><td><b>BR1-UC1 · Log in to application</b></td><td>3</td>
+                          <td class="stagecell">AC1, AC2, AC3</td><td><span class="chip warn"><span class="dot"></span>2 awaiting review</span></td></tr>
+                        <tr><td><b>BR1-UC2 · Reset a forgotten password</b></td><td>3</td>
+                          <td class="stagecell">AC1, AC2, AC3</td><td><span class="chip warn"><span class="dot"></span>3 awaiting review</span></td></tr>
+                        <tr><td><b>BR2-UC1 · Apply a discount code</b></td><td>4</td>
+                          <td class="stagecell">AC1 – AC4</td><td><span class="chip good"><span class="dot"></span>All approved</span></td></tr>
+                        <tr><td><b>BR2-UC2 · Remove a discount code</b></td><td>3</td>
+                          <td class="stagecell">AC1, AC2, AC3</td><td><span class="chip good"><span class="dot"></span>All approved</span></td></tr>
+                        <tr><td><b>BR3-UC1 · Add a delivery address</b></td><td>2</td>
+                          <td class="stagecell">AC1, AC2</td><td><span class="chip good"><span class="dot"></span>All approved</span></td></tr>
+                        <tr><td><b>BR3-UC2 · Edit a saved address</b></td><td>3</td>
+                          <td class="stagecell">AC1, AC2, AC3</td><td><span class="chip warn"><span class="dot"></span>1 awaiting review</span></td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <div class="tfoot"><span style="font-size:12.5px;color:var(--fg-dim)">Showing 6 of 16 use cases · 47 criteria in total</span>
+                    <button class="act" data-goto="g5">Go to approval <svg class="icon"><use href="#i-arrow"/></svg></button></div>
+                </section>
+              </div>
+
+              <!-- ---------- STAGE 5 · APPROVE CRITERIA ---------- -->
+              <div class="view" id="g5">
+                <section class="panel">
+                  <div class="phd" style="align-items:center;padding-bottom:22px">
+                    <div style="display:flex;align-items:center;gap:14px">
+                      <span class="avat b"><svg class="icon" style="width:18px;height:18px"><use href="#i-file"/></svg></span>
+                      <div>
+                        <h2>Checkout_BRD_v4.2.pdf</h2>
+                        <p class="cap">Version 4.2 · 38 pages · uploaded 2 December · 9 requirements extracted</p>
+                      </div>
+                    </div>
+                    <div style="display:flex;gap:8px">
+                      <button class="btn ghost sm"><svg class="icon"><use href="#i-download"/></svg> Download</button>
+                      <button class="btn ghost sm" data-goto="g1"><svg class="icon"><use href="#i-eye"/></svg> Preview</button>
+                    </div>
+                  </div>
+                </section>
+
+                <section class="panel">
+                  <div class="phd">
+                    <div>
+                      <h2>Business requirements, use cases and criteria</h2>
+                      <p class="cap">Every item is traced back to the sentence it came from.</p>
+                    </div>
+                    <span class="chip good"><span class="dot"></span>41 of 47 approved</span>
+                  </div>
+
+                  <div class="selbar">
+                    <label><input type="checkbox" class="ckall" data-group="ac" /> Select all unreviewed criteria</label>
+                    <span class="cnt2" data-count="ac">0 selected</span>
+                    <span class="grow"></span>
+                    <button class="btn sm"><svg class="icon"><use href="#i-check"/></svg> Approve selected</button>
+                    <button class="btn ghost sm">Reject selected</button>
+                  </div>
+
+                  <div class="trace">
+                    <div class="br">
+                      <div class="hd">
+                        <div class="ttl">
+                          <span class="ref">BR1</span>
+                          <span class="nm">Registered shoppers can sign in to the store</span>
+                          <span class="chip good"><span class="dot"></span>Approved</span>
+                        </div>
+                        <p class="src">Source: section 3.1 Authentication, page 7</p>
+                      </div>
+                      <div class="bd">
+                        <div class="ttl">
+                          <span class="ref uc">BR1-UC1</span>
+                          <span class="nm">Log in to application</span>
+                          <span class="chip good"><span class="dot"></span>Approved</span>
+                        </div>
+
+                        <div class="acs">
+                          <div class="ac">
+                            <div class="txt">
+                              <span class="ref ac">BR1-UC1-AC1</span>
+                              <p>Given valid credentials, when the shopper submits the sign-in form, then the account dashboard is shown.</p>
+                            </div>
+                            <span class="chip good"><span class="dot"></span>Approved</span>
+                          </div>
+
+                          <div class="ac">
+                            <div class="txt">
+                              <span class="ref ac">BR1-UC1-AC2</span>
+                              <p>Given an incorrect password, when the shopper submits, then an inline error names the field and no session is created.</p>
+                            </div>
+                            <div class="apr">
+                              <label style="display:flex;align-items:center"><input type="checkbox" class="ckone" data-group="ac" style="accent-color:var(--accent);width:15px;height:15px" /></label>
+                              <button class="b ok">Approve</button>
+                              <button class="b">Edit</button>
+                              <button class="b no">Reject</button>
+                            </div>
+                          </div>
+
+                          <div class="ac">
+                            <div class="txt">
+                              <span class="ref ac">BR1-UC1-AC3</span>
+                              <p>Given five consecutive failed attempts, when a sixth is made, then the account is locked for fifteen minutes.</p>
+                            </div>
+                            <div class="apr">
+                              <label style="display:flex;align-items:center"><input type="checkbox" class="ckone" data-group="ac" style="accent-color:var(--accent);width:15px;height:15px" /></label>
+                              <button class="b ok">Approve</button>
+                              <button class="b">Edit</button>
+                              <button class="b no">Reject</button>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div class="ttl">
+                          <span class="ref uc">BR1-UC2</span>
+                          <span class="nm">Reset a forgotten password</span>
+                          <span class="chip warn"><span class="dot"></span>3 criteria awaiting review</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="br flat">
+                      <div class="ttl">
+                        <span class="ref">BR2</span>
+                        <span class="nm">Shoppers can apply a promotional discount at checkout</span>
+                        <span class="chip good"><span class="dot"></span>Approved</span>
+                      </div>
+                      <p class="src">Source: section 5.4 Promotions, page 19 · 2 use cases · 7 criteria</p>
+                      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:11px">
+                        <span class="tok2">BR2-UC1 · Apply discount code</span>
+                        <span class="tok2">BR2-UC2 · Remove discount code</span>
+                      </div>
+                    </div>
+
+                    <div class="br flat">
+                      <div class="ttl">
+                        <span class="ref">BR3</span>
+                        <span class="nm">Shoppers can manage their delivery addresses</span>
+                        <span class="chip good"><span class="dot"></span>Approved</span>
+                      </div>
+                      <p class="src">Source: section 6.2 Account, page 24 · 3 use cases · 5 criteria</p>
+                    </div>
+
+                    <div class="note info" style="text-align:center">BR4 – BR9 · 11 more use cases · 30 more criteria</div>
+                  </div>
+                </section>
+              </div>
+
+              <!-- ---------- STAGE 6 · EXPORT ---------- -->
+              <div class="view" id="g6" hidden>
+                <section class="panel">
+                  <div class="phd">
+                    <div><h2>Export and publish</h2><p class="cap">Share the approved set with development, QA and product.</p></div>
+                    <span class="chip warn"><span class="dot"></span>6 criteria still unreviewed</span>
+                  </div>
+                  <div class="srcs">
+                    <label class="on"><input type="radio" name="exp" checked>
+                      <span><span class="t">Word document (.docx)</span>
+                      <span class="d">Requirements, use cases and criteria with their source references</span></span></label>
+                    <label><input type="radio" name="exp">
+                      <span><span class="t">Excel workbook (.xlsx)</span>
+                      <span class="d">One row per criterion, ready for a traceability matrix</span></span></label>
+                    <label><input type="radio" name="exp">
+                      <span><span class="t">Push to Jira as issues</span>
+                      <span class="d">A story per use case, criteria as the acceptance list</span></span></label>
+                    <label><input type="radio" name="exp">
+                      <span><span class="t">PDF, as approved</span>
+                      <span class="d">Signed-off snapshot, with who approved what and when</span></span></label>
+                  </div>
+                  <div style="padding:0 24px 22px;display:flex;gap:9px;flex-wrap:wrap">
+                    <button class="btn"><svg class="icon"><use href="#i-export"/></svg> Export approved set</button>
+                    <button class="btn ghost sm">Include unreviewed items</button>
+                  </div>
+                </section>
+
+                <section class="panel">
+                  <div class="phd"><div><h2>What the export will contain</h2></div></div>
+                  <div class="kv">
+                    <div class="r"><span class="k">Business requirements</span><span class="v good">9 of 9</span></div>
+                    <div class="r"><span class="k">Use cases</span><span class="v good">16 of 16</span></div>
+                    <div class="r"><span class="k">Acceptance criteria</span><span class="v warn">41 of 47</span></div>
+                    <div class="r"><span class="k">Excluded, not reviewed</span><span class="v bad">6</span></div>
+                  </div>
+                  <div style="padding:0 24px 22px">
+                    <div class="note todo"><h4>6 criteria still unreviewed</h4>
+                      <p>An export now carries approved items only. Settle the rest in stage 5 to publish the full set.</p></div>
+                  </div>
+                </section>
+              </div>
+
+            </div>
+
+            <!-- ---------- side rail, same on every stage ---------- -->
+            <div class="side">
+              <section class="panel">
+                <div class="phd"><div><h2>Approval progress</h2><p class="cap">Test Plan unlocks when every criterion is settled.</p></div></div>
+                <div class="prog">
+                  <div class="p"><div class="lab"><span>Requirements</span><b>9 / 9</b></div>
+                    <div class="meter"><i class="ok" style="width:100%"></i></div></div>
+                  <div class="p"><div class="lab"><span>Use cases</span><b>16 / 16</b></div>
+                    <div class="meter"><i class="ok" style="width:100%"></i></div></div>
+                  <div class="p"><div class="lab"><span>Acceptance criteria</span><b>41 / 47</b></div>
+                    <div class="meter"><i class="run" style="width:87%"></i></div></div>
+                </div>
+              </section>
+
+              <section class="panel">
+                <div class="phd"><div><h2>Source document</h2></div></div>
+                <div class="kv">
+                  <div class="r"><span class="k">File</span><span class="v">Checkout_BRD_v4.2.pdf</span></div>
+                  <div class="r"><span class="k">Pages</span><span class="v">38</span></div>
+                  <div class="r"><span class="k">Uploaded</span><span class="v">2 Dec</span></div>
+                </div>
+                <div style="padding:0 24px 22px;display:flex;gap:8px">
+                  <button class="btn ghost sm" style="flex:1;justify-content:center"><svg class="icon"><use href="#i-download"/></svg> Download</button>
+                  <button class="btn ghost sm" style="flex:1;justify-content:center" data-goto="g1"><svg class="icon"><use href="#i-eye"/></svg> Preview</button>
+                </div>
+              </section>
+
+              <div style="display:flex;flex-direction:column;gap:10px">
+                <a class="btn" href="test-plan.html" style="justify-content:center">Continue to Test Plan <svg class="icon"><use href="#i-arrow"/></svg></a>
+                <p style="margin:0;font-size:12px;color:var(--fg-dim);text-align:center;line-height:1.5">Approved criteria become test cases there.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ================= ALL REQUIREMENT TYPES ================= -->
+        <div class="view" id="alltypes" hidden>
+          <section class="panel">
+            <div class="phd">
+              <div><h2>Every requirement type</h2>
+                <p class="cap">The business view shows only what a BRD states. This view adds the technical requirements discovered from the application itself.</p></div>
+              <span class="chip good"><span class="dot"></span>63 in total</span>
+            </div>
+            <div class="types">
+              <div class="tcard"><div class="h"><svg class="icon"><use href="#i-scroll"/></svg><b>Functional</b></div>
+                <div class="n2">31</div><p>Behaviour the BRD states outright. Every one has a use case.</p></div>
+              <div class="tcard"><div class="h"><svg class="icon"><use href="#i-check"/></svg><b>Business rule</b></div>
+                <div class="n2">12</div><p>Thresholds and conditions — lockout after five failures, codes expire at midnight.</p></div>
+              <div class="tcard"><div class="h"><svg class="icon"><use href="#i-db"/></svg><b>Data</b></div>
+                <div class="n2">8</div><p>Fields, formats and validation inferred from forms and API payloads.</p></div>
+              <div class="tcard"><div class="h"><svg class="icon"><use href="#i-gauge"/></svg><b>Non-functional</b></div>
+                <div class="n2">5</div><p>Response times and limits the document states, measurable in a run.</p></div>
+              <div class="tcard"><div class="h"><svg class="icon"><use href="#i-lock"/></svg><b>Security</b></div>
+                <div class="n2">4</div><p>Authentication, roles and headers. Mostly found by probing, not stated.</p></div>
+              <div class="tcard"><div class="h"><svg class="icon"><use href="#i-link"/></svg><b>Integration</b></div>
+                <div class="n2">3</div><p>Third-party calls the application makes — payment, address lookup, email.</p></div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="phd">
+              <div><h2>All requirements</h2><p class="cap">Where each one came from, and whether anything proves it.</p></div>
+              <div class="seg">
+                <button class="on">All 63</button><button>From the BRD 43</button><button>Discovered 20</button>
+              </div>
+            </div>
+            <div class="tblwrap" style="margin-top:14px">
+              <table class="tbl slim">
+                <thead><tr><th>Reference</th><th>Requirement</th><th>Type</th><th>Origin</th><th>Criteria</th><th>Covered</th></tr></thead>
+                <tbody>
+                  <tr><td><span class="ref">BR1</span></td><td><b>Registered shoppers can sign in</b></td><td>Functional</td>
+                    <td class="stagecell">BRD §3.1</td><td>6</td><td><span class="chip good"><span class="dot"></span>Yes</span></td></tr>
+                  <tr><td><span class="ref">BR1-R2</span></td><td><b>Account locks after five failed attempts</b></td><td>Business rule</td>
+                    <td class="stagecell">BRD §3.1</td><td>1</td><td><span class="chip bad"><span class="dot"></span>Failing</span></td></tr>
+                  <tr><td><span class="ref">BR2</span></td><td><b>Promotional discounts apply at checkout</b></td><td>Functional</td>
+                    <td class="stagecell">BRD §5.4</td><td>7</td><td><span class="chip good"><span class="dot"></span>Yes</span></td></tr>
+                  <tr><td><span class="ref">TR-04</span></td><td><b>Email field accepts addresses up to 254 characters</b></td><td>Data</td>
+                    <td class="stagecell">Discovered · sign-up form</td><td>2</td><td><span class="chip good"><span class="dot"></span>Yes</span></td></tr>
+                  <tr><td><span class="ref">TR-09</span></td><td><b>Checkout responds within three seconds at p95</b></td><td>Non-functional</td>
+                    <td class="stagecell">BRD §9.1</td><td>1</td><td><span class="chip warn"><span class="dot"></span>Not measured</span></td></tr>
+                  <tr><td><span class="ref">TR-12</span></td><td><b>Session cookie is HttpOnly, Secure and SameSite=Lax</b></td><td>Security</td>
+                    <td class="stagecell">Discovered · response headers</td><td>1</td><td><span class="chip good"><span class="dot"></span>Yes</span></td></tr>
+                  <tr><td><span class="ref">TR-18</span></td><td><b>Address lookup calls a third-party postcode service</b></td><td>Integration</td>
+                    <td class="stagecell">Discovered · network trace</td><td>0</td><td><span class="chip bad"><span class="dot"></span>No criteria</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="tfoot"><span style="font-size:12.5px;color:var(--fg-dim)">Showing 7 of 63 requirements</span>
+              <a class="act" href="gap-analysis.html">See what is uncovered <svg class="icon"><use href="#i-arrow"/></svg></a></div>
+          </section>
+
+          <div class="note todo" style="margin-top:4px">
+            <h4>Why this is a separate view</h4>
+            <p>The BRD states 43 requirements; crawling the application found 20 more that nobody wrote down. Mixing them would make the business view unreadable, so the approval flow stays on the business set and this view is where the rest live.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.getElementById('toggle').addEventListener('click', function () {
+    document.getElementById('app').classList.toggle('tight');
+  });
+
+  /* top-level scope toggle */
+  document.querySelectorAll('#scope button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('#scope button').forEach(function (x) { x.classList.remove('on'); });
+      b.classList.add('on');
+      var want = b.getAttribute('data-scope');
+      document.getElementById('business').hidden = (want !== 'business');
+      document.getElementById('alltypes').hidden = (want !== 'alltypes');
+    });
+  });
+
+  /* the stage flow behaves as tabs */
+  var STAGES = ['g1', 'g2', 'g3', 'g4', 'g5', 'g6'];
+  function openStage(id) {
+    STAGES.forEach(function (s) { document.getElementById(s).hidden = (s !== id); });
+    document.querySelectorAll('#stages .st').forEach(function (x) {
+      x.classList.toggle('sel', x.getAttribute('data-stage') === id);
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  document.querySelectorAll('#stages .st').forEach(function (b) {
+    b.addEventListener('click', function () { openStage(b.getAttribute('data-stage')); });
+  });
+  document.querySelectorAll('[data-goto]').forEach(function (b) {
+    b.addEventListener('click', function () { openStage(b.getAttribute('data-goto')); });
+  });
+
+  /* filter segments that only need the active pill to move */
+  document.querySelectorAll('.panel .seg button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      b.parentNode.querySelectorAll('button').forEach(function (x) { x.classList.remove('on'); });
+      b.classList.add('on');
+    });
+  });
+
+  /* select-all, per group */
+  function tally(group) {
+    var ones = document.querySelectorAll('.ckone[data-group="' + group + '"]');
+    var n = 0;
+    ones.forEach(function (c) { if (c.checked) n++; });
+    document.querySelectorAll('[data-count="' + group + '"]').forEach(function (el) {
+      el.textContent = n + ' selected';
+    });
+    document.querySelectorAll('.ckall[data-group="' + group + '"]').forEach(function (a) {
+      a.checked = (n === ones.length && n > 0);
+      a.indeterminate = (n > 0 && n < ones.length);
+    });
+  }
+  document.querySelectorAll('.ckall').forEach(function (a) {
+    a.addEventListener('change', function () {
+      var g = a.getAttribute('data-group');
+      document.querySelectorAll('.ckone[data-group="' + g + '"]').forEach(function (c) { c.checked = a.checked; });
+      tally(g);
+    });
+  });
+  document.querySelectorAll('.ckone').forEach(function (c) {
+    c.addEventListener('change', function () { tally(c.getAttribute('data-group')); });
+  });
+
+  /* radio cards */
+  document.querySelectorAll('.srcs label').forEach(function (l) {
+    l.addEventListener('click', function () {
+      l.parentNode.querySelectorAll('label').forEach(function (x) { x.classList.remove('on'); });
+      l.classList.add('on');
+    });
+  });
+</script>
+</body>
+</html>
