@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+/*
+  Design tokens, moved from design/mockups/theme.css (plan section 7; decision 0001 uses
+  Tailwind 4, so the tokens live here in @theme instead of a tailwind.config.ts).
+  Colours, gradients, shadows and fonts are copied as they are. The mockups' radii and
+  font sizes vary a lot (their README says spacing is not settled), so they are reduced
+  to the small scales below, taken from the values the mockup CSS uses most.
+  The mockup CSS files are never imported.
+*/
+@theme {
+  /* Brand */
+  --color-brand-yellow: #ffd600;
+  --color-brand-orange: #ff7800;
+  --color-brand-blue: #2d58c0;
+  --color-brand-ink: #12213f;
+
+  /* Ground */
+  --color-app-bg: #f6f8fc;
+  --color-rail: #ffffff;
+  --color-bar: #ffffff;
+  --color-card: #ffffff;
+  --color-sunk: #fafbfe;
+  --color-hover: #f4f6fb;
+  --color-field: #f6f8fc;
+  --color-track: #e9edf4;
+  --color-line: #e9ecf3;
+  --color-line-mid: #d4dae5;
+
+  /* Text */
+  --color-fg: #0f1626;
+  --color-fg-dim: #69738a;
+  --color-fg-faint: #99a2b5;
+
+  /* Accent */
+  --color-accent: #ff7800;
+  --color-accent-ink: #c05900;
+  --color-accent-soft: rgb(255 120 0 / 0.12);
+  --color-accent-wash: rgb(255 120 0 / 0.06);
+  --color-accent-glow: rgb(255 120 0 / 0.3);
+
+  /* Verdicts: passing, warning, failing */
+  --color-good: #0f9d58;
+  --color-warn: #c98200;
+  --color-bad: #e0342b;
+
+  /* Fonts */
+  --font-sans: "Inter", "Segoe UI", -apple-system, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+
+  /* Font sizes (mockups: 10 to 16 px, most often 11 to 13.5 px) */
+  --text-2xs: 10.5px;
+  --text-xs: 11.5px;
+  --text-sm: 12.5px;
+  --text-base: 13.5px;
+  --text-lg: 16px;
+
+  /* Radii (mockups: 999 px pills, then mostly 8 to 16 px) */
+  --radius-xs: 3px;
+  --radius-sm: 8px;
+  --radius-md: 11px;
+  --radius-lg: 14px;
+  --radius-xl: 16px;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-lift: 0 1px 2px rgb(15 22 38 / 0.04), 0 6px 20px rgb(15 22 38 / 0.05);
+  --shadow-blue: 0 8px 24px rgb(45 88 192 / 0.26);
+  --shadow-green: 0 8px 24px rgb(11 143 77 / 0.24);
+  --shadow-red: 0 8px 24px rgb(201 38 28 / 0.24);
+  --shadow-orange: 0 8px 24px rgb(255 120 0 / 0.26);
+}
+
+/* Gradients for stat tiles and cards: `bg-grad-blue` and so on. */
+@utility bg-grad-blue {
+  background-image: linear-gradient(135deg, #2d58c0 0%, #5c8bef 100%);
+}
+@utility bg-grad-green {
+  background-image: linear-gradient(135deg, #0b8f4d 0%, #35c586 100%);
+}
+@utility bg-grad-red {
+  background-image: linear-gradient(135deg, #c9261c 0%, #f4695f 100%);
+}
+@utility bg-grad-orange {
+  background-image: linear-gradient(135deg, #ff7800 0%, #ffc01f 100%);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    background-color: var(--color-app-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    font-size: var(--text-base);
+    -webkit-font-smoothing: antialiased;
+  }
+}
