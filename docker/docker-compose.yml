@@ -1,0 +1,115 @@
+# Local stack for TestoriumZ V3. Run from the repo root:
+#   docker compose --env-file .env -f docker/docker-compose.yml up --build
+# Every port binds to 127.0.0.1 only. Change a host port with TZ_HOST_PORT_* in .env
+# if another program already uses it.
+name: tzv3
+
+x-app-env: &app-env
+  env_file:
+    - path: ../.env
+      required: true
+  environment:
+    # Inside the compose network the services are reached by name, not localhost.
+    TZ_DATABASE_URL: postgresql+asyncpg://${TZ_POSTGRES_USER:?set in .env}:${TZ_POSTGRES_PASSWORD:?set in .env}@postgres:5432/${TZ_POSTGRES_DB:?set in .env}
+    TZ_REDIS_URL: redis://redis:6379/0
+    TZ_S3_ENDPOINT_URL: http://minio:9000
+
+x-app-depends: &app-depends
+  depends_on:
+    postgres:
+      condition: service_healthy
+    redis:
+      condition: service_healthy
+    minio:
+      condition: service_healthy
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: ${TZ_POSTGRES_USER:?set in .env}
+      POSTGRES_PASSWORD: ${TZ_POSTGRES_PASSWORD:?set in .env}
+      POSTGRES_DB: ${TZ_POSTGRES_DB:?set in .env}
+    ports:
+      - "127.0.0.1:${TZ_HOST_PORT_POSTGRES:-5432}:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "127.0.0.1:${TZ_HOST_PORT_REDIS:-6379}:6379"
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  minio:
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${TZ_S3_ACCESS_KEY:?set in .env}
+      MINIO_ROOT_PASSWORD: ${TZ_S3_SECRET_KEY:?set in .env}
+    ports:
+      - "127.0.0.1:${TZ_HOST_PORT_MINIO:-9000}:9000"
+      - "127.0.0.1:${TZ_HOST_PORT_MINIO_CONSOLE:-9001}:9001"
+    volumes:
+      - miniodata:/data
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  api:
+    build:
+      context: ../backend
+      target: api
+    <<: [*app-env, *app-depends]
+    command: >-
+      sh -c "alembic upgrade head &&
+             python -m testoriumz.storage.s3 ensure-bucket &&
+             uvicorn testoriumz.main:create_app --factory --host 0.0.0.0 --port 8000"
+    ports:
+      - "127.0.0.1:${TZ_HOST_PORT_API:-8000}:8000"
+
+  worker-documents:
+    build:
+      context: ../backend
+      target: parse
+    <<: [*app-env, *app-depends]
+
+  worker-ai:
+    build:
+      context: ../backend
+      target: llm
+    <<: [*app-env, *app-depends]
+
+  worker-exec:
+    build:
+      context: ../backend
+      target: exec
+    <<: [*app-env, *app-depends]
+    # Chromium needs more shared memory than Docker's 64 MB default.
+    shm_size: "1gb"
+
+  beat:
+    build:
+      context: ../backend
+      target: api
+    <<: [*app-env, *app-depends]
+    command: ["celery", "-A", "testoriumz.jobs.celery_app", "beat", "--loglevel=INFO",
+              "--schedule", "/tmp/celerybeat-schedule"]
+
+volumes:
+  pgdata:
+  redisdata:
+  miniodata:
