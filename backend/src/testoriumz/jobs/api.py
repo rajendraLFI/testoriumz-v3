@@ -12,6 +12,7 @@ from testoriumz.api.deps import ContextDep
 from testoriumz.errors import NotFoundError
 from testoriumz.jobs.celery_app import DEMO_TASK_NAME
 from testoriumz.jobs.runs import JobSnapshot, JobStatus, JobStore, stream_job_events, utcnow
+from testoriumz.platform.context import require
 
 router = APIRouter(tags=["jobs"])
 
@@ -92,7 +93,8 @@ async def job_events(
     )
 
 
-@router.post("/jobs/demo", status_code=202)
+# Admins only (decision 0004, A11): it exists to check the job system.
+@router.post("/jobs/demo", status_code=202, dependencies=[Depends(require("manage_users"))])
 async def start_demo_job(
     body: DemoJobIn, ctx: ContextDep, store: JobStoreDep, enqueue: EnqueueDep
 ) -> JobOut:

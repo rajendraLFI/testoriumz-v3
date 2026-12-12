@@ -41,6 +41,19 @@ gaps. One Python backend (`backend/`, package `testoriumz`) and one React app (`
 - LLM calls go through `llm/provider.py` only, with temperature 0. Log tokens and cost,
   **never prompt text**.
 
+## API conventions (Task 1.6; every stage follows them)
+
+- **Closed by default:** every route needs a session except register, login and health.
+  Routes name the capability they need with `Depends(require("<capability>"))`.
+- **Errors** are problem details (`type`, `title`, `status`, `detail`, `code`, `details`):
+  raise the classes in `errors.py`; `code` is the stable part.
+- **Lists** return `Page[...]` (`items`, `next_cursor`) and take `cursor` and `limit`
+  (`CursorQuery`, `LimitQuery`, `page_of` in `platform/conventions.py`), ordered by
+  (time, id).
+- **Writes** accept `Idempotency-Key` (middleware; nothing to do per route).
+- **Versioned items** need `If-Match: <revision>` on every update or approval: expose a
+  `revision`, and call `check_revision` on the locked row inside the update.
+
 ## Commands
 
 Backend (from `backend/`):
@@ -48,7 +61,8 @@ Backend (from `backend/`):
 ```
 uv sync                      # install, with dev tools
 uv run pytest -q             # tests (live tests are skipped by default)
-uv run pytest -m live -q     # tests that need the Docker stack
+uv run pytest -m live -q     # tests that need the Docker stack; they wipe their database,
+                             # so set TZ_DATABASE_URL to a test database such as tzv3_test
 uv run ruff check
 uv run ruff format --check
 uv run mypy

@@ -6,10 +6,9 @@ import uuid
 
 import structlog
 from starlette.datastructures import Headers, MutableHeaders
-from starlette.responses import JSONResponse
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
-from testoriumz.api.errors import error_body
+from testoriumz.api.errors import problem_response
 from testoriumz.logging_config import correlation_id_var
 
 log = structlog.get_logger(__name__)
@@ -49,9 +48,10 @@ class CorrelationIdMiddleware:
             status = 500
             log.exception("unhandled_error", correlation_id=correlation_id, path=scope["path"])
             if not response_started:
-                response = JSONResponse(
-                    error_body("internal_error", "Something went wrong on our side"),
-                    status_code=500,
+                response = problem_response(
+                    500,
+                    "internal_error",
+                    "Something went wrong on our side",
                     headers={HEADER: correlation_id},
                 )
                 await response(scope, receive, send)

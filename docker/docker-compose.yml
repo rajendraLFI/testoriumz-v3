@@ -2,6 +2,13 @@
 #   docker compose --env-file .env -f docker/docker-compose.yml up --build
 # Every port binds to 127.0.0.1 only. Change a host port with TZ_HOST_PORT_* in .env
 # if another program already uses it.
+#
+# Every container is named tzv3-<role> and labelled app=testoriumz-v3, so
+#   docker ps --filter label=app=testoriumz-v3
+# lists exactly this application:
+#   tzv3-db, tzv3-queue, tzv3-storage, tzv3-api, tzv3-scheduler,
+#   tzv3-worker-ai, tzv3-worker-documents, tzv3-worker-exec
+# A fixed container name allows one copy per machine; remove it from a worker to scale it.
 name: tzv3
 
 x-app-env: &app-env
@@ -9,7 +16,7 @@ x-app-env: &app-env
     - path: ../.env
       required: true
   environment:
-    # Inside the compose network the services are reached by name, not localhost.
+    # Inside the compose network the services are reached by service name, not localhost.
     TZ_DATABASE_URL: postgresql+asyncpg://${TZ_POSTGRES_USER:?set in .env}:${TZ_POSTGRES_PASSWORD:?set in .env}@postgres:5432/${TZ_POSTGRES_DB:?set in .env}
     TZ_REDIS_URL: redis://redis:6379/0
     TZ_S3_ENDPOINT_URL: http://minio:9000
@@ -25,7 +32,11 @@ x-app-depends: &app-depends
 
 services:
   postgres:
+    container_name: tzv3-db
     image: pgvector/pgvector:pg16
+    labels:
+      app: testoriumz-v3
+      role: database
     environment:
       POSTGRES_USER: ${TZ_POSTGRES_USER:?set in .env}
       POSTGRES_PASSWORD: ${TZ_POSTGRES_PASSWORD:?set in .env}
@@ -41,7 +52,11 @@ services:
       retries: 20
 
   redis:
+    container_name: tzv3-queue
     image: redis:7-alpine
+    labels:
+      app: testoriumz-v3
+      role: job-queue
     ports:
       - "127.0.0.1:${TZ_HOST_PORT_REDIS:-6379}:6379"
     volumes:
@@ -53,7 +68,11 @@ services:
       retries: 20
 
   minio:
+    container_name: tzv3-storage
     image: minio/minio:latest
+    labels:
+      app: testoriumz-v3
+      role: file-storage
     command: server /data --console-address ":9001"
     environment:
       MINIO_ROOT_USER: ${TZ_S3_ACCESS_KEY:?set in .env}
@@ -70,9 +89,14 @@ services:
       retries: 20
 
   api:
+    container_name: tzv3-api
+    image: tzv3/api
     build:
       context: ../backend
       target: api
+    labels:
+      app: testoriumz-v3
+      role: api
     <<: [*app-env, *app-depends]
     command: >-
       sh -c "alembic upgrade head &&
@@ -81,33 +105,69 @@ services:
     ports:
       - "127.0.0.1:${TZ_HOST_PORT_API:-8000}:8000"
 
-  worker-documents:
+  web:
+    container_name: tzv3-web
+    image: tzv3/web
     build:
-      context: ../backend
-      target: parse
-    <<: [*app-env, *app-depends]
-
-  worker-ai:
-    build:
-      context: ../backend
-      target: llm
-    <<: [*app-env, *app-depends]
-
-  worker-exec:
-    build:
-      context: ../backend
-      target: exec
-    <<: [*app-env, *app-depends]
-    # Chromium needs more shared memory than Docker's 64 MB default.
-    shm_size: "1gb"
+      # The pnpm workspace files are at the repo root.
+      context: ..
+      dockerfile: web/Dockerfile
+    labels:
+      app: testoriumz-v3
+      role: web
+    depends_on:
+      - api
+    ports:
+      - "127.0.0.1:${TZ_HOST_PORT_WEB:-18080}:80"
 
   beat:
+    container_name: tzv3-scheduler
+    # Same build and image as the API; only the command differs.
+    image: tzv3/api
     build:
       context: ../backend
       target: api
+    labels:
+      app: testoriumz-v3
+      role: scheduler
     <<: [*app-env, *app-depends]
     command: ["celery", "-A", "testoriumz.jobs.celery_app", "beat", "--loglevel=INFO",
               "--schedule", "/tmp/celerybeat-schedule"]
+
+  worker-ai:
+    container_name: tzv3-worker-ai
+    image: tzv3/worker-ai
+    build:
+      context: ../backend
+      target: llm
+    labels:
+      app: testoriumz-v3
+      role: worker-ai
+    <<: [*app-env, *app-depends]
+
+  worker-documents:
+    container_name: tzv3-worker-documents
+    image: tzv3/worker-documents
+    build:
+      context: ../backend
+      target: parse
+    labels:
+      app: testoriumz-v3
+      role: worker-documents
+    <<: [*app-env, *app-depends]
+
+  worker-exec:
+    container_name: tzv3-worker-exec
+    image: tzv3/worker-exec
+    build:
+      context: ../backend
+      target: exec
+    labels:
+      app: testoriumz-v3
+      role: worker-exec
+    <<: [*app-env, *app-depends]
+    # Chromium needs more shared memory than Docker's 64 MB default.
+    shm_size: "1gb"
 
 volumes:
   pgdata:

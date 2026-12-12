@@ -11,7 +11,7 @@ from typing import Any
 
 import structlog
 from celery import Celery
-from kombu import Queue
+from kombu import Exchange, Queue
 
 from testoriumz.config import Settings
 from testoriumz.db.session import make_engine, make_sessionmaker
@@ -29,6 +29,9 @@ QUEUES = (DOCUMENTS_QUEUE, AI_QUEUE, EXECUTION_QUEUE)
 
 DEMO_TASK_NAME = "jobs.demo"
 SWEEP_TASK_NAME = "jobs.sweep_stuck"
+CLEANUP_TASK_NAME = "platform.cleanup"
+# Modules whose tasks every worker and Beat must know.
+TASK_MODULES = ["testoriumz.platform.tasks"]
 
 # Exact names first; later stages add theirs (for example "execution.interpret" on "ai").
 # Patterns route the rest by the task name's first part.
@@ -46,9 +49,15 @@ JobFunction = Callable[[JobHandle], Awaitable[None]]
 
 
 def make_celery(settings: Settings) -> Celery:
-    celery = Celery("testoriumz", broker=settings.redis_url)
+    celery = Celery("testoriumz", broker=settings.redis_url, include=TASK_MODULES)
     celery.conf.update(
-        task_queues=[Queue(name) for name in QUEUES],
+        # Each queue has its own direct exchange and routing key, so a task routed to one
+        # queue is never delivered to another queue's workers.
+        task_queues=[
+            Queue(name, Exchange(name, type="direct"), routing_key=name) for name in QUEUES
+        ],
+        task_default_exchange=AI_QUEUE,
+        task_default_routing_key=AI_QUEUE,
         task_default_queue=AI_QUEUE,
         task_routes=TASK_ROUTES,
         # Status lives in job_runs, not in a Celery result backend.
@@ -61,6 +70,7 @@ def make_celery(settings: Settings) -> Celery:
         timezone="UTC",
         beat_schedule={
             "sweep-stuck-jobs": {"task": SWEEP_TASK_NAME, "schedule": 60.0},
+            "platform-cleanup": {"task": CLEANUP_TASK_NAME, "schedule": 24 * 3600.0},
         },
     )
     return celery

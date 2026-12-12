@@ -3,7 +3,8 @@
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 
-from fastapi import APIRouter, FastAPI
+import structlog
+from fastapi import APIRouter, Depends, FastAPI
 
 from testoriumz.api.errors import install_error_handlers
 from testoriumz.api.health import default_health_checks
@@ -15,8 +16,21 @@ from testoriumz.jobs.api import router as jobs_router
 from testoriumz.jobs.celery_app import celery_enqueue
 from testoriumz.jobs.models import SqlJobStore
 from testoriumz.logging_config import configure_logging
+from testoriumz.platform.admin_api import router as admin_router
+from testoriumz.platform.auth_api import public_router as auth_public_router
+from testoriumz.platform.auth_api import router as auth_router
+from testoriumz.platform.context import get_context, require_csrf_header
+from testoriumz.platform.idempotency import IdempotencyMiddleware
+from testoriumz.platform.login_limit import RedisLoginLimiter
+from testoriumz.platform.projects_api import router as projects_router
+from testoriumz.platform.sql import SqlPlatformStore
 
-ROUTERS = (health_router, jobs_router)
+log = structlog.get_logger(__name__)
+
+# Open without a session (decision 0004, A10). Keep this list short.
+PUBLIC_ROUTERS = (health_router, auth_public_router)
+# Everything else: `get_context` runs for every route here, so each needs a session.
+PRIVATE_ROUTERS = (auth_router, admin_router, projects_router, jobs_router)
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -25,10 +39,22 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     engine = make_engine(settings)  # connects on first use, not here
     sessionmaker = make_sessionmaker(engine)
 
+    login_limiter = RedisLoginLimiter(
+        settings.redis_url,
+        max_failures=settings.login_max_failures,
+        window_seconds=settings.login_window_seconds,
+    )
+
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         yield
+        await login_limiter.close()
         await engine.dispose()
+
+    if settings.secure_cookies and not settings.public_url.startswith("https://"):
+        # A Secure cookie on a plain-HTTP site is dropped by the browser: sign-in "works"
+        # and the next request is 401 (decision 0004, A5).
+        log.warning("secure_cookie_without_https", public_url=settings.public_url)
 
     local = settings.env in ("local", "test")
     app = FastAPI(
@@ -45,12 +71,21 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.job_store = SqlJobStore(sessionmaker)
     app.state.enqueue = celery_enqueue
     app.state.health_checks = default_health_checks(settings, sessionmaker)
+    app.state.platform_store = SqlPlatformStore(sessionmaker)
+    app.state.login_limiter = login_limiter
 
     install_error_handlers(app)
+    # Added first, so it runs inside the correlation-id middleware: replays get an id too.
+    app.add_middleware(IdempotencyMiddleware)
     app.add_middleware(CorrelationIdMiddleware)
 
-    api = APIRouter()
-    for router in ROUTERS:
+    # Every write, open or not, needs the CSRF header (decision 0004, A6).
+    api = APIRouter(dependencies=[Depends(require_csrf_header)])
+    for router in PUBLIC_ROUTERS:
         api.include_router(router)
+    private = APIRouter(dependencies=[Depends(get_context)])
+    for router in PRIVATE_ROUTERS:
+        private.include_router(router)
+    api.include_router(private)
     app.include_router(api, prefix="/api")
     return app

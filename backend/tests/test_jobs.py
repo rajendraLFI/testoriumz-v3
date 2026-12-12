@@ -2,6 +2,7 @@ import asyncio
 import datetime as dt
 import functools
 import json
+from collections.abc import Callable
 from dataclasses import replace
 
 from fastapi import FastAPI
@@ -18,6 +19,9 @@ from testoriumz.jobs.celery_app import (
 from testoriumz.jobs.celery_app import app as celery
 from testoriumz.jobs.memory import MemoryJobStore
 from testoriumz.jobs.runs import JobHandle, JobSnapshot, sse_event
+from testoriumz.platform.store import UserRecord
+
+SignIn = Callable[..., tuple[TestClient, UserRecord]]
 
 NOW = dt.datetime(2026, 12, 11, 12, 0, tzinfo=dt.UTC)
 
@@ -139,6 +143,19 @@ def test_celery_has_three_queues_routes_and_the_sweeper_schedule() -> None:
     assert schedule["task"] == SWEEP_TASK_NAME and schedule["schedule"] == 60.0
 
 
+def test_each_queue_has_its_own_exchange_and_routing_key() -> None:
+    """A task routed to one queue must never be delivered to another queue's workers."""
+    for queue in celery.conf.task_queues:
+        assert (queue.exchange.name, queue.routing_key) == (queue.name, queue.name)
+    for task_name, queue_name in [
+        (DEMO_TASK_NAME, "ai"),
+        ("documents.parse", "documents"),
+        ("execution.run", "execution"),
+    ]:
+        queue = celery.amqp.router.route({}, task_name)["queue"]
+        assert (queue.exchange.name, queue.routing_key) == (queue_name, queue_name)
+
+
 def test_sse_event_format() -> None:
     assert sse_event("progress", {"step": 1}) == 'event: progress\ndata: {"step": 1}\n\n'
 
@@ -164,9 +181,10 @@ class _ScriptedStore(MemoryJobStore):
         return self._snapshots[0]
 
 
-def test_events_stream_progress_then_a_final_status(app: FastAPI, client: TestClient) -> None:
+def test_events_stream_progress_then_a_final_status(app: FastAPI, sign_in: SignIn) -> None:
+    client, _ = sign_in("admin")
     base = JobSnapshot(
-        id="j1", tenant_id="dev", project_id="none", kind="demo", status="running",
+        id="j1", tenant_id="default", project_id="none", kind="demo", status="running",
         progress={}, warnings=[], error=None, created_at=NOW, started_at=NOW,
         finished_at=None, heartbeat_at=NOW,
     )  # fmt: skip
@@ -189,8 +207,9 @@ def test_events_stream_progress_then_a_final_status(app: FastAPI, client: TestCl
 
 
 def test_events_for_another_tenants_job_are_not_found(
-    client: TestClient, job_store: MemoryJobStore
+    sign_in: SignIn, job_store: MemoryJobStore
 ) -> None:
+    client, _ = sign_in("admin")
     snap = asyncio.run(
         job_store.create(tenant_id="other", project_id="none", kind="demo", created_by="x", now=NOW)
     )
@@ -199,10 +218,11 @@ def test_events_for_another_tenants_job_are_not_found(
 
 
 def test_demo_route_queues_a_job(
-    client: TestClient,
+    sign_in: SignIn,
     job_store: MemoryJobStore,
     enqueued: list[tuple[str, dict[str, object]]],
 ) -> None:
+    client, _ = sign_in("admin")
     response = client.post("/api/jobs/demo", json={"fail": True, "steps": 3})
     assert response.status_code == 202
     body = response.json()

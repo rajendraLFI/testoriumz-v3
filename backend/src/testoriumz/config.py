@@ -1,9 +1,8 @@
 """Settings, read from TZ_* environment variables and `.env` files."""
 
 from decimal import Decimal
-from typing import Literal, Self
+from typing import Literal
 
-import pydantic
 from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -24,9 +23,14 @@ class Settings(BaseSettings):
     env: Env = "local"
     log_level: str = "INFO"
 
-    # V0 only: a fixed admin context with no login, for trying the stack before V1.
-    # V1 (Task 1.4) replaces it with real sessions. Refused outside local and test.
-    dev_auth: bool = False
+    # Sign-in and sessions (decision 0004).
+    # One tenant per installation in V3; every user and project belongs to it.
+    tenant_id: str = "default"
+    # The address people use, e.g. https://tz.example.com. Secure cookies need https.
+    public_url: str = ""
+    session_days: int = 14
+    login_max_failures: int = 10
+    login_window_seconds: int = 15 * 60
 
     database_url: str = "postgresql+asyncpg://tzv3@127.0.0.1:5432/tzv3"
     redis_url: str = "redis://127.0.0.1:6379/0"
@@ -58,11 +62,10 @@ class Settings(BaseSettings):
     credential_key: SecretStr | None = None
     audit_key: SecretStr | None = None
 
-    @pydantic.model_validator(mode="after")
-    def _dev_auth_only_locally(self) -> Self:
-        if self.dev_auth and self.env not in ("local", "test"):
-            raise ValueError("TZ_DEV_AUTH is only allowed when TZ_ENV is local or test")
-        return self
+    @property
+    def secure_cookies(self) -> bool:
+        """Cookies are `Secure` unless the app runs locally or in tests (0004, A5)."""
+        return self.env not in ("local", "test")
 
     def model_for(self, tier: Tier) -> str:
         name = {
