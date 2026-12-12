@@ -4,6 +4,7 @@ import { createContext, type ReactNode, useCallback, useContext, useEffect, useM
 import { ApiError, onUnauthorized, success } from "../api/client";
 import { logoutApiAuthLogoutPost, meApiMeGet } from "../api/generated/auth/auth";
 import type { MeOut } from "../api/generated/model";
+import { labelFor } from "./roles";
 
 const ME_KEY = ["/api/me"] as const;
 
@@ -11,6 +12,8 @@ type Auth = {
   /** `undefined` while loading, `null` when signed out. */
   user: MeOut | null | undefined;
   can: (capability: string) => boolean;
+  /** The display label of a role, from the API's `role_labels`. */
+  roleLabel: (role: string) => string;
   signedIn: (user: MeOut) => void;
   signOut: () => Promise<void>;
 };
@@ -58,7 +61,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const user = me.isError ? null : me.data;
   const value = useMemo<Auth>(() => {
     const capabilities = new Set(user?.capabilities ?? []);
-    return { user, can: (c) => capabilities.has(c), signedIn, signOut };
+    return {
+      user,
+      can: (c) => capabilities.has(c),
+      roleLabel: (role) => labelFor(user?.role_labels, role),
+      signedIn,
+      signOut,
+    };
   }, [user, signedIn, signOut]);
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

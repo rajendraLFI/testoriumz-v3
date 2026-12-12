@@ -14,13 +14,12 @@ import {
 } from "../api/generated/projects/projects";
 import { keyIsSpent, useIdempotencyKey, usePagedList } from "../api/hooks";
 import { useAuth } from "../auth/AuthProvider";
-import { roleLabel } from "../auth/roles";
 import { Button, Card, Chip, Feedback, type FeedbackValue, PageHeader, TextField } from "../components/ui";
 import { PROJECTS_KEY } from "./Projects";
 
 /** Members and environments of one project. Everyone in the project can see them. */
 export function ProjectSettings({ project }: { project: ProjectOut }) {
-  const { can, user } = useAuth();
+  const { can, user, roleLabel } = useAuth();
   const queryClient = useQueryClient();
   const [feedback, setFeedback] = useState<FeedbackValue>(null);
 

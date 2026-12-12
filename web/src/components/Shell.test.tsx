@@ -57,6 +57,16 @@ describe("Shell", () => {
     expect(screen.getByText("Business analyst")).toBeInTheDocument();
   });
 
+  it("shows the role label the API gives, not one of its own", async () => {
+    fakeApi({
+      "GET /api/me": me("BA", { BA: "Test lead" }),
+      "GET /api/projects": page([]),
+    });
+    renderApp("/projects");
+    expect(await screen.findByText("Test lead")).toBeInTheDocument();
+    expect(screen.queryByText("Business analyst")).not.toBeInTheDocument();
+  });
+
   it("gives a BA no run button in Test Lab", async () => {
     api("BA");
     renderApp("/projects/p1/test-lab");

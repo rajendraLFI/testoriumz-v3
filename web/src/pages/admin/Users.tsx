@@ -15,7 +15,8 @@ import type {
   UserOut,
 } from "../../api/generated/model";
 import { usePagedList } from "../../api/hooks";
-import { ROLE_CHOICES, roleLabel } from "../../auth/roles";
+import { useAuth } from "../../auth/AuthProvider";
+import { ROLE_CHOICES } from "../../auth/roles";
 import { Button, Card, Chip, Feedback, type FeedbackValue, PageHeader } from "../../components/ui";
 
 const USERS_KEY = ["/api/admin/users"] as const;
@@ -42,6 +43,7 @@ function problemText(error: unknown): string {
 
 export function Users() {
   const queryClient = useQueryClient();
+  const { roleLabel } = useAuth();
   const [filter, setFilter] = useState<Filter>("");
   const [feedback, setFeedback] = useState<FeedbackValue>(null);
   const [approveAs, setApproveAs] = useState<Record<string, ApproveInRole>>({});

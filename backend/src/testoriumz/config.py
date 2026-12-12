@@ -7,8 +7,18 @@ import pydantic
 from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+from testoriumz.platform.capabilities import ROLES
+
 Env = Literal["local", "test", "staging", "production"]
 Tier = Literal["fast", "reasoning", "validator", "embedding"]
+
+# The label each role shows on screen when TZ_ROLE_LABELS does not name it (0004, A8).
+DEFAULT_ROLE_LABELS: dict[str, str] = {
+    "admin": "Admin",
+    "BA": "Business analyst",
+    "tester": "Tester",
+    "user": "Viewer",
+}
 
 
 class Settings(BaseSettings):
@@ -32,6 +42,9 @@ class Settings(BaseSettings):
     session_days: int = 14
     login_max_failures: int = 10
     login_window_seconds: int = 15 * 60
+    # Display text for each role (decision 0004, A8): configuration, not code. As JSON,
+    # naming only the roles it changes, e.g. TZ_ROLE_LABELS={"BA": "Test lead"}.
+    role_labels: dict[str, str] = {}
 
     database_url: str = "postgresql+asyncpg://tzv3@127.0.0.1:5432/tzv3"
     redis_url: str = "redis://127.0.0.1:6379/0"
@@ -87,6 +100,17 @@ class Settings(BaseSettings):
     def _mask_salt_outside_local(self) -> Self:
         if self.privacy_mask and self.privacy_mask_salt is None and not self._is_local:
             raise ValueError("TZ_PRIVACY_MASK_SALT must be set when TZ_PRIVACY_MASK is on")
+        return self
+
+    @pydantic.model_validator(mode="after")
+    def _fill_role_labels(self) -> Self:
+        unknown = sorted(set(self.role_labels) - set(ROLES))
+        if unknown:
+            raise ValueError(f"TZ_ROLE_LABELS names unknown roles: {', '.join(unknown)}")
+        labels = {role: label.strip() for role, label in self.role_labels.items()}
+        if not all(labels.values()):
+            raise ValueError("TZ_ROLE_LABELS has an empty label")
+        self.role_labels = {**DEFAULT_ROLE_LABELS, **labels}
         return self
 
     @property

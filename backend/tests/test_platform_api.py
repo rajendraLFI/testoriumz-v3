@@ -14,6 +14,7 @@ import httpx
 import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
+from pydantic import ValidationError
 from structlog.testing import capture_logs
 
 from testoriumz import main
@@ -239,6 +240,32 @@ def test_me_shows_role_and_capabilities(sign_in: SignIn) -> None:
     assert admin.get("/api/me").json()["capabilities"] == sorted(CAPABILITIES)
 
 
+def test_me_gives_the_role_labels_from_settings(app: FastAPI, sign_in: SignIn) -> None:
+    """Role labels are display text from configuration, not code (decision 0004, A8)."""
+    tester, _ = sign_in("tester")
+    assert tester.get("/api/me").json()["role_labels"] == {
+        "admin": "Admin",
+        "BA": "Business analyst",
+        "tester": "Tester",
+        "user": "Viewer",
+    }
+    app.state.settings.role_labels = {**app.state.settings.role_labels, "BA": "Test lead"}
+    assert tester.get("/api/me").json()["role_labels"]["BA"] == "Test lead"
+
+
+def test_role_labels_setting_fills_the_roles_it_does_not_name() -> None:
+    labels = Settings(_env_file=None, role_labels={"BA": "Test lead"}).role_labels
+    assert labels == {"admin": "Admin", "BA": "Test lead", "tester": "Tester", "user": "Viewer"}
+
+
+@pytest.mark.parametrize("labels", [{"lead": "Test lead"}, {"BA": "  "}])
+def test_role_labels_setting_refuses_unknown_roles_and_empty_labels(
+    labels: dict[str, str],
+) -> None:
+    with pytest.raises(ValidationError, match="TZ_ROLE_LABELS"):
+        Settings(_env_file=None, role_labels=labels)
+
+
 def test_logout_ends_the_session(sign_in: SignIn, platform_store: MemoryPlatformStore) -> None:
     tester, _ = sign_in("tester")
     assert len(platform_store.sessions) == 1
@@ -462,8 +489,8 @@ def test_admin_creates_a_project_with_its_first_environment(sign_in: SignIn) -> 
     admin, _ = sign_in("admin")
     project_id = _project(admin)
     listed = admin.get("/api/projects").json()["items"]
-    assert [(p["id"], p["name"], p["next_module"]) for p in listed] == [
-        (project_id, "Shop", "requirements")
+    assert [(p["id"], p["name"], p["next_module"], p["status_line"]) for p in listed] == [
+        (project_id, "Shop", "requirements", "No document yet")
     ]
     envs = admin.get(f"/api/projects/{project_id}/environments").json()["items"]
     assert [(e["name"], e["restricted"]) for e in envs] == [("UAT", False)]

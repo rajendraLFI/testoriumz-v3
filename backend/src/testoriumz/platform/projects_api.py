@@ -23,7 +23,7 @@ from testoriumz.platform.accounts import normalize_email
 from testoriumz.platform.capabilities import bypasses_membership
 from testoriumz.platform.context import ContextDep, PlatformStoreDep, require, utcnow
 from testoriumz.platform.conventions import DEFAULT_LIMIT, CursorQuery, LimitQuery, Page, page_of
-from testoriumz.platform.project_stage import Module, ProjectProgress, next_module
+from testoriumz.platform.project_stage import Module, ProjectProgress, next_module, status_line
 from testoriumz.platform.store import EnvironmentRecord, ProjectRecord
 
 router = APIRouter(tags=["projects"])
@@ -73,6 +73,8 @@ class ProjectOut(BaseModel):
     base_url: str | None
     created_at: dt.datetime
     next_module: Module
+    # The one line on the project card that says why it is in that module (plan 7.1).
+    status_line: str
     privacy_mask: bool
 
     @classmethod
@@ -84,6 +86,7 @@ class ProjectOut(BaseModel):
             base_url=project.base_url,
             created_at=project.created_at,
             next_module=next_module(NO_PROGRESS),
+            status_line=status_line(NO_PROGRESS),
             privacy_mask=project.privacy_mask,
         )
 

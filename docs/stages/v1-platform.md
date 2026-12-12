@@ -66,6 +66,11 @@ ruff format and mypy (and the web typecheck and tests for Task 1.5).
 
 - `platform/project_stage.py` (pure, as in the plan). Until V9 the counts that do not
   exist yet are zero, so every project shows "Requirements" as its next module.
+- `status_line(progress)` in the same module gives the one line on the project card
+  (plan §7.1, added 2026-12-12 after the plan review). It checks in the same order as
+  `next_module`, so the line explains the column: "No document yet", "7 of 10 criteria
+  reviewed", "9 of 12 cases approved", "Ready to run", and so on. `GET /projects` returns
+  it as `status_line`. Last activity and the list view wait for the counts of V9.
 
 ### Task 1.4: Sessions, capability checks, routes
 
@@ -123,6 +128,10 @@ Done last, so it is built on the final API and error shape.
   **Plan** (Dashboard, Requirements, Test Plan), **Execute** (Test Lab, Defects),
   **Analyse** (Reports, Gap Analysis); Admin needs `manage_users`. Count badges stay hidden
   until V9.
+- **Role labels** (decision 0004, A8; added 2026-12-12 after the plan review): the
+  setting `TZ_ROLE_LABELS` (JSON, names only the roles it changes) holds the display text;
+  `GET /api/me` returns `role_labels` for every role, and the web app shows those. A role
+  the setting does not name keeps its default label; an unknown role in it stops start-up.
 - Screens follow `design/mockups/projects.html` and `new-project.html` for content and
   flow. The mockup CSS files are not imported; the look comes from the V0 Tailwind tokens.
 - Each page has a Testing Library test: the sign-in error, the pending message, the project

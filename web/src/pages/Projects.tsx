@@ -38,6 +38,7 @@ function ProjectCard({ project }: { project: ProjectOut }) {
         <span className="block truncate text-xs text-fg-faint">
           {project.base_url ?? "no address yet"}
         </span>
+        <span className="mt-1 block truncate text-xs text-fg-dim">{project.status_line}</span>
       </span>
     </Link>
   );

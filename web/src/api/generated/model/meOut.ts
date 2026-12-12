@@ -4,6 +4,7 @@
  * TestoriumZ V3
  * OpenAPI spec version: 0.1.0
  */
+import type { MeOutRoleLabels } from './meOutRoleLabels';
 
 export interface MeOut {
   id: string;
@@ -11,4 +12,5 @@ export interface MeOut {
   name: string;
   role: string;
   capabilities: string[];
+  role_labels: MeOutRoleLabels;
 }

@@ -74,6 +74,17 @@ describe("admin Users", () => {
     expect(patch?.headers.get("If-Match")).toBe("rev-t1");
   });
 
+  it("names the roles with the API's labels", async () => {
+    fakeApi({
+      "GET /api/me": me("admin", { user: "Reader" }),
+      "GET /api/admin/users": page([user("t1", "Tess", "active", "tester")]),
+    });
+    renderApp("/admin/users");
+    const select = await screen.findByLabelText("Role for Tess");
+    const options = within(select).getAllByRole("option").map((o) => o.textContent);
+    expect(options).toEqual(["Reader", "Tester", "Business analyst", "Admin"]);
+  });
+
   it("shows why the last admin cannot be demoted", async () => {
     fakeApi({
       "GET /api/me": me("admin"),

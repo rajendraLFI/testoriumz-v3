@@ -3,7 +3,6 @@ import { Link, useLocation } from "wouter";
 
 import type { ProjectOut } from "../api/generated/model";
 import { useAuth } from "../auth/AuthProvider";
-import { roleLabel } from "../auth/roles";
 import { buildProjectNav, buildWorkspaceNav, type NavItem } from "../nav/projectNav";
 import { Button, initials } from "./ui";
 
@@ -34,7 +33,7 @@ export function Shell({
   projectId?: string;
   children: ReactNode;
 }) {
-  const { user, signOut } = useAuth();
+  const { user, signOut, roleLabel } = useAuth();
   const [location, navigate] = useLocation();
   const capabilities = user?.capabilities ?? [];
 

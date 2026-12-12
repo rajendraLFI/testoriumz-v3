@@ -24,6 +24,7 @@ export * from './loginIn';
 export * from './memberIn';
 export * from './memberOut';
 export * from './meOut';
+export * from './meOutRoleLabels';
 export * from './pageEnvironmentOut';
 export * from './pageMemberOut';
 export * from './pageProjectOut';

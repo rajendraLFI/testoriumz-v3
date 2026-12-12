@@ -82,15 +82,19 @@ class MeOut(BaseModel):
     name: str
     role: str
     capabilities: list[str]
+    # Display text for every role, from Settings (decision 0004, A8). The web app shows
+    # these instead of keeping its own list.
+    role_labels: dict[str, str]
 
     @classmethod
-    def of(cls, user: UserRecord) -> MeOut:
+    def of(cls, user: UserRecord, settings: Settings) -> MeOut:
         return cls(
             id=user.id,
             email=user.email,
             name=user.name,
             role=user.role,
             capabilities=sorted(capabilities_for(user.role)),
+            role_labels=dict(settings.role_labels),
         )
 
 
@@ -169,7 +173,7 @@ async def login(
         user_id=user.id, token_digest=token_digest(token), now=now, expires_at=expires_at
     )
     set_session_cookie(response, token, expires_at, settings)
-    return MeOut.of(user)
+    return MeOut.of(user, settings)
 
 
 @router.post("/auth/logout", status_code=204)
@@ -196,4 +200,4 @@ async def change_password(
 
 @router.get("/me")
 async def me(ctx: ContextDep, request: Request) -> MeOut:
-    return MeOut.of(current_user(request))
+    return MeOut.of(current_user(request), request.app.state.settings)

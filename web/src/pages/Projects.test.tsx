@@ -22,6 +22,18 @@ describe("Projects", () => {
     expect(screen.getAllByRole("link", { name: /Demo shop|Bank portal/ })).toHaveLength(2);
   });
 
+  it("shows each project's status line on its card", async () => {
+    fakeApi({
+      "GET /api/me": me("tester"),
+      "GET /api/projects": page([
+        project("p1", "Demo shop", "test_plan", true, "9 of 12 cases approved"),
+      ]),
+    });
+    renderApp("/projects");
+    const card = await screen.findByRole("link", { name: /Demo shop/ });
+    expect(card).toHaveTextContent("9 of 12 cases approved");
+  });
+
   it("says so when the user has no projects", async () => {
     fakeApi({ "GET /api/me": me("tester"), "GET /api/projects": page([]) });
     renderApp("/projects");

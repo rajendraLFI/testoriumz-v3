@@ -81,7 +81,15 @@ export const NAMES: Record<string, string> = {
   user: "Vic Viewer",
 };
 
-export function me(role: string): Reply {
+// The API's default role labels (TZ_ROLE_LABELS can change them).
+export const LABELS: Record<string, string> = {
+  admin: "Admin",
+  BA: "Business analyst",
+  tester: "Tester",
+  user: "Viewer",
+};
+
+export function me(role: string, labels: Record<string, string> = {}): Reply {
   return [
     200,
     {
@@ -90,6 +98,7 @@ export function me(role: string): Reply {
       name: NAMES[role],
       role,
       capabilities: CAPS[role],
+      role_labels: { ...LABELS, ...labels },
     },
   ];
 }
@@ -99,6 +108,7 @@ export function project(
   name: string,
   next_module = "requirements",
   privacy_mask = true,
+  status_line = "No document yet",
 ) {
   return {
     id,
@@ -107,6 +117,7 @@ export function project(
     base_url: `https://${id}.example.com`,
     created_at: "2026-12-12T09:00:00Z",
     next_module,
+    status_line,
     privacy_mask,
   };
 }
