@@ -30,8 +30,10 @@ QUEUES = (DOCUMENTS_QUEUE, AI_QUEUE, EXECUTION_QUEUE)
 DEMO_TASK_NAME = "jobs.demo"
 SWEEP_TASK_NAME = "jobs.sweep_stuck"
 CLEANUP_TASK_NAME = "platform.cleanup"
+# Read an uploaded document version into blocks (Task 3a.3); routed by "documents.*".
+PARSE_TASK_NAME = "documents.parse"
 # Modules whose tasks every worker and Beat must know.
-TASK_MODULES = ["testoriumz.platform.tasks"]
+TASK_MODULES = ["testoriumz.platform.tasks", "testoriumz.jobs.parse_worker"]
 
 # Exact names first; later stages add theirs (for example "execution.interpret" on "ai").
 # Patterns route the rest by the task name's first part.

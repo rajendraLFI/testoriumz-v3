@@ -34,7 +34,12 @@ export function fakeApi(routes: Record<string, Route>): Call[] {
         path: url.pathname,
         query: url.searchParams,
         headers: new Headers(init.headers),
-        body: typeof init.body === "string" ? (JSON.parse(init.body) as unknown) : undefined,
+        body:
+          typeof init.body === "string"
+            ? (JSON.parse(init.body) as unknown)
+            : init.body instanceof FormData
+              ? init.body
+              : undefined,
       };
       calls.push(call);
       const route = routes[`${call.method} ${call.path}`];
@@ -43,6 +48,8 @@ export function fakeApi(routes: Record<string, Route>): Call[] {
           ? route(call)
           : route
         : problem(404, "not_found", `No fake route for ${call.method} ${call.path}`);
+      if (json instanceof Blob)
+        return new Response(json, { status, headers: { "content-type": json.type } });
       return new Response(json === undefined ? null : JSON.stringify(json), {
         status,
         headers: {

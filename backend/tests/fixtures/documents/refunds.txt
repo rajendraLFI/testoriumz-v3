@@ -1,0 +1,9 @@
+Checkout
+========
+
+Users pay by card.
+
+Refunds
+-------
+1. A refund goes back to the card.
+2. A refund takes 5 days.

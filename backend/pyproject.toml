@@ -28,9 +28,23 @@ dependencies = [
 
 [project.optional-dependencies]
 # Parse worker image only (plus Tesseract from the OS).
-parse = ["docling>=2.14"]
+# torch and torchvision are Docling's own; they are named here only so the CPU-only index
+# below applies to them (uv applies sources to named packages only).
+parse = ["docling>=2.14", "torch>=2.6", "torchvision"]
 # Execution worker image only (plus Chromium from `playwright install`).
 exec = ["playwright>=1.49"]
+
+# PyTorch (needed by Docling) from its CPU-only index on Linux: the parse image runs on
+# ordinary processors, and the default builds carry about 3 GB of GPU libraries it never
+# uses (decision 0016, P5). A package index setting, not a new package.
+[tool.uv.sources]
+torch = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+torchvision = [{ index = "pytorch-cpu", marker = "sys_platform == 'linux'" }]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
 
 [dependency-groups]
 dev = [
@@ -58,11 +72,18 @@ select = ["E", "F", "W", "I", "B", "UP", "S", "ASYNC", "RUF"]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["S101", "S105", "S106"]
+# Fixed Office XML, written out as it appears in the files.
+"tests/fixtures/**" = ["S101", "E501"]
 
 [tool.mypy]
 strict = true
 plugins = ["pydantic.mypy"]
 files = ["src"]
+
+# Docling is only in the parse image (extra `parse`); elsewhere its types are unknown.
+[[tool.mypy.overrides]]
+module = ["docling.*", "docling_core.*"]
+ignore_missing_imports = true
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
@@ -71,5 +92,6 @@ testpaths = ["tests"]
 markers = [
   "live: needs Docker Postgres/Redis/MinIO",
   "safety: the release safety suite (Task 2.3)",
+  "parse: needs Docling and Tesseract; runs in the parse image (Task 3a.3)",
 ]
 addopts = "-m 'not live'"

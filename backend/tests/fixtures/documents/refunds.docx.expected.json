@@ -1,0 +1,194 @@
+{
+  "parse_status": "parsed",
+  "pages": null,
+  "warnings": [
+    "tracked_changes_accepted"
+  ],
+  "blocks": [
+    {
+      "kind": "heading",
+      "text": "1 Introduction",
+      "page": null,
+      "path": [
+        "1 Introduction"
+      ],
+      "level": 1,
+      "flags": []
+    },
+    {
+      "kind": "paragraph",
+      "text": "The shop sells shoes online.",
+      "page": null,
+      "path": [
+        "1 Introduction"
+      ],
+      "level": 0,
+      "flags": []
+    },
+    {
+      "kind": "heading",
+      "text": "1.1 Refunds",
+      "page": null,
+      "path": [
+        "1 Introduction",
+        "1.1 Refunds"
+      ],
+      "level": 2,
+      "flags": []
+    },
+    {
+      "kind": "paragraph",
+      "text": "Refunds are paid within 30 days to the original card.",
+      "page": null,
+      "path": [
+        "1 Introduction",
+        "1.1 Refunds"
+      ],
+      "level": 0,
+      "flags": []
+    },
+    {
+      "kind": "paragraph",
+      "text": "Shipping is free.",
+      "page": null,
+      "path": [
+        "1 Introduction",
+        "1.1 Refunds"
+      ],
+      "level": 0,
+      "flags": []
+    },
+    {
+      "kind": "paragraph",
+      "text": "Returns need a receipt and the original box.",
+      "page": null,
+      "path": [
+        "1 Introduction",
+        "1.1 Refunds"
+      ],
+      "level": 0,
+      "flags": []
+    },
+    {
+      "kind": "paragraph",
+      "text": "Gift cards are never refunded.",
+      "page": null,
+      "path": [
+        "1 Introduction",
+        "1.1 Refunds"
+      ],
+      "level": 0,
+      "flags": []
+    },
+    {
+      "kind": "heading",
+      "text": "2 Payment rules",
+      "page": null,
+      "path": [
+        "2 Payment rules"
+      ],
+      "level": 1,
+      "flags": []
+    },
+    {
+      "kind": "table",
+      "text": "Method | Rule",
+      "page": null,
+      "path": [
+        "2 Payment rules"
+      ],
+      "level": 0,
+      "flags": []
+    },
+    {
+      "kind": "table",
+      "text": "Card | Paid at checkout.",
+      "page": null,
+      "path": [
+        "2 Payment rules"
+      ],
+      "level": 0,
+      "flags": []
+    },
+    {
+      "kind": "table",
+      "text": "Refund times | See below:",
+      "page": null,
+      "path": [
+        "2 Payment rules"
+      ],
+      "level": 0,
+      "flags": []
+    },
+    {
+      "kind": "table",
+      "text": "Card | Refund in 5 days",
+      "page": null,
+      "path": [
+        "2 Payment rules"
+      ],
+      "level": 0,
+      "flags": [
+        "nested_table"
+      ]
+    },
+    {
+      "kind": "table",
+      "text": "Voucher | Refund in 1 day",
+      "page": null,
+      "path": [
+        "2 Payment rules"
+      ],
+      "level": 0,
+      "flags": [
+        "nested_table"
+      ]
+    },
+    {
+      "kind": "table",
+      "text": "Gift card | Rules:",
+      "page": null,
+      "path": [
+        "2 Payment rules"
+      ],
+      "level": 0,
+      "flags": [
+        "nested_table"
+      ]
+    },
+    {
+      "kind": "table",
+      "text": "Online | Never",
+      "page": null,
+      "path": [
+        "2 Payment rules"
+      ],
+      "level": 0,
+      "flags": [
+        "nested_table"
+      ]
+    },
+    {
+      "kind": "table",
+      "text": "In store | Store credit",
+      "page": null,
+      "path": [
+        "2 Payment rules"
+      ],
+      "level": 0,
+      "flags": [
+        "nested_table"
+      ]
+    },
+    {
+      "kind": "paragraph",
+      "text": "The end of the rules.",
+      "page": null,
+      "path": [
+        "2 Payment rules"
+      ],
+      "level": 0,
+      "flags": []
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { ApiError, apiFetch, onUnauthorized, projectIdFromPath } from "./client";
+import { ApiError, apiFetch, downloadFile, onUnauthorized, projectIdFromPath } from "./client";
 
 type Call = { url: string; init: RequestInit };
 let calls: Call[];
@@ -115,5 +115,55 @@ describe("projectIdFromPath", () => {
     expect(projectIdFromPath("/projects/p1/defects")).toBe("p1");
     expect(projectIdFromPath("/projects")).toBeNull();
     expect(projectIdFromPath("/admin/users")).toBeNull();
+  });
+});
+
+describe("a refusal that is not problem details", () => {
+  it("names a file that is too large, when nginx answers 413 with its own page", async () => {
+    answer(413, undefined, "text/html");
+    const error = await apiFetch("/api/projects/p1/documents", { method: "POST" }).catch(
+      (e: unknown) => e,
+    );
+    expect(error).toBeInstanceOf(ApiError);
+    expect((error as ApiError).code).toBe("too_large");
+    expect((error as ApiError).detail).toMatch(/too large/);
+  });
+});
+
+describe("downloadFile", () => {
+  it("fetches with the project header and saves the file under its name", async () => {
+    window.history.replaceState(null, "", "/projects/p1/requirements");
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string, init: RequestInit) => {
+        calls.push({ url, init });
+        return new Response(new Blob(["abc"], { type: "text/plain" }), { status: 200 });
+      }),
+    );
+    const created = vi.fn(() => "blob:x");
+    const revoked = vi.fn();
+    vi.stubGlobal("URL", Object.assign(URL, { createObjectURL: created, revokeObjectURL: revoked }));
+    const clicked: string[] = [];
+    const click = vi
+      .spyOn(HTMLAnchorElement.prototype, "click")
+      .mockImplementation(function (this: HTMLAnchorElement) {
+        clicked.push(this.download);
+      });
+
+    await downloadFile("/api/document-versions/v1/file", "brs.docx");
+
+    expect(calls[0]?.url).toBe("/api/document-versions/v1/file");
+    expect(sent().get("X-Project-Id")).toBe("p1");
+    expect(calls[0]?.init.credentials).toBe("include");
+    expect(clicked).toEqual(["brs.docx"]);
+    expect(revoked).toHaveBeenCalledWith("blob:x");
+    click.mockRestore();
+  });
+
+  it("throws the problem when the server refuses", async () => {
+    answer(404, { code: "not_found", detail: "No such version", details: {} });
+    await expect(downloadFile("/api/document-versions/v9/file", "x")).rejects.toMatchObject({
+      code: "not_found",
+    });
   });
 });

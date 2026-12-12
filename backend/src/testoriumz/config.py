@@ -7,6 +7,7 @@ import pydantic
 from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
+from testoriumz.modules.documents.filetypes import ALL_TYPES
 from testoriumz.platform.capabilities import ROLES
 
 Env = Literal["local", "test", "staging", "production"]
@@ -88,6 +89,24 @@ class Settings(BaseSettings):
         "actor_correct": 0.90,
     }
 
+    # Uploads (decision 0016, P2). The accepted types are keys of `filetypes.ALL_TYPES`, as
+    # JSON, e.g. TZ_UPLOAD_ACCEPTED_TYPES=["pdf","docx"]. Word and Excel files are ZIP
+    # packages: their unpacked size and part count are limited before they are read.
+    upload_accepted_types: tuple[str, ...] = ("pdf", "docx", "xlsx", "csv", "md", "txt")
+    upload_max_bytes: int = 50 * 1024 * 1024
+    upload_zip_max_unpacked_bytes: int = 500 * 1024 * 1024
+    upload_zip_max_parts: int = 10_000
+    # Reading (P4, P5). More pages needing OCR than the limit → `requires_review`. A file
+    # whose words are kept below `parse_text_kept_min` gets the warning `parser_text_lost`.
+    parse_ocr_page_limit: int = 50
+    parse_ocr_languages: tuple[str, ...] = ("eng",)
+    parse_tracked_changes: Literal["accept", "reject"] = "accept"
+    parse_text_kept_min: float = 0.98
+    parse_time_limit_seconds: int = 900
+    parse_max_documents_per_worker: int = 20
+    # Where Docling's models are; the parse image sets it (they are built into the image).
+    parse_models_path: str | None = None
+
     job_heartbeat_timeout_seconds: int = 120
     job_heartbeat_interval_seconds: float = 15.0
     sse_poll_seconds: float = 1.0
@@ -100,6 +119,16 @@ class Settings(BaseSettings):
     def _mask_salt_outside_local(self) -> Self:
         if self.privacy_mask and self.privacy_mask_salt is None and not self._is_local:
             raise ValueError("TZ_PRIVACY_MASK_SALT must be set when TZ_PRIVACY_MASK is on")
+        return self
+
+    @pydantic.model_validator(mode="after")
+    def _known_upload_types(self) -> Self:
+        known = {file_type.key for file_type in ALL_TYPES}
+        unknown = [key for key in self.upload_accepted_types if key not in known]
+        if unknown:
+            raise ValueError(
+                f"TZ_UPLOAD_ACCEPTED_TYPES names types with no reader: {', '.join(unknown)}"
+            )
         return self
 
     @pydantic.model_validator(mode="after")

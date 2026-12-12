@@ -9,6 +9,7 @@ import type { ProjectIn, ProjectOut } from "../api/generated/model";
 import { keyIsSpent, useIdempotencyKey, usePagedList } from "../api/hooks";
 import { RequireCapability } from "../components/RequireCapability";
 import { Button, Card, Feedback, initials, PageHeader, TextField } from "../components/ui";
+import { type Chosen, DocumentFileField, uploadDocument } from "./requirements/upload";
 
 export const PROJECTS_KEY = ["/api/projects"] as const;
 
@@ -109,7 +110,7 @@ export function Projects() {
   );
 }
 
-/** Step 1 of the mockup's dialog. Step 2 (the requirements document) arrives in V3a. */
+/** The mockup's dialog: 1, project details; 2, the requirements document (optional). */
 function NewProjectDialog() {
   const queryClient = useQueryClient();
   const [, navigate] = useLocation();
@@ -119,17 +120,39 @@ function NewProjectDialog() {
   const [description, setDescription] = useState("");
   const [envName, setEnvName] = useState("Staging");
   const [envAddress, setEnvAddress] = useState("");
+  const [chosen, setChosen] = useState<Chosen>(null);
+  // Set once the project exists, so a retry after a refused upload never creates it twice.
+  const [created, setCreated] = useState<ProjectOut | null>(null);
+  const [uploadError, setUploadError] = useState<string | null>(null);
   const [key, renewKey] = useIdempotencyKey();
+  const [uploadKey, renewUploadKey] = useIdempotencyKey();
   const sending = useRef(false);
+
+  function openProject(project: ProjectOut, module = "") {
+    setOpen(false);
+    navigate(`/projects/${encodeURIComponent(project.id)}${module}`);
+  }
+
+  // Step 2: the file goes to the new project; then its Requirements page shows the reading.
+  async function sendDocument(project: ProjectOut, file: File) {
+    try {
+      await uploadDocument(project.id, file, "auto", null, uploadKey);
+      openProject(project, "/requirements");
+    } catch (error) {
+      if (keyIsSpent(error)) renewUploadKey();
+      setUploadError(errorMessage(error));
+    }
+  }
 
   const create = useMutation({
     mutationFn: (body: ProjectIn) =>
       createProjectApiProjectsPost(body, { headers: { "Idempotency-Key": key } }),
     onSuccess: async (response) => {
       const project = success(response);
-      setOpen(false);
+      setCreated(project);
       await queryClient.invalidateQueries({ queryKey: PROJECTS_KEY });
-      navigate(`/projects/${encodeURIComponent(project.id)}`);
+      if (chosen) await sendDocument(project, chosen.file);
+      else openProject(project);
     },
     onSettled: (_data, error) => {
       sending.current = false;
@@ -139,8 +162,14 @@ function NewProjectDialog() {
 
   function submit(event: FormEvent) {
     event.preventDefault();
-    if (sending.current) return; // a double click sends once
+    if (sending.current || chosen?.problem) return; // a double click sends once
     sending.current = true;
+    if (created) {
+      setUploadError(null);
+      if (chosen) void sendDocument(created, chosen.file).finally(() => (sending.current = false));
+      else openProject(created);
+      return;
+    }
     const body: ProjectIn = { name: name.trim() };
     if (address.trim()) body.base_url = address.trim();
     if (description.trim()) body.description = description.trim();
@@ -150,7 +179,18 @@ function NewProjectDialog() {
   }
 
   return (
-    <Dialog.Root open={open} onOpenChange={setOpen}>
+    <Dialog.Root
+      open={open}
+      onOpenChange={(next) => {
+        setOpen(next);
+        if (next) {
+          setChosen(null);
+          setCreated(null);
+          setUploadError(null);
+          create.reset();
+        }
+      }}
+    >
       <Dialog.Trigger asChild>
         <Button variant="primary">New project</Button>
       </Dialog.Trigger>
@@ -198,18 +238,39 @@ function NewProjectDialog() {
                 onChange={(e) => setEnvAddress(e.target.value)}
               />
             </fieldset>
-            <p className="text-xs text-fg-faint">
-              Adding the requirements document comes with document intake (stage V3a).
-            </p>
+            <fieldset className="flex flex-col gap-2 rounded-md border border-line p-3">
+              <legend className="px-1 text-sm font-semibold">Requirements document</legend>
+              <DocumentFileField chosen={chosen} onChange={setChosen} optional />
+              <p className="text-xs text-fg-faint">
+                Requirements, use cases and acceptance criteria are read out of this file. You
+                can add it later from the Requirements module instead.
+              </p>
+            </fieldset>
             <Feedback
-              value={create.isError ? { kind: "error", text: errorMessage(create.error) } : null}
+              value={
+                create.isError
+                  ? { kind: "error", text: errorMessage(create.error) }
+                  : uploadError
+                    ? {
+                        kind: "error",
+                        text: `The project was created, but the document was not uploaded: ${uploadError}`,
+                      }
+                    : null
+              }
             />
             <div className="flex justify-end gap-2">
               <Dialog.Close asChild>
                 <Button>Cancel</Button>
               </Dialog.Close>
-              <Button type="submit" variant="primary" disabled={create.isPending}>
-                Create project
+              {created ? (
+                <Button onClick={() => openProject(created)}>Open the project</Button>
+              ) : null}
+              <Button
+                type="submit"
+                variant="primary"
+                disabled={create.isPending || Boolean(chosen?.problem)}
+              >
+                {created ? "Upload again" : "Create project"}
               </Button>
             </div>
           </form>

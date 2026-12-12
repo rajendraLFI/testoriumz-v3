@@ -60,6 +60,14 @@ RUN apt-get update \
 RUN --mount=type=cache,target=/root/.cache/uv \
     UV_HTTP_TIMEOUT=300 UV_CONCURRENT_DOWNLOADS=4 \
     uv sync --frozen --no-dev --extra parse --no-install-project
+# Docling's layout and table models are built into the image (decision 0016, P4): nothing
+# is downloaded at run time, and no document leaves the installation. Tesseract needs no
+# download. This layer changes only when Docling does.
+RUN /app/.venv/bin/docling-tools models download layout tableformer -o /opt/docling-models \
+    && chmod -R a+rX /opt/docling-models
+ENV TZ_PARSE_MODELS_PATH=/opt/docling-models \
+    HF_HUB_OFFLINE=1 \
+    TRANSFORMERS_OFFLINE=1
 COPY alembic.ini ./
 COPY migrations ./migrations
 COPY src ./src

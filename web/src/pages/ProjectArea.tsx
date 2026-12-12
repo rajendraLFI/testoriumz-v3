@@ -12,13 +12,10 @@ import { Shell } from "../components/Shell";
 import { Button, Card, Feedback, PageHeader } from "../components/ui";
 import { ProjectSettings } from "./ProjectSettings";
 import { moduleLabel, PROJECTS_KEY } from "./Projects";
+import { Requirements } from "./requirements/Requirements";
 
 // Modules that later stages fill in. The text says when, in plain words.
 const LATER: Record<string, { title: string; text: string }> = {
-  requirements: {
-    title: "Requirements",
-    text: "Upload a requirements document and review what is found in it. This arrives in stage V3.",
-  },
   "test-plan": {
     title: "Test Plan",
     text: "Test cases and test data. This arrives in stages V3 and V5.",
@@ -66,6 +63,7 @@ function ModulePage({ project, module }: { project: ProjectOut; module?: string 
   if (!module) return <Dashboard project={project} />;
   if (module === "test-lab") return <TestLab project={project} />;
   if (module === "settings") return <ProjectSettings project={project} />;
+  if (module === "requirements") return <Requirements project={project} />;
   const later = LATER[module];
   if (!later)
     return (

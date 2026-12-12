@@ -1,0 +1,31 @@
+{
+  "parse_status": "parsed",
+  "pages": null,
+  "warnings": [],
+  "blocks": [
+    {
+      "kind": "table",
+      "text": "ID | Rule",
+      "page": 1,
+      "path": [],
+      "level": 0,
+      "flags": []
+    },
+    {
+      "kind": "table",
+      "text": "BR-1 | Refund within 30 days",
+      "page": 1,
+      "path": [],
+      "level": 0,
+      "flags": []
+    },
+    {
+      "kind": "table",
+      "text": "BR-2 | Free shipping over 50",
+      "page": 1,
+      "path": [],
+      "level": 0,
+      "flags": []
+    }
+  ]
+}

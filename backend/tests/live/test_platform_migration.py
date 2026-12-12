@@ -213,3 +213,46 @@ def test_0004_adds_the_privacy_mask_and_goes_back_to_0003(
     assert "privacy_mask" not in _project_columns(live_settings)
     command.upgrade(alembic_config, "head")
     assert _schema_diff(live_settings) == []
+
+
+DOCUMENT_TABLES = {"documents", "document_versions", "blocks"}
+
+
+@pytest.mark.usefixtures("clean_database")
+def test_0005_adds_the_document_tables_and_goes_back_to_0004(
+    alembic_config: Config, live_settings: Settings
+) -> None:
+    command.upgrade(alembic_config, "head")
+    assert DOCUMENT_TABLES <= _tables(live_settings)
+    command.downgrade(alembic_config, "0004")
+    assert not DOCUMENT_TABLES & _tables(live_settings)
+    command.upgrade(alembic_config, "head")
+    assert _schema_diff(live_settings) == []
+
+
+_DOCUMENT = (
+    "INSERT INTO documents (id, tenant_id, project_id, title, title_stem, created_by, created_at)"
+    " VALUES (:id, 'default', 'p1', 'Shop', 'shop', 'u1', now())"
+)
+_VERSION = (
+    "INSERT INTO document_versions (id, tenant_id, project_id, document_id, number, sha256,"
+    " file_key, file_name, media_type, size, parse_status, review_status, quarantine_reasons,"
+    " parser, uploaded_by, created_at)"
+    " VALUES (gen_random_uuid(), 'default', 'p1', :document, :number, 'aaa', 'k', 'Shop.pdf',"
+    " 'application/pdf', 1, :parse, 'clear', '[]', '{}', 'u1', now())"
+)
+
+
+@pytest.mark.usefixtures("migrated_database")
+def test_the_database_enforces_the_document_rules(live_settings: Settings) -> None:
+    document = uuid.uuid4()
+
+    def version(number: int, parse: str = "queued") -> tuple[str, dict[str, Any]]:
+        return _VERSION, {"document": document, "number": number, "parse": parse}
+
+    start = [(_DOCUMENT, {"id": document}), version(1)]
+    assert _refused(live_settings, [*start, version(1)])  # the same number twice
+    assert _refused(live_settings, [*start[:1], version(2, parse="done")])
+    assert not _refused(live_settings, [*start, version(2)])
+    missing = (_VERSION, {"document": uuid.uuid4(), "number": 1, "parse": "queued"})
+    assert _refused(live_settings, [missing])  # no such document

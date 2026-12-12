@@ -1,0 +1,60 @@
+{
+  "parse_status": "parsed",
+  "pages": null,
+  "warnings": [],
+  "blocks": [
+    {
+      "kind": "heading",
+      "text": "Checkout",
+      "page": null,
+      "path": [
+        "Checkout"
+      ],
+      "level": 1,
+      "flags": []
+    },
+    {
+      "kind": "paragraph",
+      "text": "Users pay by card.",
+      "page": null,
+      "path": [
+        "Checkout"
+      ],
+      "level": 0,
+      "flags": []
+    },
+    {
+      "kind": "heading",
+      "text": "Refunds",
+      "page": null,
+      "path": [
+        "Checkout",
+        "Refunds"
+      ],
+      "level": 2,
+      "flags": []
+    },
+    {
+      "kind": "list_item",
+      "text": "1. A refund goes back to the card.",
+      "page": null,
+      "path": [
+        "Checkout",
+        "Refunds"
+      ],
+      "level": 0,
+      "flags": []
+    },
+    {
+      "kind": "list_item",
+      "text": "2. A refund takes 5 days.",
+      "page": null,
+      "path": [
+        "Checkout",
+        "Refunds"
+      ],
+      "level": 0,
+      "flags": []
+    }
+  ]
+}

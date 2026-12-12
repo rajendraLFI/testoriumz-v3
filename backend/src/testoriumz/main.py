@@ -16,6 +16,8 @@ from testoriumz.jobs.api import router as jobs_router
 from testoriumz.jobs.celery_app import celery_enqueue
 from testoriumz.jobs.models import SqlJobStore
 from testoriumz.logging_config import configure_logging
+from testoriumz.modules.documents.api import router as documents_router
+from testoriumz.modules.documents.sql import SqlDocumentStore
 from testoriumz.platform.admin_api import router as admin_router
 from testoriumz.platform.auth_api import public_router as auth_public_router
 from testoriumz.platform.auth_api import router as auth_router
@@ -24,13 +26,14 @@ from testoriumz.platform.idempotency import IdempotencyMiddleware
 from testoriumz.platform.login_limit import RedisLoginLimiter
 from testoriumz.platform.projects_api import router as projects_router
 from testoriumz.platform.sql import SqlPlatformStore
+from testoriumz.storage.s3 import ObjectStore
 
 log = structlog.get_logger(__name__)
 
 # Open without a session (decision 0004, A10). Keep this list short.
 PUBLIC_ROUTERS = (health_router, auth_public_router)
 # Everything else: `get_context` runs for every route here, so each needs a session.
-PRIVATE_ROUTERS = (auth_router, admin_router, projects_router, jobs_router)
+PRIVATE_ROUTERS = (auth_router, admin_router, projects_router, jobs_router, documents_router)
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -73,6 +76,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.state.health_checks = default_health_checks(settings, sessionmaker)
     app.state.platform_store = SqlPlatformStore(sessionmaker)
     app.state.login_limiter = login_limiter
+    app.state.document_store = SqlDocumentStore(sessionmaker)
+    # Connects on first use, not here.
+    app.state.object_store = ObjectStore.from_settings(settings)
 
     install_error_handlers(app)
     # Added first, so it runs inside the correlation-id middleware: replays get an id too.

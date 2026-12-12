@@ -36,6 +36,33 @@ class AuditLog(Base):
     )
 
 
+def audit_row(
+    *,
+    tenant_id: str,
+    project_id: str,
+    actor_id: str,
+    action: str,
+    item_kind: str,
+    item_id: str,
+    before: dict[str, Any] | None,
+    after: dict[str, Any] | None,
+) -> AuditLog:
+    """A new audit row for the current request (its correlation id); not yet added."""
+    return AuditLog(
+        id=new_id(),
+        tenant_id=tenant_id,
+        project_id=project_id,
+        actor_id=actor_id,
+        action=action,
+        item_kind=item_kind,
+        item_id=item_id,
+        before=before,
+        after=after,
+        correlation_id=correlation_id_var.get(),
+        at=utcnow(),
+    )
+
+
 def write_audit(
     session: AsyncSession,
     ctx: RequestContext,
@@ -46,8 +73,7 @@ def write_audit(
     after: dict[str, Any] | None,
 ) -> AuditLog:
     """Adds the row to the caller's transaction, so it commits or rolls back with the change."""
-    row = AuditLog(
-        id=new_id(),
+    row = audit_row(
         tenant_id=ctx.tenant_id,
         project_id=ctx.project_id,
         actor_id=ctx.user_id,
@@ -56,8 +82,6 @@ def write_audit(
         item_id=item_id,
         before=before,
         after=after,
-        correlation_id=correlation_id_var.get(),
-        at=utcnow(),
     )
     session.add(row)
     return row

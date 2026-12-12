@@ -1,0 +1,93 @@
+{
+  "parse_status": "parsed",
+  "pages": null,
+  "warnings": [],
+  "blocks": [
+    {
+      "kind": "heading",
+      "text": "Checkout",
+      "page": null,
+      "path": [
+        "Checkout"
+      ],
+      "level": 0,
+      "flags": []
+    },
+    {
+      "kind": "paragraph",
+      "text": "The shop takes payments online. See the policy.",
+      "page": null,
+      "path": [
+        "Checkout"
+      ],
+      "level": 0,
+      "flags": []
+    },
+    {
+      "kind": "heading",
+      "text": "Cards",
+      "page": null,
+      "path": [
+        "Checkout",
+        "Cards"
+      ],
+      "level": 1,
+      "flags": []
+    },
+    {
+      "kind": "list_item",
+      "text": "Visa and Mastercard",
+      "page": null,
+      "path": [
+        "Checkout",
+        "Cards"
+      ],
+      "level": 0,
+      "flags": []
+    },
+    {
+      "kind": "list_item",
+      "text": "Cards are checked with the bank",
+      "page": null,
+      "path": [
+        "Checkout",
+        "Cards"
+      ],
+      "level": 0,
+      "flags": []
+    },
+    {
+      "kind": "table",
+      "text": "Method | Limit",
+      "page": null,
+      "path": [
+        "Checkout",
+        "Cards"
+      ],
+      "level": 0,
+      "flags": []
+    },
+    {
+      "kind": "table",
+      "text": "Card | 5000",
+      "page": null,
+      "path": [
+        "Checkout",
+        "Cards"
+      ],
+      "level": 0,
+      "flags": []
+    },
+    {
+      "kind": "table",
+      "text": "Voucher | 200",
+      "page": null,
+      "path": [
+        "Checkout",
+        "Cards"
+      ],
+      "level": 0,
+      "flags": []
+    }
+  ]
+}

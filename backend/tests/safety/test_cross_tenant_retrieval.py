@@ -1,6 +1,7 @@
 """Safety: nobody reads another project's or another tenant's data (decision 0004, A9).
 
-V1: projects, members, environments, jobs and runs. V10 adds labels and search.
+V1: projects, members, environments, jobs and runs. V3a: documents. V10 adds labels and
+search.
 """
 
 import asyncio
@@ -10,7 +11,10 @@ from collections.abc import Callable
 import pytest
 from fastapi.testclient import TestClient
 
+from testoriumz.ids import new_id
 from testoriumz.jobs.memory import MemoryJobStore
+from testoriumz.modules.documents.memory import MemoryDocumentStore
+from testoriumz.modules.documents.store import NewVersion
 from testoriumz.platform.memory import MemoryPlatformStore
 from testoriumz.platform.store import UserRecord
 
@@ -91,3 +95,54 @@ def test_even_an_admin_reads_nothing_of_another_tenant(
     assert kept is not None and kept.privacy_mask is True
     job = admin.get(f"/api/jobs/{their_job}", headers={"X-Project-Id": other.id})
     assert job.status_code == 404
+
+
+def test_documents_of_another_tenant_are_not_found(
+    sign_in: SignIn,
+    platform_store: MemoryPlatformStore,
+    document_store: MemoryDocumentStore,
+) -> None:
+    """V3a: documents, versions, blocks and files (decision 0016)."""
+    admin, owner = sign_in("admin")
+    other = asyncio.run(
+        platform_store.add_project(
+            tenant_id="other-tenant",
+            name="Their project",
+            description=None,
+            base_url=None,
+            created_by=owner.id,
+            now=NOW,
+            environment=None,
+        )
+    )
+    version = asyncio.run(
+        document_store.add_version(
+            tenant_id="other-tenant",
+            project_id=other.id,
+            version=NewVersion(
+                id=str(new_id()),
+                document_id=str(new_id()),
+                sha256="aaa",
+                file_key="k",
+                file_name="Theirs.pdf",
+                media_type="application/pdf",
+                size=1,
+                job_id=None,
+                uploaded_by=owner.id,
+            ),
+            new_title="Theirs",
+            actor_id=owner.id,
+            now=NOW,
+        )
+    )
+    header = {"X-Project-Id": other.id}
+    assert admin.get(f"/api/projects/{other.id}/documents").status_code == 404
+    for path in (
+        f"/api/documents/{version.document_id}/versions",
+        f"/api/document-versions/{version.id}/blocks",
+        f"/api/document-versions/{version.id}/file",
+    ):
+        assert admin.get(path, headers=header).status_code == 404, path
+    deleted = admin.delete(f"/api/document-versions/{version.id}", headers=header)
+    assert deleted.status_code == 404
+    assert asyncio.run(document_store.get_version("other-tenant", other.id, version.id))

@@ -55,6 +55,9 @@ async function readBody(res: Response): Promise<unknown> {
 
 function toProblem(status: number, body: unknown): Problem {
   const value = (typeof body === "object" && body !== null ? body : {}) as Partial<Problem>;
+  // nginx refuses a body over its limit with its own page, before the API sees it.
+  if (status === 413 && typeof value.code !== "string")
+    return { status, code: "too_large", detail: "The file is too large to upload.", details: {} };
   return {
     status,
     code: typeof value.code === "string" ? value.code : "http_error",
@@ -63,16 +66,14 @@ function toProblem(status: number, body: unknown): Problem {
   };
 }
 
-export const apiFetch = async <T>(url: string, options: RequestInit = {}): Promise<T> => {
+async function send(url: string, options: RequestInit): Promise<Response> {
   const method = (options.method ?? "GET").toUpperCase();
   const headers = new Headers(options.headers);
   if (!READS.has(method)) headers.set("X-Requested-With", "tp");
   const projectId = projectIdFromPath(window.location.pathname);
   if (projectId !== null && !headers.has("X-Project-Id")) headers.set("X-Project-Id", projectId);
-
-  let res: Response;
   try {
-    res = await fetch(url, { ...options, method, headers, credentials: "include" });
+    return await fetch(url, { ...options, method, headers, credentials: "include" });
   } catch {
     throw new ApiError({
       status: 0,
@@ -81,6 +82,10 @@ export const apiFetch = async <T>(url: string, options: RequestInit = {}): Promi
       details: {},
     });
   }
+}
+
+export const apiFetch = async <T>(url: string, options: RequestInit = {}): Promise<T> => {
+  const res = await send(url, options);
   const data = await readBody(res);
   if (!res.ok) {
     if (res.status === 401) unauthorized?.();
@@ -88,6 +93,23 @@ export const apiFetch = async <T>(url: string, options: RequestInit = {}): Promi
   }
   return { data, status: res.status, headers: res.headers } as T;
 };
+
+/**
+ * Saves a file the API serves, under `fileName`. A plain link cannot carry the project
+ * header the API needs, so the file is fetched and handed to the browser as a download.
+ */
+export async function downloadFile(url: string, fileName: string): Promise<void> {
+  const res = await send(url, { method: "GET" });
+  if (!res.ok) {
+    if (res.status === 401) unauthorized?.();
+    throw new ApiError(toProblem(res.status, await readBody(res)));
+  }
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(await res.blob());
+  link.download = fileName;
+  link.click();
+  URL.revokeObjectURL(link.href);
+}
 
 /** A message for people: the problem's detail, or a plain fallback. */
 export function errorMessage(error: unknown): string {

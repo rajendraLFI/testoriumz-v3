@@ -1,0 +1,41 @@
+{
+  "parse_status": "parsed",
+  "pages": 2,
+  "warnings": [
+    "ocr_used"
+  ],
+  "blocks": [
+    {
+      "kind": "heading",
+      "text": "Checkout rules",
+      "page": 1,
+      "path": [
+        "Checkout rules"
+      ],
+      "level": 1,
+      "flags": []
+    },
+    {
+      "kind": "paragraph",
+      "text": "Users pay by card or voucher. A receipt is sent by email.",
+      "page": 1,
+      "path": [
+        "Checkout rules"
+      ],
+      "level": 0,
+      "flags": []
+    },
+    {
+      "kind": "paragraph",
+      "text": "Scanned page Refunds go back to the card. Vouchers never expire.",
+      "page": 2,
+      "path": [
+        "Checkout rules"
+      ],
+      "level": 0,
+      "flags": [
+        "ocr"
+      ]
+    }
+  ]
+}

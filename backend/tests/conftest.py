@@ -1,5 +1,5 @@
 """Shared fixtures. Later stages reuse `settings`, `app`, `client`, `add_user` and
-`sign_in`.
+`sign_in`; V3a adds `object_store` and `document_store`.
 
 Unit tests never touch Postgres, Redis or S3: the app gets in-memory stores. Signing in
 works exactly as in production (decision 0004): `sign_in(role)` makes an active user and
@@ -17,10 +17,12 @@ from fastapi.testclient import TestClient
 from testoriumz.config import Settings
 from testoriumz.jobs.memory import MemoryJobStore
 from testoriumz.main import create_app
+from testoriumz.modules.documents.memory import MemoryDocumentStore
 from testoriumz.platform import passwords
 from testoriumz.platform.login_limit import MemoryLoginLimiter
 from testoriumz.platform.memory import MemoryPlatformStore
 from testoriumz.platform.store import UserRecord
+from testoriumz.storage.memory import MemoryFiles
 
 PASSWORD = "correct horse battery"
 # What the web app sends on every call; writes without it are refused (0004, A6).
@@ -53,6 +55,16 @@ def platform_store() -> MemoryPlatformStore:
 
 
 @pytest.fixture
+def object_store() -> MemoryFiles:
+    return MemoryFiles()
+
+
+@pytest.fixture
+def document_store() -> MemoryDocumentStore:
+    return MemoryDocumentStore()
+
+
+@pytest.fixture
 def login_limiter(settings: Settings) -> MemoryLoginLimiter:
     return MemoryLoginLimiter(
         max_failures=settings.login_max_failures, window_seconds=settings.login_window_seconds
@@ -73,6 +85,8 @@ def app(
     enqueued: list[tuple[str, dict[str, object]]],
     platform_store: MemoryPlatformStore,
     login_limiter: MemoryLoginLimiter,
+    object_store: MemoryFiles,
+    document_store: MemoryDocumentStore,
     fast_passwords: None,
 ) -> FastAPI:
     application = create_app(settings)
@@ -81,6 +95,8 @@ def app(
     application.state.enqueue = lambda name, kwargs: enqueued.append((name, kwargs))
     application.state.platform_store = platform_store
     application.state.login_limiter = login_limiter
+    application.state.object_store = object_store
+    application.state.document_store = document_store
     return application
 
 

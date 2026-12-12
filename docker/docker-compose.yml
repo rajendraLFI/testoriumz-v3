@@ -155,6 +155,19 @@ services:
       app: testoriumz-v3
       role: worker-documents
     <<: [*app-env, *app-depends]
+    # One document at a time; the process is replaced after a number of documents to give
+    # back memory (decision 0016, P5). The time limit per document is in the app settings.
+    command:
+      - celery
+      - -A
+      - testoriumz.jobs.celery_app
+      - worker
+      - -Q
+      - documents
+      - --loglevel=INFO
+      - --concurrency=1
+      - --max-tasks-per-child=${TZ_PARSE_MAX_DOCUMENTS_PER_WORKER:-20}
+    mem_limit: 6g
 
   worker-exec:
     container_name: tzv3-worker-exec
