@@ -1,0 +1,14 @@
+# Only what web/Dockerfile copies is sent to the builder.
+*
+!package.json
+!pnpm-lock.yaml
+!pnpm-workspace.yaml
+!web/package.json
+!web/index.html
+!web/nginx.conf
+!web/tsconfig*.json
+!web/vite.config.ts
+!web/public
+!web/src
+web/node_modules
+web/dist

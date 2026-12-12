@@ -29,7 +29,10 @@ import type {
   JobOut
 } from '../model';
 
+import { apiFetch } from '../../client';
 
+
+type SecondParameter<T extends (...args: never) => unknown> = Parameters<T>[1];
 
 
 const getHeaders = (...sources: (RequestInit['headers'] | Record<string, string | number | boolean | bigint | readonly string[] | undefined>)[]) => {
@@ -98,23 +101,16 @@ export const getGetJobApiJobsJobIdGetUrl = (jobId: string,) => {
 /**
  * @summary Get Job
  */
-export const getJobApiJobsJobIdGet = async (jobId: string, options?: RequestInit): Promise<getJobApiJobsJobIdGetResponse> => {
+export const getJobApiJobsJobIdGet = async (jobId: string, options?: Parameters<typeof apiFetch>[1]): Promise<getJobApiJobsJobIdGetResponse> => {
 
-  const res = await fetch(getGetJobApiJobsJobIdGetUrl(jobId),
+  return apiFetch<getJobApiJobsJobIdGetResponse>(getGetJobApiJobsJobIdGetUrl(jobId),
   {
     ...options,
     method: 'GET'
 
 
   }
-)
-
-
-  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
-
-  const data: getJobApiJobsJobIdGetResponse['data'] = body ? JSON.parse(body) : {}
-  return { data, status: res.status, headers: res.headers } as getJobApiJobsJobIdGetResponse
-}
+);}
 
 
 
@@ -127,16 +123,16 @@ export const getGetJobApiJobsJobIdGetQueryKey = (jobId: string,) => {
     }
 
 
-export const getGetJobApiJobsJobIdGetQueryOptions = <TData = Awaited<ReturnType<typeof getJobApiJobsJobIdGet>>, TError = HTTPValidationError>(jobId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getJobApiJobsJobIdGet>>, TError, TData>>, fetch?: RequestInit}
+export const getGetJobApiJobsJobIdGetQueryOptions = <TData = Awaited<ReturnType<typeof getJobApiJobsJobIdGet>>, TError = HTTPValidationError>(jobId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getJobApiJobsJobIdGet>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
 ) => {
 
-const {query: queryOptions, fetch: fetchOptions} = options ?? {};
+const {query: queryOptions, request: requestOptions} = options ?? {};
 
   const queryKey =  queryOptions?.queryKey ?? getGetJobApiJobsJobIdGetQueryKey(jobId);
 
 
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof getJobApiJobsJobIdGet>>> = ({ signal }) => getJobApiJobsJobIdGet(jobId, { signal, ...fetchOptions });
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getJobApiJobsJobIdGet>>> = ({ signal }) => getJobApiJobsJobIdGet(jobId, { signal, ...requestOptions });
 
 
 
@@ -157,7 +153,7 @@ export function useGetJobApiJobsJobIdGet<TData = Awaited<ReturnType<typeof getJo
           TError,
           Awaited<ReturnType<typeof getJobApiJobsJobIdGet>>
         > , 'initialData'
-      >, fetch?: RequestInit}
+      >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /** @summary Get Job */
@@ -168,17 +164,17 @@ export function useGetJobApiJobsJobIdGet<TData = Awaited<ReturnType<typeof getJo
           TError,
           Awaited<ReturnType<typeof getJobApiJobsJobIdGet>>
         > , 'initialData'
-      >, fetch?: RequestInit}
+      >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /** @summary Get Job */
 export function useGetJobApiJobsJobIdGet<TData = Awaited<ReturnType<typeof getJobApiJobsJobIdGet>>, TError = HTTPValidationError>(
- jobId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getJobApiJobsJobIdGet>>, TError, TData>>, fetch?: RequestInit}
+ jobId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getJobApiJobsJobIdGet>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /** @summary Get Job */
 export function useGetJobApiJobsJobIdGet<TData = Awaited<ReturnType<typeof getJobApiJobsJobIdGet>>, TError = HTTPValidationError>(
- jobId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getJobApiJobsJobIdGet>>, TError, TData>>, fetch?: RequestInit}
+ jobId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getJobApiJobsJobIdGet>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
@@ -224,23 +220,16 @@ export const getJobEventsApiJobsJobIdEventsGetUrl = (jobId: string,) => {
 /**
  * @summary Job Events
  */
-export const jobEventsApiJobsJobIdEventsGet = async (jobId: string, options?: RequestInit): Promise<jobEventsApiJobsJobIdEventsGetResponse> => {
+export const jobEventsApiJobsJobIdEventsGet = async (jobId: string, options?: Parameters<typeof apiFetch>[1]): Promise<jobEventsApiJobsJobIdEventsGetResponse> => {
 
-  const res = await fetch(getJobEventsApiJobsJobIdEventsGetUrl(jobId),
+  return apiFetch<jobEventsApiJobsJobIdEventsGetResponse>(getJobEventsApiJobsJobIdEventsGetUrl(jobId),
   {
     ...options,
     method: 'GET'
 
 
   }
-)
-
-
-  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
-
-  const data: jobEventsApiJobsJobIdEventsGetResponse['data'] = body ? JSON.parse(body) : {}
-  return { data, status: res.status, headers: res.headers } as jobEventsApiJobsJobIdEventsGetResponse
-}
+);}
 
 
 
@@ -253,16 +242,16 @@ export const getJobEventsApiJobsJobIdEventsGetQueryKey = (jobId: string,) => {
     }
 
 
-export const getJobEventsApiJobsJobIdEventsGetQueryOptions = <TData = Awaited<ReturnType<typeof jobEventsApiJobsJobIdEventsGet>>, TError = HTTPValidationError>(jobId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof jobEventsApiJobsJobIdEventsGet>>, TError, TData>>, fetch?: RequestInit}
+export const getJobEventsApiJobsJobIdEventsGetQueryOptions = <TData = Awaited<ReturnType<typeof jobEventsApiJobsJobIdEventsGet>>, TError = HTTPValidationError>(jobId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof jobEventsApiJobsJobIdEventsGet>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
 ) => {
 
-const {query: queryOptions, fetch: fetchOptions} = options ?? {};
+const {query: queryOptions, request: requestOptions} = options ?? {};
 
   const queryKey =  queryOptions?.queryKey ?? getJobEventsApiJobsJobIdEventsGetQueryKey(jobId);
 
 
 
-    const queryFn: QueryFunction<Awaited<ReturnType<typeof jobEventsApiJobsJobIdEventsGet>>> = ({ signal }) => jobEventsApiJobsJobIdEventsGet(jobId, { signal, ...fetchOptions });
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof jobEventsApiJobsJobIdEventsGet>>> = ({ signal }) => jobEventsApiJobsJobIdEventsGet(jobId, { signal, ...requestOptions });
 
 
 
@@ -283,7 +272,7 @@ export function useJobEventsApiJobsJobIdEventsGet<TData = Awaited<ReturnType<typ
           TError,
           Awaited<ReturnType<typeof jobEventsApiJobsJobIdEventsGet>>
         > , 'initialData'
-      >, fetch?: RequestInit}
+      >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
   ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /** @summary Job Events */
@@ -294,17 +283,17 @@ export function useJobEventsApiJobsJobIdEventsGet<TData = Awaited<ReturnType<typ
           TError,
           Awaited<ReturnType<typeof jobEventsApiJobsJobIdEventsGet>>
         > , 'initialData'
-      >, fetch?: RequestInit}
+      >, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /** @summary Job Events */
 export function useJobEventsApiJobsJobIdEventsGet<TData = Awaited<ReturnType<typeof jobEventsApiJobsJobIdEventsGet>>, TError = HTTPValidationError>(
- jobId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof jobEventsApiJobsJobIdEventsGet>>, TError, TData>>, fetch?: RequestInit}
+ jobId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof jobEventsApiJobsJobIdEventsGet>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
   ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> }
 /** @summary Job Events */
 export function useJobEventsApiJobsJobIdEventsGet<TData = Awaited<ReturnType<typeof jobEventsApiJobsJobIdEventsGet>>, TError = HTTPValidationError>(
- jobId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof jobEventsApiJobsJobIdEventsGet>>, TError, TData>>, fetch?: RequestInit}
+ jobId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof jobEventsApiJobsJobIdEventsGet>>, TError, TData>>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient
  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, TData, TError> } {
 
@@ -351,23 +340,16 @@ export const getStartDemoJobApiJobsDemoPostUrl = () => {
  * Starts the demo job: progress step by step, and a forced failure if `fail` is true.
  * @summary Start Demo Job
  */
-export const startDemoJobApiJobsDemoPost = async (demoJobIn: DemoJobIn, options?: RequestInit): Promise<startDemoJobApiJobsDemoPostResponse> => {
+export const startDemoJobApiJobsDemoPost = async (demoJobIn: DemoJobIn, options?: Parameters<typeof apiFetch>[1]): Promise<startDemoJobApiJobsDemoPostResponse> => {
 
-  const res = await fetch(getStartDemoJobApiJobsDemoPostUrl(),
+  return apiFetch<startDemoJobApiJobsDemoPostResponse>(getStartDemoJobApiJobsDemoPostUrl(),
   {
     ...options,
     method: 'POST',
     headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
     body: JSON.stringify(demoJobIn)
   }
-)
-
-
-  const body = [204, 205, 304].includes(res.status) ? null : await res.text();
-
-  const data: startDemoJobApiJobsDemoPostResponse['data'] = body ? JSON.parse(body) : {}
-  return { data, status: res.status, headers: res.headers } as startDemoJobApiJobsDemoPostResponse
-}
+);}
 
 
 
@@ -376,15 +358,15 @@ export const startDemoJobApiJobsDemoPost = async (demoJobIn: DemoJobIn, options?
 export const getStartDemoJobApiJobsDemoPostMutationKey = () => ['startDemoJobApiJobsDemoPost'] as const;
 
 export const getStartDemoJobApiJobsDemoPostMutationOptions = <TError = HTTPValidationError,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof startDemoJobApiJobsDemoPost>>, TError,StartDemoJobApiJobsDemoPostMutationVariables, TContext>, fetch?: RequestInit}
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof startDemoJobApiJobsDemoPost>>, TError,StartDemoJobApiJobsDemoPostMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
 ): UseMutationOptions<Awaited<ReturnType<typeof startDemoJobApiJobsDemoPost>>, TError,StartDemoJobApiJobsDemoPostMutationVariables, TContext> => {
 
 const mutationKey = getStartDemoJobApiJobsDemoPostMutationKey();
-const {mutation: mutationOptions, fetch: fetchOptions} = options ?
+const {mutation: mutationOptions, request: requestOptions} = options ?
       options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
       options
       : {...options, mutation: {...options.mutation, mutationKey}}
-      : {mutation: { mutationKey, }, fetch: undefined};
+      : {mutation: { mutationKey, }, request: undefined};
 
 
 
@@ -392,7 +374,7 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
       const mutationFn: MutationFunction<Awaited<ReturnType<typeof startDemoJobApiJobsDemoPost>>, StartDemoJobApiJobsDemoPostMutationVariables> = (props) => {
           const {data} = props ?? {};
 
-          return  startDemoJobApiJobsDemoPost(data,fetchOptions)
+          return  startDemoJobApiJobsDemoPost(data,requestOptions)
         }
 
 
@@ -412,7 +394,7 @@ const {mutation: mutationOptions, fetch: fetchOptions} = options ?
  * @summary Start Demo Job
  */
 export const useStartDemoJobApiJobsDemoPost = <TError = HTTPValidationError,
-    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof startDemoJobApiJobsDemoPost>>, TError,StartDemoJobApiJobsDemoPostMutationVariables, TContext>, fetch?: RequestInit}
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof startDemoJobApiJobsDemoPost>>, TError,StartDemoJobApiJobsDemoPostMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof startDemoJobApiJobsDemoPost>>,
         TError,

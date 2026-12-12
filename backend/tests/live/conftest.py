@@ -2,6 +2,9 @@
 
 Run with `uv run pytest -m live -q` after `docker compose ... up postgres redis minio`.
 Settings come from the environment or `.env`, as in the app.
+
+**These tests wipe the database they use.** Point `TZ_DATABASE_URL` at a separate
+database (for example `tzv3_test`), never at the one the running stack uses.
 """
 
 import asyncio

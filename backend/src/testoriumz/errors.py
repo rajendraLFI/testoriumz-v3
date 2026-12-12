@@ -43,3 +43,14 @@ class UnsupportedMediaError(AppError):
 
 class DependencyUnavailableError(AppError):
     status = 503
+
+
+class TooManyRequestsError(AppError):
+    status = 429
+
+
+class NotImplementedYetError(AppError):
+    """A route that exists so its guards can be tested, but whose work comes in a later
+    stage (e.g. starting a run before V4)."""
+
+    status = 501
