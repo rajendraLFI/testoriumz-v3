@@ -92,6 +92,22 @@ class ObjectStore:
             raise
         return True
 
+    def list_keys(self, prefix: str) -> list[str]:
+        """Every key under the prefix, in key order (S3 lists them sorted)."""
+        keys: list[str] = []
+        token = ""
+        while True:
+            if token:
+                page = self._client.list_objects_v2(
+                    Bucket=self.bucket, Prefix=prefix, ContinuationToken=token
+                )
+            else:
+                page = self._client.list_objects_v2(Bucket=self.bucket, Prefix=prefix)
+            keys.extend(item["Key"] for item in page.get("Contents", []) if "Key" in item)
+            token = page.get("NextContinuationToken", "")
+            if not page.get("IsTruncated") or not token:
+                return keys
+
     def presigned_get(self, key: str, expires_seconds: int = 300) -> str:
         return self._client.generate_presigned_url(
             "get_object", Params={"Bucket": self.bucket, "Key": key}, ExpiresIn=expires_seconds

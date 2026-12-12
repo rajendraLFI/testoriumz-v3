@@ -9,6 +9,7 @@ from __future__ import annotations
 import datetime as dt
 from typing import Annotated
 
+import structlog
 from fastapi import APIRouter, Depends, Response
 from pydantic import BaseModel, StringConstraints, model_validator
 
@@ -26,6 +27,7 @@ from testoriumz.platform.project_stage import Module, ProjectProgress, next_modu
 from testoriumz.platform.store import EnvironmentRecord, ProjectRecord
 
 router = APIRouter(tags=["projects"])
+log = structlog.get_logger(__name__)
 
 Text200 = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=200)]
 Url = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=2000)]
@@ -71,6 +73,7 @@ class ProjectOut(BaseModel):
     base_url: str | None
     created_at: dt.datetime
     next_module: Module
+    privacy_mask: bool
 
     @classmethod
     def of(cls, project: ProjectRecord) -> ProjectOut:
@@ -81,6 +84,7 @@ class ProjectOut(BaseModel):
             base_url=project.base_url,
             created_at=project.created_at,
             next_module=next_module(NO_PROGRESS),
+            privacy_mask=project.privacy_mask,
         )
 
 
@@ -156,6 +160,26 @@ async def create_project(body: ProjectIn, ctx: ContextDep, store: PlatformStoreD
         if body.environment
         else None,
     )
+    return ProjectOut.of(project)
+
+
+class PrivacyMaskIn(BaseModel):
+    enabled: bool
+
+
+@router.put(
+    "/projects/{project_id}/privacy-mask", dependencies=[Depends(require("manage_projects"))]
+)
+async def set_privacy_mask(
+    project_id: str, body: PrivacyMaskIn, ctx: ContextDep, store: PlatformStoreDep
+) -> ProjectOut:
+    """Masking before AI calls, on or off for this project (decision 0003, M5)."""
+    if not bypasses_membership(ctx.role):
+        raise ForbiddenError("admin_only", "Only an admin can change the privacy mask")
+    project = await store.set_privacy_mask(ctx.tenant_id, project_id, body.enabled)
+    if project is None:
+        raise NotFoundError("project_not_found", "No such project")
+    log.info("privacy_mask_changed", project_id=project_id, by=ctx.user_id, enabled=body.enabled)
     return ProjectOut.of(project)
 
 

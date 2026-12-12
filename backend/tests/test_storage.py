@@ -28,6 +28,7 @@ class StubS3:
     def __init__(self) -> None:
         self.objects: dict[str, bytes] = {}
         self.ignore_if_none_match = False
+        self.page_size = 1000
 
     def put_object(self, *, Bucket: str, Key: str, Body: bytes, **kw: Any) -> None:
         if kw.get("IfNoneMatch") == "*" and Key in self.objects and not self.ignore_if_none_match:
@@ -43,6 +44,20 @@ class StubS3:
         if Key not in self.objects:
             raise _client_error("NoSuchKey", 404)
         return {"Body": _Body(self.objects[Key])}
+
+    def list_objects_v2(
+        self, *, Bucket: str, Prefix: str, ContinuationToken: str = "", MaxKeys: int = 1000
+    ) -> dict[str, Any]:
+        keys = sorted(k for k in self.objects if k.startswith(Prefix))
+        start = int(ContinuationToken or 0)
+        page = keys[start : start + self.page_size]
+        more = start + self.page_size < len(keys)
+        answer: dict[str, Any] = {"IsTruncated": more}
+        if page:
+            answer["Contents"] = [{"Key": k} for k in page]
+        if more:
+            answer["NextContinuationToken"] = str(start + self.page_size)
+        return answer
 
     def generate_presigned_url(self, op: str, Params: dict[str, str], ExpiresIn: int) -> str:
         return f"https://store/{Params['Key']}?expires={ExpiresIn}"
@@ -82,3 +97,16 @@ def test_get_missing_is_not_found() -> None:
 def test_presigned_get() -> None:
     store, _ = _store()
     assert store.presigned_get("a.txt", expires_seconds=60) == "https://store/a.txt?expires=60"
+
+
+def test_list_keys_reads_every_page_under_the_prefix() -> None:
+    store, stub = _store()
+    stub.page_size = 2
+    for key in ("corpus/a/expected.json", "corpus/a/doc.pdf", "corpus/b/expected.json", "other"):
+        store.put(key, b"x")
+    assert store.list_keys("corpus/") == [
+        "corpus/a/doc.pdf",
+        "corpus/a/expected.json",
+        "corpus/b/expected.json",
+    ]
+    assert store.list_keys("nothing/") == []

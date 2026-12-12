@@ -83,6 +83,7 @@ def _project(row: Project) -> ProjectRecord:
         created_by=str(row.created_by),
         created_at=row.created_at,
         archived_at=row.archived_at,
+        privacy_mask=row.privacy_mask,
     )
 
 
@@ -308,6 +309,19 @@ class SqlPlatformStore:
         async with self._sessionmaker() as session:
             row = await session.get(Project, key)
         return None if row is None or row.tenant_id != tenant_id else _project(row)
+
+    async def set_privacy_mask(
+        self, tenant_id: str, project_id: str, enabled: bool
+    ) -> ProjectRecord | None:
+        key = _uuid(project_id)
+        if key is None:
+            return None
+        async with self._sessionmaker() as session, session.begin():
+            row = await session.get(Project, key, with_for_update=True)
+            if row is None or row.tenant_id != tenant_id:
+                return None
+            row.privacy_mask = enabled
+            return _project(row)
 
     async def list_projects(self, tenant_id: str, *, member_id: str | None) -> list[ProjectRecord]:
         query = select(Project).where(Project.tenant_id == tenant_id, Project.archived_at.is_(None))

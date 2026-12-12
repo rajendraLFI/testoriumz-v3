@@ -1,0 +1,367 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "TestoriumZ V3 | Technical Architecture",
+    "locale": "en",
+    "output": "architecture.html",
+    "quality_profile": "showcase",
+    "views": [
+      {
+        "id": "request-path",
+        "label": "A request",
+        "focus": [
+          "browser",
+          "web",
+          "api",
+          "db"
+        ],
+        "note": "The browser talks only to tzv3-web; /api goes on to the API, which checks the session and capability."
+      },
+      {
+        "id": "jobs",
+        "label": "Background jobs",
+        "focus": [
+          "api",
+          "queue",
+          "scheduler",
+          "worker-docs",
+          "worker-ai",
+          "worker-exec"
+        ],
+        "note": "Long work goes through the Redis queue to one worker per kind."
+      },
+      {
+        "id": "ai",
+        "label": "AI calls",
+        "focus": [
+          "worker-ai",
+          "gemini"
+        ],
+        "note": "Every prompt and embedding is masked in the LLM gateway before it leaves."
+      },
+      {
+        "id": "execution",
+        "label": "Test execution",
+        "focus": [
+          "worker-exec",
+          "aut",
+          "storage"
+        ],
+        "note": "Approved cases run in Chromium; evidence goes to MinIO."
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "browser",
+      "type": "frontend",
+      "label": "Workspace",
+      "sublabel": "React in the browser",
+      "pos": [
+        40,
+        260
+      ],
+      "size": [
+        140,
+        64
+      ]
+    },
+    {
+      "id": "web",
+      "type": "frontend",
+      "label": "tzv3-web",
+      "sublabel": "nginx: app + /api",
+      "pos": [
+        250,
+        260
+      ],
+      "size": [
+        140,
+        64
+      ]
+    },
+    {
+      "id": "api",
+      "type": "backend",
+      "label": "tzv3-api",
+      "sublabel": "FastAPI",
+      "tag": "capability gate",
+      "pos": [
+        460,
+        260
+      ],
+      "size": [
+        140,
+        64
+      ]
+    },
+    {
+      "id": "queue",
+      "type": "messagebus",
+      "label": "tzv3-queue",
+      "sublabel": "Redis: jobs",
+      "pos": [
+        670,
+        260
+      ],
+      "size": [
+        140,
+        64
+      ]
+    },
+    {
+      "id": "scheduler",
+      "type": "backend",
+      "label": "tzv3-scheduler",
+      "sublabel": "Celery Beat",
+      "pos": [
+        670,
+        110
+      ],
+      "size": [
+        140,
+        64
+      ]
+    },
+    {
+      "id": "worker-docs",
+      "type": "backend",
+      "label": "worker-documents",
+      "sublabel": "Docling + OCR",
+      "pos": [
+        880,
+        110
+      ],
+      "size": [
+        150,
+        64
+      ]
+    },
+    {
+      "id": "worker-ai",
+      "type": "backend",
+      "label": "worker-ai",
+      "sublabel": "BRD stages",
+      "tag": "masked LLM gateway",
+      "pos": [
+        880,
+        260
+      ],
+      "size": [
+        150,
+        64
+      ]
+    },
+    {
+      "id": "worker-exec",
+      "type": "backend",
+      "label": "worker-exec",
+      "sublabel": "Playwright Chromium",
+      "pos": [
+        880,
+        410
+      ],
+      "size": [
+        150,
+        64
+      ]
+    },
+    {
+      "id": "gemini",
+      "type": "external",
+      "label": "Gemini",
+      "sublabel": "AI provider",
+      "pos": [
+        1110,
+        260
+      ],
+      "size": [
+        130,
+        64
+      ]
+    },
+    {
+      "id": "aut",
+      "type": "external",
+      "label": "App under test",
+      "sublabel": "customer staging",
+      "pos": [
+        1110,
+        410
+      ],
+      "size": [
+        130,
+        64
+      ]
+    },
+    {
+      "id": "db",
+      "type": "database",
+      "label": "tzv3-db",
+      "sublabel": "PostgreSQL + pgvector",
+      "pos": [
+        460,
+        440
+      ],
+      "size": [
+        160,
+        64
+      ]
+    },
+    {
+      "id": "storage",
+      "type": "database",
+      "label": "tzv3-storage",
+      "sublabel": "MinIO: files, evidence",
+      "pos": [
+        670,
+        530
+      ],
+      "size": [
+        160,
+        64
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Docker Compose: tzv3",
+      "wraps": [
+        "web",
+        "api",
+        "queue",
+        "scheduler",
+        "worker-docs",
+        "worker-ai",
+        "worker-exec",
+        "db",
+        "storage"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "https",
+      "from": "browser",
+      "to": "web",
+      "label": "HTTP(S)",
+      "variant": "emphasis"
+    },
+    {
+      "id": "proxy",
+      "from": "web",
+      "to": "api",
+      "label": "/api",
+      "variant": "emphasis"
+    },
+    {
+      "id": "sql",
+      "from": "api",
+      "to": "db",
+      "label": "SQL",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "enqueue",
+      "from": "api",
+      "to": "queue",
+      "label": "jobs",
+      "variant": "dashed"
+    },
+    {
+      "id": "timed",
+      "from": "scheduler",
+      "to": "queue",
+      "label": "daily jobs",
+      "variant": "dashed",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "labelAt": [
+        740,
+        215
+      ]
+    },
+    {
+      "id": "to-docs",
+      "from": "queue",
+      "to": "worker-docs",
+      "label": "documents"
+    },
+    {
+      "id": "to-ai",
+      "from": "queue",
+      "to": "worker-ai",
+      "label": "ai",
+      "labelAt": [
+        866,
+        278
+      ]
+    },
+    {
+      "id": "to-exec",
+      "from": "queue",
+      "to": "worker-exec",
+      "label": "execution"
+    },
+    {
+      "id": "prompts",
+      "from": "worker-ai",
+      "to": "gemini",
+      "label": "masked prompts",
+      "variant": "security"
+    },
+    {
+      "id": "session",
+      "from": "worker-exec",
+      "to": "aut",
+      "label": "browser session"
+    },
+    {
+      "id": "evidence",
+      "from": "worker-exec",
+      "to": "storage",
+      "label": "evidence",
+      "fromSide": "bottom",
+      "toSide": "right"
+    },
+    {
+      "id": "files",
+      "from": "api",
+      "to": "storage",
+      "label": "uploads",
+      "fromSide": "right",
+      "toSide": "left"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "One address",
+      "items": [
+        "tzv3-web serves the React app and passes /api on",
+        "Session cookie and API share one origin"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Work",
+      "items": [
+        "API checks session, capability and project",
+        "Long work runs in workers through Redis",
+        "Every worker reads and writes PostgreSQL and MinIO"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Safety",
+      "items": [
+        "Personal data and secrets masked before AI calls",
+        "Runs use approved automation only",
+        "Jira and Teams arrive in V6 and V7"
+      ]
+    }
+  ]
+}

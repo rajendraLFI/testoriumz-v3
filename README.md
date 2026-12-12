@@ -5,6 +5,11 @@ TestoriumZ V3 turns business requirement documents into tests and runs them:
 > document → requirements → use cases → acceptance criteria → test ideas → test cases →
 > test data → Test Lab → execution → defects → reports and gap analysis
 
+## Architecture
+
+`docs/architecture/architecture.html` (interactive) and `architecture.png` show the
+containers and how they talk. Its source is `architecture.json`.
+
 ## Layout
 
 | Folder | What it holds |

@@ -2,7 +2,10 @@
 
 - `LlmProvider` is the protocol; `GeminiProvider` is the real one, `FakeProvider` (fake.py)
   the test one.
-- `LlmGateway` wraps any provider with the answer cache, the run budget and the call log.
+- `LlmGateway` wraps any provider with masking, the answer cache, the run budget and the
+  call log.
+- Masking (decision 0003) happens first: the provider and the cache only ever see masked
+  text, and the answer is unmasked before it is returned, so code checks see the original.
 - Temperature is always 0. Logs hold tokens and cost, never prompt text.
 """
 
@@ -22,6 +25,7 @@ from pydantic import BaseModel, ValidationError
 
 from testoriumz.errors import AppError
 from testoriumz.llm.cache import AnswerCache, CachedAnswer, cache_key
+from testoriumz.llm.redact import Masker
 
 log = structlog.get_logger(__name__)
 
@@ -118,8 +122,27 @@ def cost_of(model: str, usage: Usage, prices: Prices) -> Decimal:
     return (usage.tokens_in * price_in + usage.tokens_out * price_out) / MILLION
 
 
+def _unmask_value(value: Any, masker: Masker) -> Any:
+    if isinstance(value, str):
+        return masker.unmask(value)
+    if isinstance(value, list):
+        return [_unmask_value(v, masker) for v in value]
+    if isinstance(value, dict):
+        return {k: _unmask_value(v, masker) for k, v in value.items()}
+    return value
+
+
+def _unmask_parsed[T: BaseModel](parsed: T, masker: Masker) -> T:
+    return type(parsed).model_validate(_unmask_value(parsed.model_dump(mode="python"), masker))
+
+
 class LlmGateway:
-    """Cache, budget and logging around a provider. Modules call this, not a provider."""
+    """Masking, cache, budget and logging around a provider. Modules call this, never a
+    provider.
+
+    `mask_salt` None turns masking off for the installation (`TZ_PRIVACY_MASK=false`);
+    `mask=False` on a call turns it off for one project's call (0003, M5).
+    """
 
     def __init__(
         self,
@@ -128,11 +151,22 @@ class LlmGateway:
         cache: AnswerCache | None = None,
         budget: Budget | None = None,
         prices: Prices | None = None,
+        mask_salt: str | None = None,
     ) -> None:
         self.provider = provider
         self.cache = cache
         self.budget = budget
         self.prices: Prices = prices or {}
+        self.mask_salt = mask_salt
+
+    def _masker(self, mask: bool) -> Masker | None:
+        return Masker(self.mask_salt) if mask and self.mask_salt else None
+
+    @staticmethod
+    def _log_masked(masker: Masker | None, tenant_id: str, what: str) -> None:
+        counts = masker.counts() if masker is not None else {}
+        if counts:
+            log.info("llm_masked", what=what, counts=counts, tenant_id=tenant_id)
 
     async def generate[T: BaseModel](
         self,
@@ -143,7 +177,33 @@ class LlmGateway:
         schema: type[T],
         tenant_id: str,
         timeout_seconds: float | None = None,
+        mask: bool = True,
     ) -> LlmResult[T]:
+        masker = self._masker(mask)
+        if masker is not None:
+            system, prompt = masker.mask(system), masker.mask(prompt)
+            self._log_masked(masker, tenant_id, "generate")
+        result = await self._generate(model, system, prompt, schema, tenant_id, timeout_seconds)
+        if masker is None:
+            return result
+        return LlmResult(
+            _unmask_parsed(result.parsed, masker),
+            result.model,
+            result.usage,
+            masker.unmask(result.raw_text),
+            cached=result.cached,
+        )
+
+    async def _generate[T: BaseModel](
+        self,
+        model: str,
+        system: str,
+        prompt: str,
+        schema: type[T],
+        tenant_id: str,
+        timeout_seconds: float | None,
+    ) -> LlmResult[T]:
+        """Cache, provider, budget and log, on text that is already masked."""
         key = cache_key(model, system, prompt, schema.__name__)
         if self.cache is not None:
             hit = await self.cache.get(tenant_id, key)
@@ -183,7 +243,13 @@ class LlmGateway:
             self.budget.charge(result.usage)
         return result
 
-    async def embed(self, texts: Sequence[str], *, tenant_id: str) -> list[list[float]]:
+    async def embed(
+        self, texts: Sequence[str], *, tenant_id: str, mask: bool = True
+    ) -> list[list[float]]:
+        masker = self._masker(mask)
+        if masker is not None:
+            texts = [masker.mask(text) for text in texts]
+            self._log_masked(masker, tenant_id, "embed")
         vectors = await self.provider.embed(texts, tenant_id=tenant_id)
         log.info("llm_embed", tenant_id=tenant_id, count=len(texts))
         return vectors

@@ -94,7 +94,12 @@ export function me(role: string): Reply {
   ];
 }
 
-export function project(id: string, name: string, next_module = "requirements") {
+export function project(
+  id: string,
+  name: string,
+  next_module = "requirements",
+  privacy_mask = true,
+) {
   return {
     id,
     name,
@@ -102,6 +107,7 @@ export function project(id: string, name: string, next_module = "requirements") 
     base_url: `https://${id}.example.com`,
     created_at: "2026-12-12T09:00:00Z",
     next_module,
+    privacy_mask,
   };
 }
 

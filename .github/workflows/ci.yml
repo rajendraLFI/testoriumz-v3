@@ -29,6 +29,8 @@ jobs:
       - run: uv run ruff format --check
       - run: uv run mypy src
       - run: uv run pytest -q
+      # The safety suite (Task 2.3): skipped tests name the stage that fills them in.
+      - run: uv run pytest tests/safety -q -rs
 
   web:
     name: Web (typecheck, test)

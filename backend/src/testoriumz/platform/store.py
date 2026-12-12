@@ -50,6 +50,7 @@ class ProjectRecord:
     created_by: str
     created_at: dt.datetime
     archived_at: dt.datetime | None
+    privacy_mask: bool = True
 
 
 @dataclass(frozen=True)
@@ -168,6 +169,12 @@ class PlatformStore(Protocol):
     async def list_projects(self, tenant_id: str, *, member_id: str | None) -> list[ProjectRecord]:
         """Projects that are not archived, oldest first: all of them when `member_id` is
         None, otherwise only those the user is a member of."""
+        ...
+
+    async def set_privacy_mask(
+        self, tenant_id: str, project_id: str, enabled: bool
+    ) -> ProjectRecord | None:
+        """None when the tenant has no such project."""
         ...
 
     async def is_member(self, project_id: str, user_id: str) -> bool: ...

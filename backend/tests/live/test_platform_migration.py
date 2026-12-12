@@ -178,13 +178,38 @@ def test_new_environment_is_not_restricted_by_default(live_settings: Settings) -
 
 
 @pytest.mark.usefixtures("clean_database")
-def test_0003_adds_idempotency_keys_and_goes_back_one_step(
+def test_0003_adds_idempotency_keys_and_goes_back_to_0002(
     alembic_config: Config, live_settings: Settings
 ) -> None:
     command.upgrade(alembic_config, "head")
     assert "idempotency_keys" in _tables(live_settings)
-    command.downgrade(alembic_config, "-1")
+    command.downgrade(alembic_config, "0002")
     left = _tables(live_settings)
     assert "idempotency_keys" not in left and PLATFORM_TABLES <= left
+    command.upgrade(alembic_config, "head")
+    assert _schema_diff(live_settings) == []
+
+
+def _project_columns(settings: Settings) -> set[str]:
+    async def work(conn: AsyncConnection) -> set[str]:
+        rows = await conn.execute(
+            text(
+                "SELECT column_name FROM information_schema.columns"
+                " WHERE table_schema = 'public' AND table_name = 'projects'"
+            )
+        )
+        return {r[0] for r in rows}
+
+    return _with_connection(settings, work)
+
+
+@pytest.mark.usefixtures("clean_database")
+def test_0004_adds_the_privacy_mask_and_goes_back_to_0003(
+    alembic_config: Config, live_settings: Settings
+) -> None:
+    command.upgrade(alembic_config, "head")
+    assert "privacy_mask" in _project_columns(live_settings)
+    command.downgrade(alembic_config, "0003")
+    assert "privacy_mask" not in _project_columns(live_settings)
     command.upgrade(alembic_config, "head")
     assert _schema_diff(live_settings) == []

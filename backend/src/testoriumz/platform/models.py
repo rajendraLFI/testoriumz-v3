@@ -12,7 +12,17 @@ import datetime as dt
 import uuid
 from typing import Any
 
-from sqlalchemy import Boolean, DateTime, Index, Integer, Text, UniqueConstraint, Uuid, false
+from sqlalchemy import (
+    Boolean,
+    DateTime,
+    Index,
+    Integer,
+    Text,
+    UniqueConstraint,
+    Uuid,
+    false,
+    true,
+)
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
 
@@ -77,6 +87,9 @@ class Project(Base):
     created_by: Mapped[uuid.UUID] = mapped_column(Uuid, _fk("users.id"))
     created_at: Mapped[dt.datetime] = mapped_column(TZ, default=utcnow)
     archived_at: Mapped[dt.datetime | None] = mapped_column(TZ)
+    # Mask personal data and secrets before AI calls (decision 0003, M5). Admins only
+    # turn it off.
+    privacy_mask: Mapped[bool] = mapped_column(Boolean, default=True, server_default=true())
 
     __table_args__ = (Index("ix_projects_tenant_id", "tenant_id"),)
 

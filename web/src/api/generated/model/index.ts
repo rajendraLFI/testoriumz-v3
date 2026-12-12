@@ -29,6 +29,7 @@ export * from './pageMemberOut';
 export * from './pageProjectOut';
 export * from './pageUserOut';
 export * from './passwordIn';
+export * from './privacyMaskIn';
 export * from './projectIn';
 export * from './projectOut';
 export * from './projectOutNextModule';

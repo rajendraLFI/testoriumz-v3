@@ -197,7 +197,14 @@ def test_cookie_is_secure_outside_local_and_test(
     platform_store: MemoryPlatformStore, login_limiter: MemoryLoginLimiter, add_user: AddUser
 ) -> None:
     add_user("ann@example.com")
-    app = create_app(Settings(_env_file=None, env="staging", public_url="https://tz.example.com"))
+    app = create_app(
+        Settings(
+            _env_file=None,
+            env="staging",
+            privacy_mask_salt="s",
+            public_url="https://tz.example.com",
+        )
+    )
     app.state.platform_store = platform_store
     app.state.login_limiter = login_limiter
     client = TestClient(app, headers={"X-Requested-With": "tp"})
@@ -210,7 +217,14 @@ def test_startup_warns_when_secure_cookies_meet_a_plain_http_address(
     # create_app configures logging, which would replace the capture below.
     monkeypatch.setattr(main, "configure_logging", lambda level: None)
     with capture_logs() as logs:
-        create_app(Settings(_env_file=None, env="production", public_url="http://tz.local"))
+        create_app(
+            Settings(
+                _env_file=None,
+                env="production",
+                privacy_mask_salt="s",
+                public_url="http://tz.local",
+            )
+        )
     assert any(e["event"] == "secure_cookie_without_https" for e in logs)
 
 
@@ -578,6 +592,49 @@ def test_environments_are_unique_and_only_admins_restrict_them(sign_in: SignIn) 
         json={"name": "Mine", "base_url": "https://x", "restricted": True},
     )
     assert refused.status_code == 403
+
+
+# ---- the privacy mask switch (decision 0003, M5; R2.0d) ----------------------------
+
+
+def test_masking_is_on_for_a_new_project(sign_in: SignIn) -> None:
+    admin, _ = sign_in("admin")
+    shop = _project(admin)
+    listed = admin.get("/api/projects").json()["items"]
+    assert [p["privacy_mask"] for p in listed if p["id"] == shop] == [True]
+
+
+def test_an_admin_turns_masking_off_and_on_and_it_is_logged(sign_in: SignIn) -> None:
+    admin, user = sign_in("admin")
+    shop = _project(admin)
+    with capture_logs() as logs:
+        off = admin.put(f"/api/projects/{shop}/privacy-mask", json={"enabled": False})
+    assert off.status_code == 200 and off.json()["privacy_mask"] is False
+    changed = [entry for entry in logs if entry["event"] == "privacy_mask_changed"]
+    assert changed and changed[0]["project_id"] == shop and changed[0]["by"] == user.id
+    assert changed[0]["enabled"] is False
+    listed = admin.get("/api/projects").json()["items"]
+    assert [p["privacy_mask"] for p in listed if p["id"] == shop] == [False]
+    on = admin.put(f"/api/projects/{shop}/privacy-mask", json={"enabled": True})
+    assert on.json()["privacy_mask"] is True
+
+
+@pytest.mark.parametrize("role", ["BA", "tester", "user"])
+def test_only_an_admin_changes_the_privacy_mask(sign_in: SignIn, role: str) -> None:
+    admin, _ = sign_in("admin")
+    shop = _project(admin)
+    other, user = sign_in(role)
+    _add_member(admin, shop, user)
+    refused = other.put(f"/api/projects/{shop}/privacy-mask", json={"enabled": False})
+    assert refused.status_code == 403
+    listed = admin.get("/api/projects").json()["items"]
+    assert [p["privacy_mask"] for p in listed if p["id"] == shop] == [True]
+
+
+def test_the_privacy_mask_needs_a_yes_or_no(sign_in: SignIn) -> None:
+    admin, _ = sign_in("admin")
+    shop = _project(admin)
+    assert admin.put(f"/api/projects/{shop}/privacy-mask", json={}).status_code == 422
 
 
 # ---- the V0 demo job (A11) ---------------------------------------------------------

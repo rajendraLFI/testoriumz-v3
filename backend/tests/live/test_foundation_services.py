@@ -24,6 +24,15 @@ def test_put_once_against_the_object_store(live_settings: Settings) -> None:
     assert store.get(key) == b"first" and store.exists(key)
 
 
+def test_list_keys_against_the_object_store(live_settings: Settings) -> None:
+    store = ObjectStore.from_settings(live_settings)
+    store.ensure_bucket()
+    prefix = f"live-tests/{new_id()}/"
+    for name in ("b.txt", "a.txt", "sub/c.txt"):
+        store.put(prefix + name, b"x")
+    assert store.list_keys(prefix) == [prefix + "a.txt", prefix + "b.txt", prefix + "sub/c.txt"]
+
+
 @pytest.mark.usefixtures("migrated_database")
 async def test_job_round_trip_in_postgres(live_settings: Settings) -> None:
     engine = make_engine(live_settings, null_pool=True)

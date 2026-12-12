@@ -10,11 +10,13 @@ import {
   listEnvironmentsApiProjectsProjectIdEnvironmentsGet,
   listMembersApiProjectsProjectIdMembersGet,
   removeMemberApiProjectsProjectIdMembersUserIdDelete,
+  setPrivacyMaskApiProjectsProjectIdPrivacyMaskPut,
 } from "../api/generated/projects/projects";
 import { keyIsSpent, useIdempotencyKey, usePagedList } from "../api/hooks";
 import { useAuth } from "../auth/AuthProvider";
 import { roleLabel } from "../auth/roles";
 import { Button, Card, Chip, Feedback, type FeedbackValue, PageHeader, TextField } from "../components/ui";
+import { PROJECTS_KEY } from "./Projects";
 
 /** Members and environments of one project. Everyone in the project can see them. */
 export function ProjectSettings({ project }: { project: ProjectOut }) {
@@ -98,6 +100,21 @@ export function ProjectSettings({ project }: { project: ProjectOut }) {
       setRestricted(false);
       setFeedback({ kind: "ok", text: `Environment ${success(response).name} was added.` });
       await queryClient.invalidateQueries({ queryKey: environmentsKey });
+    },
+    onError: (error) => setFeedback({ kind: "error", text: errorMessage(error) }),
+  });
+
+  // Masking before AI calls (decision 0003, M5): on by default, admins only change it.
+  const privacyMask = useMutation({
+    mutationFn: (enabled: boolean) =>
+      setPrivacyMaskApiProjectsProjectIdPrivacyMaskPut(project.id, { enabled }),
+    onSuccess: async (response) => {
+      const changed = success(response);
+      setFeedback({
+        kind: "ok",
+        text: `Masking is ${changed.privacy_mask ? "on" : "off"} for ${changed.name}.`,
+      });
+      await queryClient.invalidateQueries({ queryKey: PROJECTS_KEY });
     },
     onError: (error) => setFeedback({ kind: "error", text: errorMessage(error) }),
   });
@@ -270,6 +287,34 @@ export function ProjectSettings({ project }: { project: ProjectOut }) {
               </div>
             </form>
           ) : null}
+        </Card>
+
+        <Card>
+          <div className="mb-3 flex items-center justify-between">
+            <h2 className="text-base font-semibold">Privacy</h2>
+            <Chip tone={project.privacy_mask ? "plain" : "warn"}>
+              {project.privacy_mask ? "On" : "Off"}
+            </Chip>
+          </div>
+          <p className="text-sm text-fg-dim">
+            {project.privacy_mask
+              ? "Emails, phone, card and bank account numbers, and passwords or keys in this project's documents are masked before any AI call. The AI sees a placeholder; your results show the real values."
+              : "Masking is off: this project's documents go to the AI as they are, with any emails, numbers, passwords or keys in them."}
+          </p>
+          {user?.role === "admin" ? (
+            <label className="mt-3 flex items-center gap-2 text-sm">
+              <input
+                type="checkbox"
+                role="switch"
+                checked={project.privacy_mask}
+                disabled={privacyMask.isPending}
+                onChange={(e) => privacyMask.mutate(e.target.checked)}
+              />
+              Mask personal data and secrets before AI calls
+            </label>
+          ) : (
+            <p className="mt-3 text-xs text-fg-faint">Only an admin can turn this off.</p>
+          )}
         </Card>
       </div>
     </>

@@ -149,4 +149,45 @@ describe("Team & environments", () => {
     renderApp("/projects/p1/settings");
     expect(await screen.findByLabelText("Restricted (admins only)")).toBeInTheDocument();
   });
+
+  it("shows a tester that masking is on, without a switch", async () => {
+    api("tester");
+    renderApp("/projects/p1/settings");
+    expect(await screen.findByText("Privacy")).toBeInTheDocument();
+    expect(screen.getByText(/masked before any AI call/)).toBeInTheDocument();
+    expect(screen.getByText("On")).toBeInTheDocument();
+    expect(screen.queryByRole("switch")).toBeNull();
+  });
+
+  it("lets an admin turn masking off and back on", async () => {
+    let enabled = true;
+    const calls = api("admin", {
+      "GET /api/projects": () => [200, { items: [project("p1", "Demo shop", "requirements", enabled)], next_cursor: null }],
+      "PUT /api/projects/p1/privacy-mask": (call) => {
+        enabled = (call.body as { enabled: boolean }).enabled;
+        return [200, project("p1", "Demo shop", "requirements", enabled)];
+      },
+    });
+    renderApp("/projects/p1/settings");
+    const toggle = await screen.findByRole("switch", { name: /Mask personal data/ });
+    expect(toggle).toBeChecked();
+    fireEvent.click(toggle);
+    expect(await screen.findByRole("status")).toHaveTextContent("Masking is off for Demo shop.");
+    expect(await screen.findByText("Off")).toBeInTheDocument();
+    expect(screen.getByText(/go to the AI as they are/)).toBeInTheDocument();
+    const put = calls.find((c) => c.method === "PUT");
+    expect(put?.path).toBe("/api/projects/p1/privacy-mask");
+    expect(put?.body).toEqual({ enabled: false });
+    fireEvent.click(screen.getByRole("switch", { name: /Mask personal data/ }));
+    expect(await screen.findByRole("status")).toHaveTextContent("Masking is on for Demo shop.");
+  });
+
+  it("shows the error when the switch is refused", async () => {
+    api("admin", {
+      "PUT /api/projects/p1/privacy-mask": problem(403, "admin_only", "Only an admin can change the privacy mask"),
+    });
+    renderApp("/projects/p1/settings");
+    fireEvent.click(await screen.findByRole("switch", { name: /Mask personal data/ }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("Only an admin can change the privacy mask");
+  });
 });

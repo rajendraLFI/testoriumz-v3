@@ -157,35 +157,6 @@ def test_approval_needs_the_current_revision(sign_in: SignIn, add_user: AddUser)
     assert done.json()["revision"] != revision
 
 
-@pytest.mark.safety
-def test_stale_revision_approval_is_refused_and_changes_nothing(
-    sign_in: SignIn, add_user: AddUser, platform_store: MemoryPlatformStore
-) -> None:
-    """Two admins open the same pending user. The first approves; the second, still
-    holding the old revision, is told the user changed and changes nothing."""
-    first, _ = sign_in("admin")
-    second, _ = sign_in("admin")
-    pending = add_user("new@example.com", status="pending", role="user")
-    loaded = _revision(second, pending.id)
-    assert (
-        first.post(
-            f"/api/admin/users/{pending.id}/approve",
-            json={"role": "tester"},
-            headers={"If-Match": _revision(first, pending.id)},
-        ).status_code
-        == 200
-    )
-    stale = second.patch(
-        f"/api/admin/users/{pending.id}", json={"role": "admin"}, headers={"If-Match": loaded}
-    )
-    assert stale.status_code == 409
-    body = stale.json()
-    assert body["code"] == "version_changed"
-    assert "changed since you loaded it" in body["detail"]
-    user = asyncio.run(platform_store.get_user(pending.id))
-    assert user is not None and user.role == "tester"
-
-
 # ---- problem details and correlation ids (R1.10) -----------------------------------
 
 

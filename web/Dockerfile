@@ -10,6 +10,11 @@ RUN npm install --global --no-fund --no-audit pnpm@11.16.0
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY web/package.json web/
 RUN pnpm install --frozen-lockfile --filter @tz/web
+# pnpm skips an optional package whose download failed, and the build then fails later
+# with "Cannot find native binding". Load Vite (and its native parts) now, so a bad
+# download stops here with a clear message.
+RUN cd web && node -e "import('vite').then(() => console.log('vite and its native parts load'))" \
+  || (echo "A native package of Vite is missing: a download failed. Build again." >&2 && exit 1)
 COPY web/ web/
 RUN pnpm --filter @tz/web run build
 

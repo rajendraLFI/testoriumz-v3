@@ -13,4 +13,5 @@ export interface ProjectOut {
   base_url: string | null;
   created_at: string;
   next_module: ProjectOutNextModule;
+  privacy_mask: boolean;
 }

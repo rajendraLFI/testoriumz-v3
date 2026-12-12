@@ -31,6 +31,7 @@ PLATFORM_TABLES = {
         "created_by",
         "created_at",
         "archived_at",
+        "privacy_mask",
     },
     "project_members": {"id", "project_id", "user_id", "added_by", "added_at"},
     "project_environments": {

@@ -226,6 +226,28 @@ async def test_projects_members_and_environments(store: PlatformStore) -> None:
     assert await store.list_projects("default", member_id=ann.id) == []
 
 
+async def test_the_privacy_mask_is_on_by_default_and_can_be_turned_off(
+    store: PlatformStore,
+) -> None:
+    admin = await _user(store, "boss@example.com", role="admin")
+    shop = await store.add_project(
+        tenant_id="default",
+        name="Shop",
+        description=None,
+        base_url=None,
+        created_by=admin.id,
+        now=NOW,
+        environment=None,
+    )
+    assert shop.privacy_mask is True
+    off = await store.set_privacy_mask("default", shop.id, False)
+    assert off is not None and off.privacy_mask is False
+    found = await store.get_project("default", shop.id)
+    assert found is not None and found.privacy_mask is False
+    assert await store.set_privacy_mask("other-tenant", shop.id, True) is None
+    assert await store.set_privacy_mask("default", "not-an-id", True) is None
+
+
 async def test_update_user_runs_its_check_on_the_current_row(store: PlatformStore) -> None:
     """The revision check runs inside the update, on the row as it is now, so two admins
     cannot both win (R1.9)."""

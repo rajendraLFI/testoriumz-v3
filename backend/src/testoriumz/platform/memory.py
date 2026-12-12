@@ -181,6 +181,15 @@ class MemoryPlatformStore:
         ]
         return sorted(found, key=lambda p: (p.created_at, p.id))
 
+    async def set_privacy_mask(
+        self, tenant_id: str, project_id: str, enabled: bool
+    ) -> ProjectRecord | None:
+        project = await self.get_project(tenant_id, project_id)
+        if project is None:
+            return None
+        self.projects[project_id] = replace(project, privacy_mask=enabled)
+        return self.projects[project_id]
+
     async def is_member(self, project_id: str, user_id: str) -> bool:
         return (project_id, user_id) in self.members
 

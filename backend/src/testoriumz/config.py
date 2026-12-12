@@ -1,8 +1,9 @@
 """Settings, read from TZ_* environment variables and `.env` files."""
 
 from decimal import Decimal
-from typing import Literal
+from typing import Literal, Self
 
+import pydantic
 from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -54,6 +55,25 @@ class Settings(BaseSettings):
     # Model name -> (price per million input tokens, per million output tokens).
     llm_prices_per_million: dict[str, tuple[Decimal, Decimal]] = {}
     run_token_budget: int = 200_000
+    # Mask personal data and secrets before every AI call (decision 0003). The salt makes
+    # placeholders unguessable; it is required outside local and test.
+    privacy_mask: bool = True
+    privacy_mask_salt: SecretStr | None = None
+
+    # Scorecard (decision 0002): a rate regresses when it drops by more than this (S5);
+    # pass 3 matches two quotes by the same actor that share at least this share of words.
+    scorecard_tolerance: float = 0.02
+    scorecard_word_overlap: float = 0.6
+    # Where the reference sets are kept in the object store (S2): <prefix><set>/...
+    scorecard_corpus_prefix: str = "corpus/"
+    # Targets shown in the report (S4). Advisory until five sets exist; the gate is S5.
+    scorecard_targets: dict[str, float] = {
+        "recall": 0.90,
+        "precision": 0.85,
+        "proof_correct": 0.98,
+        "invented_as_stated": 0.0,
+        "actor_correct": 0.90,
+    }
 
     job_heartbeat_timeout_seconds: int = 120
     job_heartbeat_interval_seconds: float = 15.0
@@ -62,10 +82,30 @@ class Settings(BaseSettings):
     credential_key: SecretStr | None = None
     audit_key: SecretStr | None = None
 
+    # Called through the module: the field `model_validator` (a model name) hides the name.
+    @pydantic.model_validator(mode="after")
+    def _mask_salt_outside_local(self) -> Self:
+        if self.privacy_mask and self.privacy_mask_salt is None and not self._is_local:
+            raise ValueError("TZ_PRIVACY_MASK_SALT must be set when TZ_PRIVACY_MASK is on")
+        return self
+
+    @property
+    def _is_local(self) -> bool:
+        return self.env in ("local", "test")
+
+    @property
+    def mask_salt(self) -> str | None:
+        """The salt for `LlmGateway(mask_salt=...)`; None when masking is off."""
+        if not self.privacy_mask:
+            return None
+        if self.privacy_mask_salt is not None:
+            return self.privacy_mask_salt.get_secret_value()
+        return "local-only-salt"  # local and test only, see the validator
+
     @property
     def secure_cookies(self) -> bool:
         """Cookies are `Secure` unless the app runs locally or in tests (0004, A5)."""
-        return self.env not in ("local", "test")
+        return not self._is_local
 
     def model_for(self, tier: Tier) -> str:
         name = {

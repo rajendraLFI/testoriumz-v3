@@ -35,6 +35,7 @@ import type {
   PageEnvironmentOut,
   PageMemberOut,
   PageProjectOut,
+  PrivacyMaskIn,
   ProjectIn,
   ProjectOut
 } from '../model';
@@ -309,6 +310,101 @@ export const useCreateProjectApiProjectsPost = <TError = HTTPValidationError,
         TContext
       > => {
       return useMutation(getCreateProjectApiProjectsPostMutationOptions(options), queryClient);
+    }
+    export type setPrivacyMaskApiProjectsProjectIdPrivacyMaskPutResponse200 = {
+  data: ProjectOut
+  status: 200
+}
+
+export type setPrivacyMaskApiProjectsProjectIdPrivacyMaskPutResponse422 = {
+  data: HTTPValidationError
+  status: 422
+}
+
+export type setPrivacyMaskApiProjectsProjectIdPrivacyMaskPutResponseSuccess = (setPrivacyMaskApiProjectsProjectIdPrivacyMaskPutResponse200) & {
+  headers: Headers;
+};
+export type setPrivacyMaskApiProjectsProjectIdPrivacyMaskPutResponseError = (setPrivacyMaskApiProjectsProjectIdPrivacyMaskPutResponse422) & {
+  headers: Headers;
+};
+
+export type setPrivacyMaskApiProjectsProjectIdPrivacyMaskPutResponse = (setPrivacyMaskApiProjectsProjectIdPrivacyMaskPutResponseSuccess | setPrivacyMaskApiProjectsProjectIdPrivacyMaskPutResponseError)
+
+export const getSetPrivacyMaskApiProjectsProjectIdPrivacyMaskPutUrl = (projectId: string,) => {
+
+
+
+
+  return `/api/projects/${projectId}/privacy-mask`
+}
+
+/**
+ * Masking before AI calls, on or off for this project (decision 0003, M5).
+ * @summary Set Privacy Mask
+ */
+export const setPrivacyMaskApiProjectsProjectIdPrivacyMaskPut = async (projectId: string,
+    privacyMaskIn: PrivacyMaskIn, options?: Parameters<typeof apiFetch>[1]): Promise<setPrivacyMaskApiProjectsProjectIdPrivacyMaskPutResponse> => {
+
+  return apiFetch<setPrivacyMaskApiProjectsProjectIdPrivacyMaskPutResponse>(getSetPrivacyMaskApiProjectsProjectIdPrivacyMaskPutUrl(projectId),
+  {
+    ...options,
+    method: 'PUT',
+    headers: getHeaders({ 'Content-Type': 'application/json' }, options?.headers),
+    body: JSON.stringify(privacyMaskIn)
+  }
+);}
+
+
+
+
+
+export const getSetPrivacyMaskApiProjectsProjectIdPrivacyMaskPutMutationKey = () => ['setPrivacyMaskApiProjectsProjectIdPrivacyMaskPut'] as const;
+
+export const getSetPrivacyMaskApiProjectsProjectIdPrivacyMaskPutMutationOptions = <TError = HTTPValidationError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof setPrivacyMaskApiProjectsProjectIdPrivacyMaskPut>>, TError,SetPrivacyMaskApiProjectsProjectIdPrivacyMaskPutMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof setPrivacyMaskApiProjectsProjectIdPrivacyMaskPut>>, TError,SetPrivacyMaskApiProjectsProjectIdPrivacyMaskPutMutationVariables, TContext> => {
+
+const mutationKey = getSetPrivacyMaskApiProjectsProjectIdPrivacyMaskPutMutationKey();
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof setPrivacyMaskApiProjectsProjectIdPrivacyMaskPut>>, SetPrivacyMaskApiProjectsProjectIdPrivacyMaskPutMutationVariables> = (props) => {
+          const {projectId,data} = props ?? {};
+
+          return  setPrivacyMaskApiProjectsProjectIdPrivacyMaskPut(projectId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type SetPrivacyMaskApiProjectsProjectIdPrivacyMaskPutMutationResult = NonNullable<Awaited<ReturnType<typeof setPrivacyMaskApiProjectsProjectIdPrivacyMaskPut>>>
+    export type SetPrivacyMaskApiProjectsProjectIdPrivacyMaskPutMutationBody = PrivacyMaskIn
+    export type SetPrivacyMaskApiProjectsProjectIdPrivacyMaskPutMutationError = HTTPValidationError
+    export type SetPrivacyMaskApiProjectsProjectIdPrivacyMaskPutMutationVariables = {projectId: string;data: PrivacyMaskIn}
+
+    /**
+ * Masking before AI calls, on or off for this project (decision 0003, M5).
+ * @summary Set Privacy Mask
+ */
+export const useSetPrivacyMaskApiProjectsProjectIdPrivacyMaskPut = <TError = HTTPValidationError,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof setPrivacyMaskApiProjectsProjectIdPrivacyMaskPut>>, TError,SetPrivacyMaskApiProjectsProjectIdPrivacyMaskPutMutationVariables, TContext>, request?: SecondParameter<typeof apiFetch>}
+ , queryClient?: QueryClient): UseMutationResult<
+        Awaited<ReturnType<typeof setPrivacyMaskApiProjectsProjectIdPrivacyMaskPut>>,
+        TError,
+        SetPrivacyMaskApiProjectsProjectIdPrivacyMaskPutMutationVariables,
+        TContext
+      > => {
+      return useMutation(getSetPrivacyMaskApiProjectsProjectIdPrivacyMaskPutMutationOptions(options), queryClient);
     }
     export type listMembersApiProjectsProjectIdMembersGetResponse200 = {
   data: PageMemberOut
